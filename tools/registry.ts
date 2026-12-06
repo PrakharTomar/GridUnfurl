@@ -1,0 +1,29 @@
+import { csvPreviewMeta } from "./csv-preview/meta";
+
+export const categories = [
+  { slug: "excel-sheets", label: "Excel & Sheets", description: "Make everyday spreadsheet work a little easier." },
+  { slug: "powerpoint-documents", label: "PowerPoint & Documents", description: "Useful automations for presentations and documents." },
+  { slug: "email", label: "Email", description: "Small helpers for common email workflows." },
+  { slug: "data-files", label: "Data & Files", description: "Convert and preview common data files." },
+] as const;
+
+export type ToolMetadata = {
+  slug: string;
+  title: string;
+  oneLineResult: string;
+  description: string;
+  category: string;
+  version: string;
+  keywords: readonly string[];
+  faq: readonly { question: string; answer: string }[];
+};
+
+export const tools: readonly ToolMetadata[] = [csvPreviewMeta];
+
+export function getCategory(slug: string) {
+  return categories.find((category) => category.slug === slug);
+}
+
+export function getToolsByCategory(slug: string) {
+  return tools.filter((tool) => tool.category === slug);
+}

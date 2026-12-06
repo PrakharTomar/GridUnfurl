@@ -1,0 +1,200 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Command,
+  FileSpreadsheet,
+  LayoutGrid,
+  Menu,
+  Search,
+  Sparkles,
+  X,
+} from "lucide-react";
+import { categories, tools } from "@/tools/registry";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
+export function SiteShell({ children }: { children: React.ReactNode }) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+
+  return (
+    <div className="page-shell flex min-h-screen flex-col md:flex-row">
+      <aside className="sidebar z-20 md:fixed md:inset-y-0 md:left-0">
+        <div className="flex items-center justify-between px-5 py-5">
+          <Link className="focus-ring flex items-center gap-2.5 rounded-lg" href="/" onClick={() => setMobileOpen(false)}>
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white">
+              <FileSpreadsheet size={19} strokeWidth={2.2} />
+            </span>
+            <span className="text-[17px] font-bold tracking-tight text-slate-900">
+              Grid<span className="text-blue-600">Unfurl</span>
+            </span>
+          </Link>
+          <button
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+            className="focus-ring flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 md:hidden"
+            onClick={() => setMobileOpen((open) => !open)}
+          >
+            {mobileOpen ? <X size={19} /> : <Menu size={19} />}
+          </button>
+        </div>
+        <div className={`${mobileOpen ? "block" : "hidden"} px-3 pb-4 md:block md:px-4`}>
+          <SearchLauncher />
+          <nav aria-label="Main navigation" className="mt-5 space-y-1">
+            <NavLink href="/" label="All tools" icon={<LayoutGrid size={17} />} active={pathname === "/"} onClick={() => setMobileOpen(false)} />
+            <p className="px-3 pb-1 pt-5 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-400">Browse categories</p>
+            {categories.map((category) => (
+              <NavLink
+                key={category.slug}
+                href={`/category/${category.slug}`}
+                label={category.label}
+                active={pathname === `/category/${category.slug}`}
+                onClick={() => setMobileOpen(false)}
+              />
+            ))}
+          </nav>
+          <div className="mt-6 border-t border-slate-100 pt-4">
+            <Link
+              href="/request"
+              onClick={() => setMobileOpen(false)}
+              className="focus-ring flex items-start justify-between gap-2 rounded-xl border border-blue-100 bg-blue-50 px-3.5 py-3 text-blue-800 transition-colors hover:bg-blue-100"
+            >
+              <span className="flex items-start gap-2.5">
+                <Sparkles className="mt-0.5 shrink-0" size={16} />
+                <span>
+                  <span className="block text-xs font-bold">Request an automation</span>
+                  <span className="mt-0.5 block text-[11px] leading-4 text-blue-700">Tell us what would save you time</span>
+                </span>
+              </span>
+              <ArrowUpRight className="mt-0.5 shrink-0" size={14} />
+            </Link>
+          </div>
+          <div className="mt-6 border-t border-slate-100 pt-4">
+            <p className="px-3 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-400">GridUnfurl</p>
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 px-3 text-xs text-slate-500">
+              <Link className="hover:text-slate-900" href="/about" onClick={() => setMobileOpen(false)}>About</Link>
+              <Link className="hover:text-slate-900" href="/privacy" onClick={() => setMobileOpen(false)}>Privacy</Link>
+              <Link className="hover:text-slate-900" href="/terms" onClick={() => setMobileOpen(false)}>Terms</Link>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <div className="main-content md:ml-[260px]">
+        <main className="mx-auto w-full max-w-[1440px] px-5 py-7 sm:px-8 sm:py-9 lg:px-12">
+          {children}
+        </main>
+        <footer className="mx-auto flex max-w-[1440px] flex-col gap-2 border-t border-slate-200 px-5 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
+          <p>Free tools for the busywork around your work.</p>
+          <p className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-emerald-500" /> Your files stay on your device</p>
+        </footer>
+      </div>
+    </div>
+  );
+}
+
+function SearchLauncher() {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const router = useRouter();
+
+  useEffect(() => {
+    function handleShortcut(event: KeyboardEvent) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setOpen(true);
+      }
+      if (event.key === "Escape") setOpen(false);
+    }
+
+    window.addEventListener("keydown", handleShortcut);
+    return () => window.removeEventListener("keydown", handleShortcut);
+  }, []);
+
+  const matches = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return tools;
+    return tools.filter((tool) =>
+      [tool.title, tool.description, ...tool.keywords].some((value) => value.toLowerCase().includes(needle)),
+    );
+  }, [query]);
+
+  function openTool(slug: string) {
+    setOpen(false);
+    setQuery("");
+    router.push(`/tools/${slug}`);
+  }
+
+  return (
+    <>
+      <button
+        className="focus-ring flex h-10 w-full items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 text-left text-xs text-slate-500 transition hover:border-slate-300 hover:bg-white"
+        onClick={() => setOpen(true)}
+      >
+        <Search size={15} />
+        <span className="flex-1">Search tools</span>
+        <kbd className="flex items-center gap-0.5 rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px]"><Command size={10} /> K</kbd>
+      </button>
+      {open && (
+        <div
+          className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/30 px-4 pt-[15vh] backdrop-blur-[2px]"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setOpen(false);
+          }}
+        >
+          <section aria-label="Search tools" aria-modal="true" className="w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl" role="dialog">
+            <div className="flex items-center gap-3 border-b border-slate-100 px-4">
+              <Search className="text-slate-400" size={18} />
+              <Input
+                autoFocus
+                aria-label="Search for a tool"
+                className="border-0 px-0 shadow-none focus-visible:outline-0 focus-visible:ring-0"
+                onChange={(event) => setQuery(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" && matches[0]) openTool(matches[0].slug);
+                }}
+                placeholder="What would you like to get done?"
+                value={query}
+              />
+              <button aria-label="Close search" className="focus-ring rounded-md p-1 text-slate-400 hover:bg-slate-100" onClick={() => setOpen(false)}><X size={17} /></button>
+            </div>
+            <div className="max-h-[55vh] overflow-y-auto p-2">
+              <p className="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">{query ? "Matching tools" : "Available tools"}</p>
+              {matches.map((tool) => (
+                <button key={tool.slug} className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left hover:bg-slate-50" onClick={() => openTool(tool.slug)}>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600"><FileSpreadsheet size={17} /></span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold text-slate-800">{tool.title}</span>
+                    <span className="mt-0.5 block truncate text-xs text-slate-500">{tool.oneLineResult}</span>
+                  </span>
+                  <ChevronDown className="-rotate-90 text-slate-400" size={15} />
+                </button>
+              ))}
+              {matches.length === 0 && <p className="px-3 py-8 text-center text-sm text-slate-500">No tools found. Try a different search.</p>}
+            </div>
+            <div className="border-t border-slate-100 px-4 py-2.5 text-[11px] text-slate-400">Press <kbd className="rounded border border-slate-200 px-1 py-0.5">Enter</kbd> to open the first result · <kbd className="rounded border border-slate-200 px-1 py-0.5">Esc</kbd> to close</div>
+          </section>
+        </div>
+      )}
+    </>
+  );
+}
+
+function NavLink({ href, label, icon, active, onClick }: { href: string; label: string; icon?: React.ReactNode; active: boolean; onClick: () => void }) {
+  return (
+    <Link
+      href={href}
+      onClick={onClick}
+      className={`focus-ring flex min-h-10 items-center gap-3 rounded-xl px-3 text-[13px] transition ${
+        active ? "bg-blue-50 font-semibold text-blue-700" : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+      }`}
+    >
+      {icon ?? <span className={`ml-1.5 h-1.5 w-1.5 rounded-full ${active ? "bg-blue-600" : "bg-slate-300"}`} />}
+      {label}
+    </Link>
+  );
+}

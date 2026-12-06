@@ -1,0 +1,111 @@
+import Link from "next/link";
+import type { ComponentType } from "react";
+import { ArrowLeft, ArrowRight, CheckCircle2, FileSpreadsheet, LockKeyhole } from "lucide-react";
+import { ToolCard } from "@/components/tool-card";
+import CsvPreviewTool from "@/tools/csv-preview/Tool";
+import { categories, getToolsByCategory, tools, type ToolMetadata } from "@/tools/registry";
+
+const toolComponents: Record<string, ComponentType> = {
+  "csv-preview": CsvPreviewTool,
+};
+
+export function ToolPage({ tool }: { tool: ToolMetadata }) {
+  const ToolComponent = toolComponents[tool.slug];
+  const category = categories.find((item) => item.slug === tool.category);
+  const relatedTools = getToolsByCategory(tool.category).filter((item) => item.slug !== tool.slug);
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: tool.faq.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+
+  return (
+    <article className="mx-auto max-w-5xl">
+      <Link className="focus-ring inline-flex items-center gap-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-blue-700" href="/"><ArrowLeft size={14} /> All tools</Link>
+      <div className="mt-6 flex flex-wrap items-center gap-2 text-[11px] font-medium text-slate-500">
+        <Link className="hover:text-blue-700" href={`/category/${tool.category}`}>{category?.label ?? "Tools"}</Link>
+        <span className="text-slate-300">/</span><span>{tool.title}</span>
+      </div>
+      <div className="mt-3 max-w-3xl">
+        <h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">{tool.title}</h1>
+        <p className="mt-2 text-base leading-7 text-slate-600">{tool.oneLineResult}</p>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">{tool.description}</p>
+      </div>
+
+      <section aria-label={`${tool.title} tool`} className="panel mt-7 overflow-hidden">
+        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-7">
+          <div className="flex items-center gap-2.5"><span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600"><FileSpreadsheet size={16} /></span><span className="text-sm font-bold text-slate-800">Use the tool</span></div>
+          <span className="flex items-center gap-1.5 text-[11px] font-medium text-emerald-700"><LockKeyhole size={13} /> Private & local</span>
+        </div>
+        <div className="p-5 sm:p-7"><ToolComponent /></div>
+      </section>
+
+      <section className="mt-10">
+        <div className="mb-4"><p className="eyebrow">See what to expect</p><h2 className="mt-1 text-xl font-bold text-slate-900">A clear preview, before you save</h2></div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5">
+            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500"><span className="h-2 w-2 rounded-full bg-slate-400" /> Before · your CSV</div>
+            <div className="mt-4 overflow-hidden rounded-lg border border-slate-200 text-[10px]">
+              <div className="grid grid-cols-3 bg-slate-50 font-semibold text-slate-600">{["Column 1", "Column 2", "Column 3"].map((item) => <span className="border-b border-slate-200 px-2 py-2" key={item}>{item}</span>)}</div>
+              <div className="grid grid-cols-3 text-slate-500">{["Original data", " stays as-is", "on your device"].map((item, index) => <span className="truncate px-2 py-2" key={index}>{item}</span>)}</div>
+            </div>
+          </div>
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5">
+            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700"><CheckCircle2 size={14} /> After · a new Excel workbook</div>
+            <div className="mt-4 overflow-hidden rounded-lg border border-emerald-100 bg-white text-[10px]">
+              <div className="grid grid-cols-3 bg-blue-600 font-semibold text-white">{["Your headers", "Kept in order", "Styled"].map((item) => <span className="px-2 py-2" key={item}>{item}</span>)}</div>
+              <div className="grid grid-cols-3 text-slate-600">{["Rows preserved", "Columns fit", "Ready to save"].map((item) => <span className="truncate px-2 py-2" key={item}>{item}</span>)}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
+        <p className="eyebrow">How it works</p>
+        <h2 className="mt-1 text-xl font-bold text-slate-900">Three simple steps</h2>
+        <ol className="mt-5 grid gap-5 sm:grid-cols-3">
+          {[
+            ["Choose your CSV", "Select a .csv file from your device. It stays in your browser."],
+            ["Check the preview", "See the row count, headers, and a sample of your data before saving."],
+            ["Download your workbook", "Save a separate, styled .xlsx file. Your original is untouched."],
+          ].map(([title, description], index) => (
+            <li className="flex gap-3" key={title}><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-xs font-bold text-blue-700">{index + 1}</span><div><h3 className="text-sm font-semibold text-slate-800">{title}</h3><p className="mt-1 text-xs leading-5 text-slate-500">{description}</p></div></li>
+          ))}
+        </ol>
+        <p className="mt-6 flex items-center gap-2 border-t border-slate-100 pt-4 text-xs text-slate-500"><LockKeyhole size={14} className="text-emerald-600" /> Privacy first: your data is processed on your device and never uploaded.</p>
+      </section>
+
+      <section className="mt-10">
+        <p className="eyebrow">Good to know</p>
+        <h2 className="mt-1 text-xl font-bold text-slate-900">Frequently asked questions</h2>
+        <div className="mt-4 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white px-5">
+          {tool.faq.map((item) => (
+            <details className="group py-4" key={item.question}>
+              <summary className="focus-ring flex cursor-pointer list-none items-center justify-between gap-4 rounded-md text-sm font-semibold text-slate-800">
+                {item.question}<span className="text-lg font-normal text-slate-400 transition group-open:rotate-45">+</span>
+              </summary>
+              <p className="mt-3 max-w-3xl pr-8 text-sm leading-6 text-slate-600">{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-8 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-400">
+        <span>Version {tool.version} · Last updated December 6, 2026</span>
+        <span>Works in your browser, without an account.</span>
+      </section>
+
+      {relatedTools.length > 0 && (
+        <section className="mt-10 border-t border-slate-200 pt-8">
+          <div className="mb-4 flex items-center justify-between"><div><p className="eyebrow">Keep exploring</p><h2 className="mt-1 text-xl font-bold text-slate-900">Related tools</h2></div><Link className="flex items-center gap-1 text-xs font-semibold text-blue-700" href={`/category/${tool.category}`}>Browse all <ArrowRight size={14} /></Link></div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{relatedTools.map((item) => <ToolCard key={item.slug} tool={item} />)}</div>
+        </section>
+      )}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+    </article>
+  );
+}
