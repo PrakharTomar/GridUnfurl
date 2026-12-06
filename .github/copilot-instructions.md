@@ -9,3 +9,20 @@
 - Use plain-language errors, preview results before download, and never modify the original file.
 - Design for a light theme with a neutral background, one blue accent, green success states, Inter, rounded-xl cards, generous spacing, WCAG AA contrast, and mobile responsiveness.
 - Do not add accounts, payments, databases, analytics, or testimonials.
+
+## Publishing checklist (a tool is not done until all pass)
+- Accepts .xlsx and .csv.
+- Handles 50,000 rows without freezing (Web Worker); clear message above that limit.
+- "Try with sample data" button using a realistic messy sample.
+- Preview before download; the original file is never changed.
+- Plain-language errors, never a stack trace.
+- No network calls after page load.
+- Passes at least 3 messy fixtures in fixtures/<slug>/.
+- Guide section and GIF slot on the tool page.
+- Version in meta.ts and one line in CHANGELOG.md.
+- No real company, organisation, person or sheet names, IDs, logos or data in code, samples or screenshots.
+
+## Workflow
+- Build each tool from specs/<slug>.md. Read the spec first; if it conflicts with these rules, stop and ask.
+- One tool or fix per branch.
+- End every task with a "Review packet": what changed (max 5 bullets), checklist pass/fail per item, npm test summary, anything not done and why.
