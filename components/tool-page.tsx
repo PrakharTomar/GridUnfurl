@@ -105,6 +105,16 @@ export function ToolPage({ tool }: { tool: ToolMetadata }) {
         <span>Works in your browser, without an account.</span>
       </section>
 
+      <section className="mt-8 rounded-2xl border border-blue-100 bg-blue-50/60 p-5 sm:flex sm:items-center sm:justify-between sm:gap-4">
+        <div>
+          <h2 className="text-sm font-bold text-slate-900">Need it customised?</h2>
+          <p className="mt-1 text-sm text-slate-600">Tell us what would make this tool work better for you.</p>
+        </div>
+        <Link className="mt-3 inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-800 sm:mt-0" href={`/request?tool=${encodeURIComponent(tool.slug)}`}>
+          Request an automation <ArrowRight size={15} />
+        </Link>
+      </section>
+
       {relatedTools.length > 0 && (
         <section className="mt-10 border-t border-slate-200 pt-8">
           <div className="mb-4 flex items-center justify-between"><div><p className="eyebrow">Keep exploring</p><h2 className="mt-1 text-xl font-bold text-slate-900">Related tools</h2></div><Link className="flex items-center gap-1 text-xs font-semibold text-blue-700" href={`/category/${tool.category}`}>Browse all <ArrowRight size={14} /></Link></div>
