@@ -4,9 +4,11 @@ import { ArrowLeft, ArrowRight, CheckCircle2, FileSpreadsheet, LockKeyhole } fro
 import { ToolCard } from "@/components/tool-card";
 import ExcelFormatterTool from "@/tools/excel-formatter/Tool";
 import DataCleanerTool from "@/tools/data-cleaner/Tool";
+import ListMatcherTool from "@/tools/list-matcher/Tool";
 import { categories, getToolsByCategory, tools, type ToolMetadata } from "@/tools/registry";
 
 const toolComponents: Record<string, ComponentType> = {
+  "list-matcher": ListMatcherTool,
   "excel-formatter": ExcelFormatterTool,
   "data-cleaner": DataCleanerTool,
 };
