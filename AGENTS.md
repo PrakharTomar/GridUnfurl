@@ -1,6 +1,7 @@
 # GridUnfurl project instructions
 
 - Every tool runs 100% in the browser. Tools make no network requests after page load, and user files are never uploaded.
+- Exception: /request sends only the typed form fields to the Apps Script endpoint. Tools never make network requests.
 - Each tool lives in `tools/<slug>/` and contains `Tool.tsx` (UI), `logic.ts` (pure functions with no DOM access), `logic.test.ts` (Vitest tests using files from `fixtures/<slug>/`), and `meta.ts` (title, one-line result, description, category, version, keywords, and FAQ).
 - Run heavy processing in a Web Worker and show progress while it runs.
 - Register every tool in `tools/registry.ts`. Generate the sidebar, search, category pages, and sitemap from the registry.
