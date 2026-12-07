@@ -89,7 +89,7 @@ export default function HomePage() {
 
       <section className="my-8 flex flex-col gap-4 rounded-2xl bg-blue-600 p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div><div className="flex items-center gap-2 text-blue-100"><Sparkles size={16} /><span className="text-xs font-semibold uppercase tracking-wider">Have an idea?</span></div><h2 className="mt-2 text-xl font-bold">Wish a tool existed for your workflow?</h2><p className="mt-1 text-sm text-blue-100">Tell us what you’d like to automate next.</p></div>
-        <Link href="/request"><Button className="shrink-0 bg-white text-blue-700 hover:bg-blue-50">Request an automation <ArrowUpRight size={15} /></Button></Link>
+        <Link href="/request"><Button className="shrink-0" variant="secondary">Request an automation <ArrowUpRight size={15} /></Button></Link>
       </section>
     </div>
   );
