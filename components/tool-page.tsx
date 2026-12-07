@@ -2,11 +2,11 @@ import Link from "next/link";
 import type { ComponentType } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, FileSpreadsheet, LockKeyhole } from "lucide-react";
 import { ToolCard } from "@/components/tool-card";
-import CsvPreviewTool from "@/tools/csv-preview/Tool";
+import ExcelFormatterTool from "@/tools/excel-formatter/Tool";
 import { categories, getToolsByCategory, tools, type ToolMetadata } from "@/tools/registry";
 
 const toolComponents: Record<string, ComponentType> = {
-  "csv-preview": CsvPreviewTool,
+  "excel-formatter": ExcelFormatterTool,
 };
 
 export function ToolPage({ tool }: { tool: ToolMetadata }) {
@@ -48,14 +48,14 @@ export function ToolPage({ tool }: { tool: ToolMetadata }) {
         <div className="mb-4"><p className="eyebrow">See what to expect</p><h2 className="mt-1 text-xl font-bold text-slate-900">A clear preview, before you save</h2></div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500"><span className="h-2 w-2 rounded-full bg-slate-400" /> Before · your CSV</div>
+            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500"><span className="h-2 w-2 rounded-full bg-slate-400" /> Before · your original file</div>
             <div className="mt-4 overflow-hidden rounded-lg border border-slate-200 text-[10px]">
               <div className="grid grid-cols-3 bg-slate-50 font-semibold text-slate-600">{["Column 1", "Column 2", "Column 3"].map((item) => <span className="border-b border-slate-200 px-2 py-2" key={item}>{item}</span>)}</div>
               <div className="grid grid-cols-3 text-slate-500">{["Original data", " stays as-is", "on your device"].map((item, index) => <span className="truncate px-2 py-2" key={index}>{item}</span>)}</div>
             </div>
           </div>
           <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5">
-            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700"><CheckCircle2 size={14} /> After · a new Excel workbook</div>
+            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700"><CheckCircle2 size={14} /> After · a new formatted workbook</div>
             <div className="mt-4 overflow-hidden rounded-lg border border-emerald-100 bg-white text-[10px]">
               <div className="grid grid-cols-3 bg-blue-600 font-semibold text-white">{["Your headers", "Kept in order", "Styled"].map((item) => <span className="px-2 py-2" key={item}>{item}</span>)}</div>
               <div className="grid grid-cols-3 text-slate-600">{["Rows preserved", "Columns fit", "Ready to save"].map((item) => <span className="truncate px-2 py-2" key={item}>{item}</span>)}</div>
@@ -69,13 +69,17 @@ export function ToolPage({ tool }: { tool: ToolMetadata }) {
         <h2 className="mt-1 text-xl font-bold text-slate-900">Three simple steps</h2>
         <ol className="mt-5 grid gap-5 sm:grid-cols-3">
           {[
-            ["Choose your CSV", "Select a .csv file from your device. It stays in your browser."],
-            ["Check the preview", "See the row count, headers, and a sample of your data before saving."],
-            ["Download your workbook", "Save a separate, styled .xlsx file. Your original is untouched."],
+            ["Choose your file", "Select a .csv or .xlsx file from your device. It stays in your browser."],
+            ["Check the preview", "Review the row count, headers, column types, and sample data before saving."],
+            ["Download your workbook", "Save a separate, formatted .xlsx file. Your original is untouched."],
           ].map(([title, description], index) => (
             <li className="flex gap-3" key={title}><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-xs font-bold text-blue-700">{index + 1}</span><div><h3 className="text-sm font-semibold text-slate-800">{title}</h3><p className="mt-1 text-xs leading-5 text-slate-500">{description}</p></div></li>
           ))}
         </ol>
+        <figure aria-label={`${tool.title} guide GIF slot`} className="mt-6 flex min-h-36 flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50 px-5 py-6 text-center">
+          <span className="rounded-lg bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 shadow-sm">Guide GIF slot</span>
+          <figcaption className="mt-2 text-xs text-slate-500">A short visual walkthrough can be added here.</figcaption>
+        </figure>
         <p className="mt-6 flex items-center gap-2 border-t border-slate-100 pt-4 text-xs text-slate-500"><LockKeyhole size={14} className="text-emerald-600" /> Privacy first: your data is processed on your device and never uploaded.</p>
       </section>
 
@@ -95,7 +99,7 @@ export function ToolPage({ tool }: { tool: ToolMetadata }) {
       </section>
 
       <section className="mt-8 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-400">
-        <span>Version {tool.version} · Last updated December 6, 2026</span>
+        <span>Version {tool.version} · Last updated December 7, 2026</span>
         <span>Works in your browser, without an account.</span>
       </section>
 

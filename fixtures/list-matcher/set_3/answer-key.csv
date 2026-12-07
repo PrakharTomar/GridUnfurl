@@ -1,0 +1,84 @@
+person_id,outreach_row,outreach_csv_line,registrations_row,registrations_csv_line,outreach_name,registrations_name,outreach_phone,registrations_phone,outreach_email,registrations_email,match_notes
+P3_001,101,102,222,223,Md Tariq Sharma,Mohammed Tariq Sharma,+91 62705 65914,0 62705 65914,  TARIQ.SHARMA0@REDIFFMAIL.COM  ,TARIQ.SHARMA0@REDIFFMAIL.COM,Mohd/Mohammed variant; phone/email/swapped-name variant
+P3_001,162,163,222,223,Mohammed Tariq Sharma,Mohammed Tariq Sharma,06270565914,0 62705 65914,TARIQ.SHARMA0@REDIFFMAIL.COM,TARIQ.SHARMA0@REDIFFMAIL.COM,Mohd/Mohammed variant; phone/email/swapped-name variant
+P3_002,91,92,160,161,Ayaan Gupta, Ayaan Gupta ,+91-85708-61206,0-857-086-1206,AyAaN.GuPtA1@oUtLoOk.cOm,AyAaN.GuPtA1@oUtLoOk.cOm,phone/email/swapped-name variant
+P3_002,91,92,191,192,Ayaan Gupta, Ayaan Gupta ,+91-85708-61206,857 086 1206,AyAaN.GuPtA1@oUtLoOk.cOm,ayaan.gupta1@outlook.com,phone/email/swapped-name variant
+P3_003,122,123,117,118,Anvi Kaur, Anvi Kaur ,+916231577876,62315-77876,AnVi.kAuR2@yAhOo.cO.In,  AnVi.kAuR2@yAhOo.cO.In  ,phone/email/swapped-name variant
+P3_004,23,24,178,179,M. Siddharth,Siddharth Mittal,07979887861,797 988 7861,SiDdHaRtH.MiTtAl3@HoTmAiL.CoM,SIDDHARTH.MITTAL3@HOTMAIL.COM,initial/full name; phone/email/swapped-name variant
+P3_005,155,156,102,103,Aryan Chatterjee,,0 66842 58899,6684258899,aryan.chatterjee4@gmail.com,Aryan.chatterjee4@googlemail.com,phone/email/swapped-name variant
+P3_006,86,87,156,157,,T. Ghosh,0-619-096-2170,+91 (61909) 62170,TaNvI.GhOsH5@oUtLoOk.cOm,TANVI.GHOSH5@OUTLOOK.COM,phone/email/swapped-name variant
+P3_007,197,198,35,36,Suresh Siddiqui,Siddiqui Suresh,63116-65050,+91 63116 65050,suresh.siddiqui6@yahoo.co.in,,phone/email/swapped-name variant
+P3_008,64,65,82,83,Alok Mirza,A. Mirza,,+91-76091-15042,AlOk.mIrZa7@OuTlOoK.CoM,ALOK.MIRZA7@OUTLOOK.COM,phone/email/swapped-name variant
+P3_009,142,143,36,37,Seema Patel,S. Patel,9809407842,,SeEmA.PaTeL8@rEdIfFmAiL.CoM,SEEMA.PATEL8@REDIFFMAIL.COM,phone/email/swapped-name variant
+P3_010,177,178,153,154,Vihaan Gupta,Vihaan  Gupta,+91 (85850) 61788,08585061788,,vihaan.gupta9@hotmail.com,phone/email/swapped-name variant
+P3_011,59,60,91,92,Ananya Kaur,A. Kaur,+91 79480 82365,0 79480 82365,ANANYA.KAUR10@REDIFFMAIL.COM,ananya.kaur10@rediffmail.com,phone/email/swapped-name variant
+P3_012,56,57,25,26,Sara Mittal, Sara Mittal ,0 83900 60220,0-839-006-0220,SaRa.mItTaL11@OuTlOoK.CoM,Sara.mittal11@outlook.com,phone/email/swapped-name variant
+P3_012,128,129,25,26,Sara Mittal, Sara Mittal ,+91-83900-60220,0-839-006-0220,Sara.mittal11@outlook.com,Sara.mittal11@outlook.com,phone/email/swapped-name variant
+P3_013,154,155,176,177,Pranav Chatterjee,PRANAV CHATTERJEE,+916312541646,63125-41646,PRANAV.CHATTERJEE12@REDIFFMAIL.COM,Pranav.chatterjee12@rediffmail.com,phone/email/swapped-name variant
+P3_014,176,177,16,17,Sneha Ghosh,Sneha Ghosh,07748579002,7748579002,SNEHA.GHOSH13@YAHOO.CO.IN,sneha.ghosh13@yahoo.co.in,phone/email/swapped-name variant
+P3_014,176,177,76,77,Sneha Ghosh,SNEHA GHOSH,07748579002,774 857 9002,SNEHA.GHOSH13@YAHOO.CO.IN,  SnEhA.GhOsH13@YaHoO.Co.iN  ,phone/email/swapped-name variant
+P3_015,212,213,184,185,Md Omar Patel,Omar Patel,0 74847 17451,7484717451,omar.patel14@hotmail.com,Omar.patel14@hotmail.com,Mohd/Mohammed variant; phone/email/swapped-name variant
+P3_016,201,202,66,67,Ramesh Mirza,RAMESH MIRZA,0-709-711-9454,+91 (70971) 19454,RAMESH.MIRZA15@GOOGLEMAIL.COM,RaMeSh.mIrZa15@gMaIl.cOm,phone/email/swapped-name variant
+P3_017,43,44,152,153,Kavita Patel,Patel Kavita,62143-70626,+91 62143 70626,kavita.patel16@yahoo.co.in,KaViTa.pAtEl16@yAhOo.cO.In,phone/email/swapped-name variant
+P3_018,132,133,142,143,Sudha Gupta,Sudha  Gupta,608 315 6920,+91-60831-56920,Sudha.gupta17@yahoo.co.in,SuDhA.GuPtA17@YaHoO.Co.iN,phone/email/swapped-name variant
+P3_019,159,160,49,50,Reyansh Kaur,REYANSH KAUR,8958174761,+918958174761,  ReYaNsH.KaUr18@oUtLoOk.cOm  ,ReYaNsH.KaUr18@oUtLoOk.cOm,phone/email/swapped-name variant
+P3_020,174,175,6,7,Aadhya Mittal,AADHYA MITTAL,+91 (81324) 89669,08132489669,AADHYA.MITTAL19@OUTLOOK.COM,Aadhya.mittal19@outlook.com,phone/email/swapped-name variant
+P3_021,94,95,161,162,C. Rohan,Rohan Chatterjee,+91 69985 65908,0 69985 65908,RoHaN.ChAtTeRjEe20@gMaIl.cOm,rohan.chatterjee20@googlemail.com,initial/full name; phone/email/swapped-name variant
+P3_022,185,186,164,165,,Y. Ghosh,+91-70417-91397,0-704-179-1397,yash.ghosh21@gmail.com,yash.ghosh21@googlemail.com,phone/email/swapped-name variant
+P3_023,25,26,17,18,Meera Siddiqui,,,62374-14527,MeErA.SiDdIqUi22@rEdIfFmAiL.CoM,meera.siddiqui22@rediffmail.com,phone/email/swapped-name variant
+P3_023,149,150,17,18,M. Siddiqui,,,62374-14527,MEERA.SIDDIQUI22@REDIFFMAIL.COM,meera.siddiqui22@rediffmail.com,phone/email/swapped-name variant
+P3_024,80,81,77,78,Rajesh Mirza, Rajesh Mirza ,08629806211,862 980 6211,RaJeSh.mIrZa23@gOoGlEmAiL.CoM,Rajesh.mirza23@gmail.com,phone/email/swapped-name variant
+P3_025,140,141,95,96,Deepak Patel, Deepak Patel ,0 68404 00018,,DeEpAk.pAtEl24@oUtLoOk.cOm,  Deepak.patel24@outlook.com  ,phone/email/swapped-name variant
+P3_026,165,166,85,86,Suman Gupta,"Gupta, Suman",0-800-449-3552,+91 (80044) 93552,suman.gupta25@gmail.com,,phone/email/swapped-name variant
+P3_026,165,166,90,91,Suman Gupta,"Gupta, Suman",0-800-449-3552,+91 (80044) 93552,suman.gupta25@gmail.com,,phone/email/swapped-name variant
+P3_027,182,183,149,150,Aditya Kaur,A. Kaur,78765-68739,+91 78765 68739,,ADITYA.KAUR26@OUTLOOK.COM,phone/email/swapped-name variant
+P3_028,160,161,121,122,Ishaan Mittal,"Mittal, Ishaan",767 035 2830,+91-76703-52830,  Ishaan.mittal27@hotmail.com  ,ishaan.mittal27@hotmail.com,phone/email/swapped-name variant
+P3_029,191,192,158,159,Md Bilal Nair,Bilal Nair,6561982559,+916561982559,bilal.nair28@hotmail.com,bilal.nair28@hotmail.com,Mohd/Mohammed variant; phone/email/swapped-name variant
+P3_030,135,136,125,126,Nikhil Ghosh,"Ghosh, Nikhil",+91 (92584) 78816,09258478816,NiKhIl.gHoSh29@yAhOo.cO.In,nikhil.ghosh29@yahoo.co.in,phone/email/swapped-name variant
+P3_031,193,194,148,149,Pooja Siddiqui,"Siddiqui, Pooja",+91 68251 98878,0 68251 98878,PoOjA.SiDdIqUi30@gMaIl.cOm,pooja.siddiqui30@googlemail.com,phone/email/swapped-name variant
+P3_032,81,82,65,66,Neha Mirza,Mirza Neha,+91-70074-97195,0-700-749-7195,Neha.mirza31@hotmail.com,NEHA.MIRZA31@HOTMAIL.COM,phone/email/swapped-name variant
+P3_033,74,75,214,215,Dinesh Patel,Dinesh  Patel,+917456693804,74566-93804,DINESH.PATEL32@GOOGLEMAIL.COM,DiNeSh.pAtEl32@gMaIl.cOm,phone/email/swapped-name variant
+P3_034,13,14,220,221,Anita Gupta,A. Gupta,79840-07349,798 400 7349,AnItA.GuPtA33@HoTmAiL.CoM,ANITA.GUPTA33@HOTMAIL.COM,phone/email/swapped-name variant
+P3_034,118,119,220,221,Anita Gupta,A. Gupta,07984007349,798 400 7349,anita.gupta33@hotmail.com,ANITA.GUPTA33@HOTMAIL.COM,phone/email/swapped-name variant
+P3_035,199,200,96,97,Usha Kaur, Usha Kaur ,0 83581 87502,8358187502,UsHa.kAuR34@YaHoO.Co.iN,Usha.kaur34@yahoo.co.in,phone/email/swapped-name variant
+P3_036,77,78,143,144,Sai Mittal,Mittal Sai,0-848-692-7818,+91 (84869) 27818,Sai.mittal35@yahoo.co.in,  SAI.MITTAL35@YAHOO.CO.IN  ,phone/email/swapped-name variant
+P3_037,48,49,141,142,Myra Chatterjee,Chatterjee Myra,66817-62293,+91 66817 62293,  Myra.chatterjee36@outlook.com  ,MyRa.cHaTtErJeE36@OuTlOoK.CoM,phone/email/swapped-name variant
+P3_038,99,100,94,95,,G. Kavya,,+91 60667 81830,KaVyA.GhOsH37@GmAiL.CoM,kavya.ghosh37@gmail.com,initial/full name; phone/email/swapped-name variant
+P3_038,99,100,139,140,,Kavya Ghosh,,+91-60667-81830,KaVyA.GhOsH37@GmAiL.CoM,kavya.ghosh37@googlemail.com,initial/full name; phone/email/swapped-name variant
+P3_039,8,9,215,216,Harsh Siddiqui,HARSH SIDDIQUI,9182875497,+919182875497,HARSH.SIDDIQUI38@YAHOO.CO.IN,HARSH.SIDDIQUI38@YAHOO.CO.IN,phone/email/swapped-name variant
+P3_040,20,21,182,183,Shruti Mirza, Shruti Mirza ,+91 (91218) 47759,09121847759,SHRUTI.MIRZA39@REDIFFMAIL.COM,SHRUTI.MIRZA39@REDIFFMAIL.COM,phone/email/swapped-name variant
+P3_041,156,157,14,15,Vikram Patel,,+91 87136 84297,,Vikram.patel40@gmail.com,vikram.patel40@googlemail.com,phone/email/swapped-name variant
+P3_042,10,11,133,134,Manoj Gupta,M. Gupta,+91-68283-72586,0-682-837-2586,manoj.gupta41@yahoo.co.in,manoj.gupta41@yahoo.co.in,phone/email/swapped-name variant
+P3_043,76,77,126,127,Mohd. Farhan Menon,Farhan Menon,+919631072966,96310-72966,farhan.menon42@outlook.com,FARHAN.MENON42@OUTLOOK.COM,Mohd/Mohammed variant; phone/email/swapped-name variant
+P3_044,45,46,190,191,Vivaan Mittal, Vivaan Mittal ,08081218832,808 121 8832,,VIVAAN.MITTAL43@HOTMAIL.COM,phone/email/swapped-name variant
+P3_045,171,172,140,141,Krishna  Chatterjee,KRISHNA CHATTERJEE,870 878 7011,8708787011,KRISHNA.CHATTERJEE44@YAHOO.CO.IN,,phone/email/swapped-name variant
+P3_045,175,176,140,141,Krishna Chatterjee,KRISHNA CHATTERJEE,0 87087 87011,8708787011,KRISHNA.CHATTERJEE44@YAHOO.CO.IN,,phone/email/swapped-name variant
+P3_046,198,199,2,3,Prisha Ghosh,P. Ghosh,0-901-917-2767,+91 (90191) 72767,  Prisha.ghosh45@hotmail.com  ,Prisha.ghosh45@hotmail.com,phone/email/swapped-name variant
+P3_047,173,174,104,105,Karthik Siddiqui,"Siddiqui, Karthik",70754-09916,+91 70754 09916,karthik.siddiqui46@yahoo.co.in,  Karthik.siddiqui46@yahoo.co.in  ,phone/email/swapped-name variant
+P3_048,26,27,124,125,Raghav Mirza,R. Mirza,868 895 4501,+91-86889-54501,Raghav.mirza47@gmail.com,RAGHAV.MIRZA47@GOOGLEMAIL.COM,phone/email/swapped-name variant
+P3_049,187,188,210,211,Aishwarya Patel, Aishwarya Patel ,8851858858,+918851858858,aishwarya.patel48@yahoo.co.in,AISHWARYA.PATEL48@YAHOO.CO.IN,phone/email/swapped-name variant
+P3_050,207,208,51,52,Mahesh Gupta, Mahesh Gupta ,+91 (95872) 75794,+91-95872-75794,MAHESH.GUPTA49@REDIFFMAIL.COM,mahesh.gupta49@rediffmail.com,phone/email/swapped-name variant
+P3_050,207,208,72,73,Mahesh Gupta, Mahesh Gupta ,+91 (95872) 75794,09587275794,MAHESH.GUPTA49@REDIFFMAIL.COM,Mahesh.gupta49@rediffmail.com,phone/email/swapped-name variant
+P3_051,180,181,12,13,Sunita Kaur,S. Kaur,+91 87447 25569,0 87447 25569,Sunita.kaur50@hotmail.com,sunita.kaur50@hotmail.com,phone/email/swapped-name variant
+P3_052,69,70,74,75,Asha Mittal,"Mittal, Asha",+91-79524-70205,0-795-247-0205,asha.mittal51@yahoo.co.in,asha.mittal51@yahoo.co.in,phone/email/swapped-name variant
+P3_053,12,13,67,68,Arjun Chatterjee,ARJUN CHATTERJEE,,60499-09201,ArJuN.ChAtTeRjEe52@gMaIl.cOm,ARJUN.CHATTERJEE52@GOOGLEMAIL.COM,phone/email/swapped-name variant
+P3_054,14,15,155,156,,DIYA GHOSH,09203452365,920 345 2365,DiYa.gHoSh53@yAhOo.cO.In,DiYa.gHoSh53@yAhOo.cO.In,phone/email/swapped-name variant
+P3_055,4,5,136,137,S. Nandini,Nandini Siddiqui,0 74084 27597,7408427597,  nandini.siddiqui54@gmail.com  ,NaNdInI.SiDdIqUi54@gOoGlEmAiL.CoM,initial/full name; phone/email/swapped-name variant
+P3_056,2,3,174,175,Varun Mirza,Mirza Varun,7630203631,+91 (76302) 03631,VaRuN.MiRzA55@GoOgLeMaIl.cOm,varun.mirza55@gmail.com,phone/email/swapped-name variant
+P3_056,89,90,174,175,Varun Mirza,Mirza Varun,0-763-020-3631,+91 (76302) 03631,VARUN.MIRZA55@GOOGLEMAIL.COM,varun.mirza55@gmail.com,phone/email/swapped-name variant
+P3_057,72,73,127,128,Md Shahid Joshi,Shahid Joshi,91735-77412,,SHAHID.JOSHI56@YAHOO.CO.IN,shahid.joshi56@yahoo.co.in,Mohd/Mohammed variant; phone/email/swapped-name variant
+P3_058,96,97,28,29,Komal Gupta, Komal Gupta ,638 820 5057,+91-63882-05057,KOMAL.GUPTA57@OUTLOOK.COM,  KOMAL.GUPTA57@OUTLOOK.COM  ,phone/email/swapped-name variant
+P3_059,164,165,100,101,Sanjay Kaur,,8513589891,+918513589891,sanjay.kaur58@googlemail.com,Sanjay.kaur58@gmail.com,phone/email/swapped-name variant
+P3_060,9,10,112,113,Rekha Mittal, Rekha Mittal ,+91 (61356) 89970,06135689970,Rekha.mittal59@googlemail.com,Rekha.mittal59@gmail.com,phone/email/swapped-name variant
+P3_061,203,204,7,8,Aarav Chatterjee,"Chatterjee, Aarav",+91 78840 44198,0 78840 44198,,AARAV.CHATTERJEE60@HOTMAIL.COM,phone/email/swapped-name variant
+P3_062,124,125,89,90,Ayaan Ghosh, Ayaan Ghosh ,+91-98779-52387,0-987-795-2387,AyAaN.GhOsH61@ReDiFfMaIl.cOm,ayaan.ghosh61@rediffmail.com,phone/email/swapped-name variant
+P3_062,124,125,105,106,Ayaan Ghosh,Ayaan Ghosh,+91-98779-52387,+919877952387,AyAaN.GhOsH61@ReDiFfMaIl.cOm,ayaan.ghosh61@rediffmail.com,phone/email/swapped-name variant
+P3_063,55,56,73,74,Anvi Siddiqui,"Siddiqui, Anvi",+916282843612,62828-43612,AnVi.sIdDiQuI62@YaHoO.Co.iN,Anvi.siddiqui62@yahoo.co.in,phone/email/swapped-name variant
+P3_064,152,153,1,2,Siddharth Mirza, Siddharth Mirza ,07060188620,706 018 8620,  Siddharth.mirza63@gmail.com  ,,phone/email/swapped-name variant
+P3_065,65,66,193,194,Aryan Patel,Patel Aryan,0 91651 26831,9165126831,ARYAN.PATEL64@GMAIL.COM,ArYaN.PaTeL64@GoOgLeMaIl.cOm,phone/email/swapped-name variant
+P3_066,134,135,179,180,Tanvi Gupta,T. Gupta,0-884-148-9429,+91 (88414) 89429,Tanvi.gupta65@rediffmail.com,tanvi.gupta65@rediffmail.com,phone/email/swapped-name variant
+P3_067,58,59,208,209,SURESH KAUR,S. Kaur,+91 (60377) 03164,+91 60377 03164,SURESH.KAUR66@HOTMAIL.COM,SuReSh.kAuR66@HoTmAiL.CoM,phone/email/swapped-name variant
+P3_067,109,110,208,209,Suresh Kaur,S. Kaur,60377-03164,+91 60377 03164,SuReSh.kAuR66@HoTmAiL.CoM,SuReSh.kAuR66@HoTmAiL.CoM,phone/email/swapped-name variant
+P3_068,36,37,80,81,Alok Mittal,Mittal Alok,,+91-66518-04842,Alok.mittal67@outlook.com,AlOk.mItTaL67@OuTlOoK.CoM,phone/email/swapped-name variant
+P3_069,148,149,108,109,Seema Chatterjee, Seema Chatterjee ,9059596494,+919059596494,SeEmA.ChAtTeRjEe68@gOoGlEmAiL.CoM,  SeEmA.ChAtTeRjEe68@gMaIl.cOm  ,phone/email/swapped-name variant
+P3_070,24,25,8,9,,V. Ghosh,+91 (69964) 46371,06996446371,VIHAAN.GHOSH69@HOTMAIL.COM,ViHaAn.gHoSh69@hOtMaIl.cOm,phone/email/swapped-name variant

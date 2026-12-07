@@ -26,7 +26,7 @@ export default function HomePage() {
           </p>
           <HomeToolSearch />
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <Link href="/tools/csv-preview"><Button className="h-11 px-5">Explore the tools <ArrowRight size={16} /></Button></Link>
+            <Link href={`/tools/${featuredTool.slug}`}><Button className="h-11 px-5">Explore the tools <ArrowRight size={16} /></Button></Link>
             <span className="flex items-center gap-1.5 text-xs text-slate-500"><ShieldCheck size={15} className="text-emerald-600" /> Files stay on your device</span>
           </div>
           <div className="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-500">
@@ -42,11 +42,11 @@ export default function HomePage() {
             </div>
             <div className="mt-7 flex h-48 items-center justify-center rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-5">
               <div className="w-full max-w-[330px] rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
-                <div className="mb-3 flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-red-300" /><span className="h-2 w-2 rounded-full bg-amber-300" /><span className="h-2 w-2 rounded-full bg-emerald-300" /><span className="ml-auto text-[9px] text-slate-400">team-data.csv</span></div>
+                <div className="mb-3 flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-red-300" /><span className="h-2 w-2 rounded-full bg-amber-300" /><span className="h-2 w-2 rounded-full bg-emerald-300" /><span className="ml-auto text-[9px] text-slate-400">quarterly-export.xlsx</span></div>
                 <div className="grid grid-cols-3 gap-px overflow-hidden rounded-md border border-slate-100 bg-slate-100 text-[9px]">
-                  {["Name", "Email", "Team", "Alex", "alex@work.io", "Ops", "Sam", "sam@work.io", "Design"].map((cell, index) => <span className={`truncate px-2 py-2 ${index < 3 ? "bg-blue-50 font-semibold text-blue-700" : "bg-white text-slate-600"}`} key={index}>{cell}</span>)}
+                  {["Record", "Date", "Amount", "Sample 1", "14-Feb-2026", "₹8,400", "Sample 2", "20-Feb-2026", "₹19,250"].map((cell, index) => <span className={`truncate px-2 py-2 ${index < 3 ? "bg-blue-50 font-semibold text-blue-700" : "bg-white text-slate-600"}`} key={index}>{cell}</span>)}
                 </div>
-                <div className="mt-3 flex items-center justify-between text-[9px]"><span className="font-medium text-slate-500">CSV preview</span><span className="rounded bg-emerald-50 px-2 py-1 font-semibold text-emerald-700">Ready for Excel</span></div>
+                <div className="mt-3 flex items-center justify-between text-[9px]"><span className="font-medium text-slate-500">Formatted preview</span><span className="rounded bg-emerald-50 px-2 py-1 font-semibold text-emerald-700">Ready for Excel</span></div>
               </div>
             </div>
             <div className="mt-5 flex items-center gap-3">

@@ -1,4 +1,4 @@
-import { csvPreviewMeta } from "./csv-preview/meta";
+import { excelFormatterMeta } from "./excel-formatter/meta";
 
 export const categories = [
   { slug: "excel-sheets", label: "Excel & Sheets", description: "Make everyday spreadsheet work a little easier." },
@@ -18,7 +18,7 @@ export type ToolMetadata = {
   faq: readonly { question: string; answer: string }[];
 };
 
-export const tools: readonly ToolMetadata[] = [csvPreviewMeta];
+export const tools: readonly ToolMetadata[] = [excelFormatterMeta];
 
 export function getCategory(slug: string) {
   return categories.find((category) => category.slug === slug);

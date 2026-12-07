@@ -1,0 +1,5 @@
+Record ID;Order Date;Units;Revenue;Notes
+000042;03/04/2026;1,23,456;₹ 8400.50;"mixed date and text values"
+000043;14-Feb-2026;42;₹ 19,250.75;"comma, inside a quoted note"
++91 020 555 0180;2026-02-20;17;₹ 375.00;"phone stays as text"
+000044;03/04/2026;pending;₹ 120.00;"mixed numbers stay text"

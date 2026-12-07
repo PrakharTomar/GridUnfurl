@@ -20,7 +20,12 @@ import { Input } from "@/components/ui/input";
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isMac, setIsMac] = useState(false);
   const pathname = usePathname();
+
+  useEffect(() => {
+    setIsMac(/Mac|iPhone|iPad/.test(navigator.platform));
+  }, []);
 
   return (
     <div className="page-shell flex min-h-screen flex-col md:flex-row">
@@ -44,7 +49,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           </button>
         </div>
         <div className={`${mobileOpen ? "block" : "hidden"} px-3 pb-4 md:block md:px-4`}>
-          <SearchLauncher />
+          <SearchLauncher isMac={isMac} />
           <nav aria-label="Main navigation" className="mt-5 space-y-1">
             <NavLink href="/" label="All tools" icon={<LayoutGrid size={17} />} active={pathname === "/"} onClick={() => setMobileOpen(false)} />
             <p className="px-3 pb-1 pt-5 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-400">Browse categories</p>
@@ -97,7 +102,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   );
 }
 
-function SearchLauncher() {
+function SearchLauncher({ isMac }: { isMac: boolean }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const router = useRouter();
@@ -137,7 +142,7 @@ function SearchLauncher() {
       >
         <Search size={15} />
         <span className="flex-1">Search tools</span>
-        <kbd className="flex items-center gap-0.5 rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px]"><Command size={10} /> K</kbd>
+        <kbd className="flex items-center gap-0.5 rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px]">{isMac ? <><Command size={10} />K</> : "Ctrl K"}</kbd>
       </button>
       {open && (
         <div
