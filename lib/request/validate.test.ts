@@ -34,6 +34,23 @@ describe("validateRequest", () => {
     });
   });
 
+  it("limits the name to 100 characters", () => {
+    expect(validateRequest({ ...validRequest, name: "N".repeat(100) }).name).toBeUndefined();
+    expect(validateRequest({ ...validRequest, name: "N".repeat(101) }).name).toBe("Name must be 100 characters or fewer.");
+  });
+
+  it("limits the country to 60 characters", () => {
+    expect(validateRequest({ ...validRequest, country: "C".repeat(60) }).country).toBeUndefined();
+    expect(validateRequest({ ...validRequest, country: "C".repeat(61) }).country).toBe("Country must be 60 characters or fewer.");
+  });
+
+  it("limits a valid sample link to 500 characters", () => {
+    const linkAtLimit = `https://example.org/${"a".repeat(480)}`;
+    expect(linkAtLimit).toHaveLength(500);
+    expect(validateRequest({ ...validRequest, sampleLink: linkAtLimit }).sampleLink).toBeUndefined();
+    expect(validateRequest({ ...validRequest, sampleLink: `${linkAtLimit}a` }).sampleLink).toBe("Sample link must be 500 characters or fewer.");
+  });
+
   it("enforces the task length boundaries", () => {
     expect(validateRequest({ ...validRequest, task: "a".repeat(19) }).task).toBe("Describe the task in at least 20 characters.");
     expect(validateRequest({ ...validRequest, task: "a".repeat(2001) }).task).toBe("Keep the description to 2,000 characters or fewer.");
