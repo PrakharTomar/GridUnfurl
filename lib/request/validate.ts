@@ -27,6 +27,7 @@ const sourcePattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export function validateRequest(values: RequestFormValues): RequestErrors {
   const errors: RequestErrors = {};
+  const name = values.name.trim();
 
   if (values.website.trim()) {
     errors.form = "We couldn't submit this request. Please email us instead.";
@@ -36,8 +37,10 @@ export function validateRequest(values: RequestFormValues): RequestErrors {
     errors.form = "Please wait a moment before submitting your request.";
   }
 
-  if (!values.name.trim()) {
+  if (!name) {
     errors.name = "Enter your name.";
+  } else if (name.length > 100) {
+    errors.name = "Name must be 100 characters or fewer.";
   }
   if (!values.email.trim()) {
     errors.email = "Enter your email address.";
@@ -60,8 +63,14 @@ export function validateRequest(values: RequestFormValues): RequestErrors {
   }
 
   const sampleLink = values.sampleLink.trim();
-  if (sampleLink && !urlPattern.test(sampleLink)) {
+  if (sampleLink.length > 500) {
+    errors.sampleLink = "Sample link must be 500 characters or fewer.";
+  } else if (sampleLink && !urlPattern.test(sampleLink)) {
     errors.sampleLink = "Enter a valid link starting with http:// or https://.";
+  }
+
+  if (values.country.trim().length > 60) {
+    errors.country = "Country must be 60 characters or fewer.";
   }
 
   if (values.source && !sourcePattern.test(values.source)) {

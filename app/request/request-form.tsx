@@ -138,7 +138,7 @@ export function RequestForm({ endpoint }: Props) {
 
       <div>
         <label className="text-sm font-semibold text-slate-800" htmlFor="request-name">Name <span aria-hidden="true" className="text-red-700">*</span></label>
-        <input aria-describedby={errors.name ? "request-name-error" : undefined} aria-invalid={Boolean(errors.name)} autoComplete="name" className={inputClass} id="request-name" name="name" onChange={(event) => update("name", event.target.value)} required value={values.name} />
+        <input aria-describedby={errors.name ? "request-name-error" : undefined} aria-invalid={Boolean(errors.name)} autoComplete="name" className={inputClass} id="request-name" maxLength={100} name="name" onChange={(event) => update("name", event.target.value)} required value={values.name} />
         <FieldError id="request-name-error">{errors.name}</FieldError>
       </div>
 
@@ -188,14 +188,14 @@ export function RequestForm({ endpoint }: Props) {
 
       <div>
         <label className="text-sm font-semibold text-slate-800" htmlFor="request-sample-link">Link to a sample file <span className="font-normal text-slate-500">(optional)</span></label>
-        <input aria-describedby={errors.sampleLink ? "request-sample-link-error" : undefined} aria-invalid={Boolean(errors.sampleLink)} className={inputClass} id="request-sample-link" name="sampleLink" onChange={(event) => update("sampleLink", event.target.value)} placeholder="https://" type="url" value={values.sampleLink} />
+        <input aria-describedby={errors.sampleLink ? "request-sample-link-error" : undefined} aria-invalid={Boolean(errors.sampleLink)} className={inputClass} id="request-sample-link" maxLength={500} name="sampleLink" onChange={(event) => update("sampleLink", event.target.value)} placeholder="https://" type="url" value={values.sampleLink} />
         <p className="mt-1.5 text-xs leading-5 text-slate-500">Remove any personal or confidential data first.</p>
         <FieldError id="request-sample-link-error">{errors.sampleLink}</FieldError>
       </div>
 
       <div>
         <label className="text-sm font-semibold text-slate-800" htmlFor="request-country">Country <span className="font-normal text-slate-500">(optional)</span></label>
-        <input aria-describedby={errors.country ? "request-country-error" : undefined} aria-invalid={Boolean(errors.country)} autoComplete="country-name" className={inputClass} id="request-country" name="country" onChange={(event) => update("country", event.target.value)} value={values.country} />
+        <input aria-describedby={errors.country ? "request-country-error" : undefined} aria-invalid={Boolean(errors.country)} autoComplete="country-name" className={inputClass} id="request-country" maxLength={60} name="country" onChange={(event) => update("country", event.target.value)} value={values.country} />
         <FieldError id="request-country-error">{errors.country}</FieldError>
       </div>
 

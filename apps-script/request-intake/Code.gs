@@ -87,10 +87,7 @@ function doPost(e) {
       sendNotification(spreadsheet, requestId, timestamp, input, sourcePage);
     } catch (mailError) {
       console.error("Request saved but notification email failed.", mailError);
-      return jsonResponse({
-        ok: false,
-        error: "Your request was saved as " + requestId + ", but we couldn't send the notification email. Please email gridunfurl@gmail.com if you need help.",
-      });
+      return jsonResponse({ ok: true, id: requestId });
     }
 
     return jsonResponse({ ok: true, id: requestId });
@@ -125,6 +122,7 @@ function validateRequest(data) {
   if (data.website.trim()) return "We couldn't submit this request. Please email us instead.";
   if (!isFinite(data.elapsedMs) || data.elapsedMs < 3000) return "Please wait a moment before submitting your request.";
   if (!data.name) return "Enter your name.";
+  if (data.name.length > 100) return "Name must be 100 characters or fewer.";
   if (!data.email) return "Enter your email address.";
   if (!REQUEST_EMAIL_PATTERN.test(data.email)) return "Enter a valid email address.";
   if (data.task.length < 20) return "Describe the task in at least 20 characters.";
@@ -133,9 +131,11 @@ function validateRequest(data) {
     return "Choose at least one tool involved.";
   }
   if (REQUEST_FREQUENCIES.indexOf(data.frequency) === -1) return "Choose how often you do this task.";
+  if (data.sampleLink.length > 500) return "Sample link must be 500 characters or fewer.";
   if (data.sampleLink && !REQUEST_URL_PATTERN.test(data.sampleLink)) {
     return "Enter a valid link starting with http:// or https://.";
   }
+  if (data.country.length > 60) return "Country must be 60 characters or fewer.";
   if (data.source && !REQUEST_SOURCE_PATTERN.test(data.source)) {
     return "We couldn't read the page this request came from.";
   }
