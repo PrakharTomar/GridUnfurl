@@ -102,22 +102,23 @@ describe("tier rules", () => {
     expect(determineTier(0.6, "confirm", "neutral")).toBe("Matched");
     expect(determineTier(0.49, "confirm", "neutral")).toBe("Possible");
     expect(determineTier(0.92, "neutral", "neutral")).toBe("Matched");
-    expect(determineTier(0.92, "contradict", "contradict")).toBe("Possible");
+    expect(determineTier(0.92, "contradict", "contradict")).toBeUndefined();
+    expect(determineTier(0.92, "contradict", "neutral")).toBe("Possible");
     expect(determineTier(0.8, "neutral", "confirm")).toBe("Matched");
-    expect(determineTier(0.91, "neutral", "neutral")).toBe("Matched");
-    expect(determineTier(0.89, "neutral", "neutral")).toBeUndefined();
+    expect(determineTier(0.8, "neutral", "neutral")).toBeUndefined();
+    expect(determineTier(0.74, "neutral", "neutral")).toBeUndefined();
   });
 
   it("moves each name threshold by 0.05 for Strict and Loose", () => {
     expect(getMatchThresholds("strict")).toEqual({
       contact: 0.55,
-      supportedName: 0.95,
-      strongName: 0.95,
+      supportedName: 0.97,
+      strongName: 0.97,
     });
     expect(getMatchThresholds("loose")).toEqual({
       contact: 0.45,
-      supportedName: 0.85,
-      strongName: 0.85,
+      supportedName: 0.87,
+      strongName: 0.87,
     });
     expect(determineTier(0.54, "confirm", "neutral", "strict")).toBe("Possible");
     expect(determineTier(0.55, "confirm", "neutral", "strict")).toBe("Matched");
@@ -128,9 +129,10 @@ describe("tier rules", () => {
       keys({ name: "Aarav Shah", phone: "+91 9876543210", email: "a@example.org" }),
       keys({ name: "Aarav Shah", phone: "+91 9123456780", email: "other@example.net" }),
     );
-    expect(result.tier).toBe("Possible");
+    expect(result.tier).toBeUndefined();
     expect(result.phoneEvidence).toBe("contradict");
     expect(result.emailEvidence).toBe("contradict");
+    expect(result.reasons).toContain("Phone differs");
   });
 
   it("marks matching contact details with no name as Possible", () => {
@@ -163,6 +165,7 @@ describe("candidate blocking and assignment", () => {
     const result = matchLists([], [{ name: "Person One" }, { name: "Person Two" }]);
     expect(result.assignments).toEqual([]);
     expect(result.unmatchedBRows).toEqual([1, 2]);
+    expect(result.duplicateBRows).toEqual([]);
     expect(matchLists([{ name: "Person One" }], []).assignments[0]?.tier).toBe("Not found");
   });
 
@@ -177,7 +180,7 @@ describe("candidate blocking and assignment", () => {
     )).toThrow("Map at least one column that both lists share.");
   });
 
-  it("flags multiple A rows assigned to the same B row as possible duplicates", () => {
+  it("keeps duplicate A assignments Matched and adds cross-reference notes", () => {
     const result = matchLists(
       [
         { name: "Aarav Shah", phone: "+91 9876543210" },
@@ -185,22 +188,64 @@ describe("candidate blocking and assignment", () => {
       ],
       [{ name: "Aarav Shah", phone: "+91 9876543210" }],
     );
-    expect(result.assignments.map((assignment) => assignment.tier)).toEqual(["Possible", "Possible"]);
+    expect(result.assignments.map((assignment) => assignment.tier)).toEqual(["Matched", "Matched"]);
     expect(result.assignments[0]?.duplicateARows).toEqual([2]);
     expect(result.assignments[1]?.duplicateARows).toEqual([1]);
+    expect(result.assignments[0]?.reasons).toContain("Possible duplicate in A");
+    expect(result.assignments[0]?.reasons).toContain("Also matched by A row 2");
+    expect(result.assignments[1]?.reasons).toContain("Also matched by A row 1");
   });
 
-  it("demotes a match when another qualifying candidate is within five points", () => {
+  it("does not demote for close B candidates that are duplicates", () => {
     const result = matchLists(
       [{ name: "Aarav Shah", phone: "+91 9876543210" }],
       [
         { name: "Aarav Shah", phone: "+91 9876543210" },
         { name: "Aarav Shah", phone: "+91 9876543210" },
+      ],
+    );
+    expect(result.assignments[0]?.tier).toBe("Matched");
+    expect(result.assignments[0]?.reasons).toContain("Also matches B row 2");
+    expect(result.duplicateBRows).toEqual([
+      { rowNumber: 2, duplicateOfRow: 1, reason: "Duplicate in B of row 1" },
+    ]);
+    expect(result.unmatchedBRows).toEqual([]);
+  });
+
+  it("recognises close B duplicates from a strong name score without contradictions", () => {
+    const result = matchLists(
+      [{ name: "Aarav Shah" }],
+      [{ name: "Aarav Shah" }, { name: "Aarav Shah" }],
+    );
+    expect(result.assignments[0]?.tier).toBe("Matched");
+    expect(result.duplicateBRows).toEqual([
+      { rowNumber: 2, duplicateOfRow: 1, reason: "Duplicate in B of row 1" },
+    ]);
+    expect(result.unmatchedBRows).toEqual([]);
+  });
+
+  it("demotes when close B candidates are not duplicates", () => {
+    const result = matchLists(
+      [{ name: "Aarav Shah" }],
+      [
+        { name: "Aarav Shah", phone: "+91 9876543210", email: "one@example.org" },
+        { name: "Aarav Shah", phone: "+91 9123456780", email: "two@example.net" },
       ],
     );
     expect(result.assignments[0]?.tier).toBe("Possible");
-    expect(result.assignments[0]?.closeCandidateRows).toEqual([2]);
-    expect(result.unmatchedBRows).toEqual([2]);
+    expect(result.assignments[0]?.reasons).toContain("2 close candidates");
+    expect(result.duplicateBRows).toEqual([]);
+  });
+
+  it("returns a strongly similar name with two contradictory contacts as Not found", () => {
+    const result = matchLists(
+      [{ name: "Aarav Shah", phone: "+91 9876543210", email: "a@example.org" }],
+      [{ name: "Aarav Shah", phone: "+91 9123456780", email: "other@example.net" }],
+    );
+    expect(result.assignments[0]?.tier).toBe("Not found");
+    expect(result.assignments[0]?.reasons).toEqual([
+      "Same name as B row 1, but phone and email differ",
+    ]);
   });
 
   it("enforces the documented per-list row limit", () => {

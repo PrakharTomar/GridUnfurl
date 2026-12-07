@@ -1,8 +1,9 @@
 import { generateCandidates } from "./blocking";
 import { buildMatchKeys, getSharedMappedFields } from "./keys";
-import { scorePair } from "./score";
+import { getMatchThresholds, scorePair } from "./score";
 import type {
   CanonicalMatchKeys,
+  DuplicateBRow,
   MatchAssignment,
   MatchOptions,
   MatchRow,
@@ -43,41 +44,74 @@ export function matchLists(
   ));
 
   const candidatesByA = Array.from({ length: rowsA.length }, () => [] as ScoredCandidate[]);
+  const contradictedByA = Array.from({ length: rowsA.length }, () => [] as ScoredCandidate[]);
   for (const pair of generateCandidates(keysA, keysB)) {
     const a = keysA[pair.aIndex];
     const b = keysB[pair.bIndex];
     if (!a || !b) continue;
     const assessment = scorePair(a, b, options.strictness);
     if (assessment.tier) candidatesByA[pair.aIndex]?.push({ bIndex: pair.bIndex, assessment });
+    else if (
+      assessment.nameScore >= getStrongNameThreshold(options.strictness) &&
+      assessment.phoneEvidence === "contradict" &&
+      assessment.emailEvidence === "contradict"
+    ) {
+      contradictedByA[pair.aIndex]?.push({ bIndex: pair.bIndex, assessment });
+    }
   }
 
+  const duplicateBByRow = new Map<number, number>();
   const assignments = candidatesByA.map((candidates, aIndex): MatchAssignment => {
-    const ordered = candidates.sort((left, right) =>
-      right.assessment.displayScore - left.assessment.displayScore ||
-      right.assessment.nameScore - left.assessment.nameScore ||
-      left.bIndex - right.bIndex
-    );
+    const ordered = orderCandidates(candidates);
     const best = ordered[0];
-    if (!best) return { listARow: keysA[aIndex]?.rowNumber ?? aIndex + 1, tier: "Not found", reasons: [] };
+    if (!best) {
+      const contradicted = orderCandidates(contradictedByA[aIndex] ?? [])[0];
+      const bRow = contradicted ? keysB[contradicted.bIndex]?.rowNumber ?? contradicted.bIndex + 1 : undefined;
+      return {
+        listARow: keysA[aIndex]?.rowNumber ?? aIndex + 1,
+        tier: "Not found",
+        reasons: bRow === undefined
+          ? []
+          : [`Same name as B row ${bRow}, but phone and email differ`],
+      };
+    }
 
-    const second = ordered[1];
-    const closeCandidateRows = second &&
-      best.assessment.displayScore - second.assessment.displayScore <= 5
-      ? [keysB[second.bIndex]?.rowNumber ?? second.bIndex + 1]
-      : undefined;
+    const aKeys = keysA[aIndex];
+    const closeCandidates = ordered.slice(1).filter((candidate) =>
+      best.assessment.displayScore - candidate.assessment.displayScore <= 5
+    );
+    const duplicateCandidates = closeCandidates.filter((candidate) => {
+      const bestKeys = keysB[best.bIndex];
+      const candidateKeys = keysB[candidate.bIndex];
+      if (!bestKeys || !candidateKeys || !areDuplicateBRows(bestKeys, candidateKeys, options.strictness)) return false;
+      const bestRow = bestKeys.rowNumber;
+      const candidateRow = candidateKeys.rowNumber;
+      if (candidateRow !== bestRow && !duplicateBByRow.has(candidateRow)) {
+        duplicateBByRow.set(candidateRow, bestRow);
+      }
+      return true;
+    });
+    const duplicateBRows = duplicateCandidates
+      .map((candidate) => keysB[candidate.bIndex]?.rowNumber ?? candidate.bIndex + 1);
+    const ambiguousCandidates = closeCandidates.filter((candidate) => !duplicateCandidates.includes(candidate));
+    const closeCandidateRows = ambiguousCandidates.map((candidate) =>
+      keysB[candidate.bIndex]?.rowNumber ?? candidate.bIndex + 1
+    );
     const reasons = [...best.assessment.reasons];
-    if (closeCandidateRows) reasons.push("2 close candidates");
-    const demoted = best.assessment.tier === "Matched" && closeCandidateRows !== undefined;
+    for (const row of duplicateBRows) reasons.push(`Also matches B row ${row}`);
+    if (closeCandidateRows.length > 0) reasons.push("2 close candidates");
+    const demoted = best.assessment.tier === "Matched" && closeCandidateRows.length > 0;
     if (demoted) reasons.push("Demoted to Possible");
 
     return {
-      listARow: keysA[aIndex]?.rowNumber ?? aIndex + 1,
+      listARow: aKeys?.rowNumber ?? aIndex + 1,
       listBRow: keysB[best.bIndex]?.rowNumber ?? best.bIndex + 1,
       tier: demoted ? "Possible" : best.assessment.tier ?? "Possible",
       displayScore: best.assessment.displayScore,
       nameScore: best.assessment.nameScore,
       reasons,
-      ...(closeCandidateRows ? { closeCandidateRows } : {}),
+      ...(closeCandidateRows.length > 0 ? { closeCandidateRows } : {}),
+      ...(duplicateBRows.length > 0 ? { duplicateBRows } : {}),
     };
   });
 
@@ -85,11 +119,19 @@ export function matchLists(
   const assignedB = new Set(assignments.flatMap((assignment) =>
     assignment.listBRow === undefined ? [] : [assignment.listBRow]
   ));
+  const duplicateBRows: DuplicateBRow[] = [...duplicateBByRow.entries()]
+    .map(([rowNumber, duplicateOfRow]) => ({
+      rowNumber,
+      duplicateOfRow,
+      reason: `Duplicate in B of row ${duplicateOfRow}`,
+    }))
+    .sort((left, right) => left.rowNumber - right.rowNumber);
+  const excludedB = new Set([...assignedB, ...duplicateBByRow.keys()]);
   const unmatchedBRows = keysB
-    .filter((row) => !assignedB.has(row.rowNumber))
+    .filter((row) => !excludedB.has(row.rowNumber))
     .map((row) => row.rowNumber);
 
-  return { assignments, unmatchedBRows };
+  return { assignments, unmatchedBRows, duplicateBRows };
 }
 
 function validateRowLimit(rows: readonly MatchRow[], label: string): void {
@@ -111,9 +153,44 @@ function flagDuplicateAssignments(assignments: MatchAssignment[]): void {
     if (group.length < 2) continue;
     const otherRows = group.map((assignment) => assignment.listARow);
     for (const assignment of group) {
-      assignment.tier = "Possible";
       assignment.reasons.push("Possible duplicate in A");
       assignment.duplicateARows = otherRows.filter((row) => row !== assignment.listARow);
+      for (const otherRow of assignment.duplicateARows) {
+        assignment.reasons.push(`Also matched by A row ${otherRow}`);
+      }
     }
   }
+}
+
+function orderCandidates(candidates: readonly ScoredCandidate[]): ScoredCandidate[] {
+  return [...candidates].sort((left, right) =>
+    right.assessment.displayScore - left.assessment.displayScore ||
+    right.assessment.nameScore - left.assessment.nameScore ||
+    left.bIndex - right.bIndex
+  );
+}
+
+function areDuplicateBRows(
+  left: CanonicalMatchKeys,
+  right: CanonicalMatchKeys,
+  strictness: MatchOptions["strictness"],
+): boolean {
+  if (intersects(left.phoneKeys, right.phoneKeys) || intersects(
+    left.emails.map((email) => email.key),
+    right.emails.map((email) => email.key),
+  )) {
+    return true;
+  }
+  const assessment = scorePair(left, right, strictness);
+  return assessment.nameScore >= 0.92 &&
+    assessment.phoneEvidence !== "contradict" &&
+    assessment.emailEvidence !== "contradict";
+}
+
+function intersects(left: readonly string[], right: readonly string[]): boolean {
+  return left.some((value) => right.includes(value));
+}
+
+function getStrongNameThreshold(strictness: MatchOptions["strictness"]): number {
+  return getMatchThresholds(strictness).strongName;
 }

@@ -12,6 +12,8 @@ type Accuracy = {
   matchedRecall: number;
   matchedPossibleRecall: number;
   possiblePercent: number;
+  possibleByReason: Map<string, number>;
+  missedA: Array<{ row: number; reason: string }>;
 };
 
 const requestedSets = process.env.MATCH_ACCURACY_SETS
@@ -30,30 +32,56 @@ describe("List Matcher fixture accuracy", () => {
       const registrations = parseCsv(readFileSync(new URL(`${base}registrations.csv`, import.meta.url), "utf8"))
         .map(toMatchRow);
       const answerKey = parseCsv(readFileSync(new URL(`${base}answer-key.csv`, import.meta.url), "utf8"));
-      // Recall uses answer-key pair rows; the engine emits at most one B row for each A row.
-      const expectedPairs = answerKey.map((row) => `${row.outreach_row}:${row.registrations_row}`);
-      const expectedSet = new Set(expectedPairs);
+      const expectedByA = new Map<number, Set<number>>();
+      for (const row of answerKey) {
+        const aRow = Number(row.outreach_row);
+        const bRow = Number(row.registrations_row);
+        const expected = expectedByA.get(aRow) ?? new Set<number>();
+        expected.add(bRow);
+        expectedByA.set(aRow, expected);
+      }
 
       const { assignments } = matchLists(outreach, registrations);
       const matched = assignments.filter((assignment) => assignment.tier === "Matched");
       const possible = assignments.filter((assignment) => assignment.tier === "Possible");
+      const isCorrect = (assignment: (typeof assignments)[number]) =>
+        assignment.listBRow !== undefined &&
+        expectedByA.get(assignment.listARow)?.has(assignment.listBRow) === true;
       const found = assignments.filter((assignment) =>
-        assignment.listBRow !== undefined && expectedSet.has(`${assignment.listARow}:${assignment.listBRow}`)
+        (assignment.tier === "Matched" || assignment.tier === "Possible") && isCorrect(assignment)
       );
-      const correctlyMatched = matched.filter((assignment) =>
-        assignment.listBRow !== undefined && expectedSet.has(`${assignment.listARow}:${assignment.listBRow}`)
-      );
+      const correctlyMatched = matched.filter(isCorrect);
+      const assignmentByA = new Map(assignments.map((assignment) => [assignment.listARow, assignment]));
+      const possibleByReason = new Map<string, number>();
+      for (const assignment of possible) {
+        const reason = possibleReason(assignment.reasons);
+        possibleByReason.set(reason, (possibleByReason.get(reason) ?? 0) + 1);
+      }
+      const missedA = [...expectedByA.entries()]
+        .filter(([aRow, expected]) => {
+          const assignment = assignmentByA.get(aRow);
+          return !assignment || assignment.listBRow === undefined || !expected.has(assignment.listBRow);
+        })
+        .map(([row, _expected]) => ({
+          row,
+          reason: assignmentByA.get(row)?.reasons.join(" · ") || "No candidate qualified",
+        }));
       const accuracy: Accuracy = {
         set,
         matchedPrecision: percent(correctlyMatched.length, matched.length),
-        matchedRecall: percent(correctlyMatched.length, expectedPairs.length),
-        matchedPossibleRecall: percent(found.length, expectedPairs.length),
+        matchedRecall: percent(correctlyMatched.length, expectedByA.size),
+        matchedPossibleRecall: percent(found.length, expectedByA.size),
         possiblePercent: percent(possible.length, outreach.length),
+        possibleByReason,
+        missedA,
       };
       results.push(accuracy);
 
       expect(assignments).toHaveLength(outreach.length);
       expect(accuracy.matchedPrecision, "Matched precision").toBeGreaterThanOrEqual(98);
+      expect(accuracy.matchedRecall, "Matched recall").toBeGreaterThanOrEqual(85);
+      expect(accuracy.matchedPossibleRecall, "Matched + Possible recall").toBeGreaterThanOrEqual(95);
+      expect(accuracy.possiblePercent, "Possible rows").toBeLessThanOrEqual(15);
     });
   }
 
@@ -70,6 +98,8 @@ describe("List Matcher fixture accuracy", () => {
         `${result.matchedPossibleRecall.toFixed(2)}%`,
         `${result.possiblePercent.toFixed(2)}%`,
       ].join(" | "));
+      console.log(`Set ${result.set} Possible rows by reason: ${JSON.stringify(Object.fromEntries(result.possibleByReason))}`);
+      console.log(`Set ${result.set} missed answer-key A rows: ${result.missedA.map(({ row, reason }) => `A${row}: ${reason}`).join(" | ") || "none"}`);
     }
   });
 });
@@ -111,4 +141,14 @@ function toMatchRow(row: CsvRow): MatchRow {
 
 function percent(numerator: number, denominator: number): number {
   return denominator === 0 ? 0 : (numerator / denominator) * 100;
+}
+
+function possibleReason(reasons: readonly string[]): string {
+  const priority = [
+    "2 close candidates",
+    "Same contact details, different name",
+    "Name matches but a contact detail differs",
+    "Name similarity requires review",
+  ];
+  return priority.find((reason) => reasons.includes(reason)) ?? "Other";
 }

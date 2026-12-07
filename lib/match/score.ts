@@ -14,9 +14,9 @@ export type MatchThresholds = {
 };
 
 const thresholds: Readonly<Record<MatchStrictness, MatchThresholds>> = {
-  strict: { contact: 0.55, supportedName: 0.95, strongName: 0.95 },
-  balanced: { contact: 0.5, supportedName: 0.9, strongName: 0.9 },
-  loose: { contact: 0.45, supportedName: 0.85, strongName: 0.85 },
+  strict: { contact: 0.55, supportedName: 0.97, strongName: 0.97 },
+  balanced: { contact: 0.5, supportedName: 0.92, strongName: 0.92 },
+  loose: { contact: 0.45, supportedName: 0.87, strongName: 0.87 },
 };
 
 export function getMatchThresholds(strictness: MatchStrictness = "balanced"): MatchThresholds {
@@ -34,6 +34,7 @@ export function determineTier(
   if (confirms) return nameScore >= limits.contact ? "Matched" : "Possible";
 
   const contradictions = Number(phoneEvidence === "contradict") + Number(emailEvidence === "contradict");
+  if (nameScore >= limits.strongName && contradictions === 2) return undefined;
   if (nameScore >= limits.strongName) return contradictions === 0 ? "Matched" : "Possible";
   if (nameScore >= limits.supportedName) return "Possible";
   return undefined;
@@ -54,6 +55,15 @@ export function scorePair(
   ));
   const tier = determineTier(nameResult.score, phoneEvidence, emailEvidence, strictness);
   const reasons = makeReasons(a, b, nameResult, phoneEvidence, emailEvidence);
+  if (tier === "Possible" && nameResult.score < getMatchThresholds(strictness).contact &&
+      (phoneEvidence === "confirm" || emailEvidence === "confirm")) {
+    reasons.push("Same contact details, different name");
+  } else if (tier === "Possible" && nameResult.score >= getMatchThresholds(strictness).strongName) {
+    reasons.push("Name matches but a contact detail differs");
+  } else if (tier === "Possible" && nameResult.score >= getMatchThresholds(strictness).supportedName &&
+      phoneEvidence !== "confirm" && emailEvidence !== "confirm") {
+    reasons.push("Name similarity requires review");
+  }
 
   return {
     nameScore: nameResult.score,

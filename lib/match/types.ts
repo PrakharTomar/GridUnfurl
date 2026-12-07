@@ -68,9 +68,17 @@ export type MatchAssignment = {
   reasons: string[];
   closeCandidateRows?: number[];
   duplicateARows?: number[];
+  duplicateBRows?: number[];
+};
+
+export type DuplicateBRow = {
+  rowNumber: number;
+  duplicateOfRow: number;
+  reason: string;
 };
 
 export type MatchRunResult = {
   assignments: MatchAssignment[];
   unmatchedBRows: number[];
+  duplicateBRows: DuplicateBRow[];
 };

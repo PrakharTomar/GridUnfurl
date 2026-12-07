@@ -24,5 +24,6 @@ export type {
   MatchRunResult,
   MatchStrictness,
   MatchTier,
+  DuplicateBRow,
   PairAssessment,
 } from "./types";
