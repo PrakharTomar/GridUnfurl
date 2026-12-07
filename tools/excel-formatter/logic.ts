@@ -83,19 +83,22 @@ export function decodeCsv(bytes: ArrayBuffer): string {
   }
 }
 
-export function parseCsv(text: string): CellValue[][] {
+export function parseCsv(text: string, options: { keepEmptyLines?: boolean } = {}): CellValue[][] {
   if (text.trim().length === 0) {
     throw new Error("This file is empty. Choose a CSV with some rows and try again.");
   }
   const parsed = Papa.parse<string[]>(text.replace(/^\uFEFF/, ""), {
     delimiter: "",
-    skipEmptyLines: "greedy",
+    skipEmptyLines: options.keepEmptyLines ? false : "greedy",
     dynamicTyping: false,
   });
   if (parsed.errors.length > 0) {
     throw new Error("We couldn't read this CSV. Check the file format and try again.");
   }
   const rows = parsed.data.map((row) => row.map((value) => value));
+  if (options.keepEmptyLines && /(?:\r\n|\r|\n)$/.test(text) && rows.at(-1)?.every((cell) => cell.trim() === "")) {
+    rows.pop();
+  }
   if (rows.length === 0 || rows.every((row) => row.every((cell) => cell === ""))) {
     throw new Error("This file is empty. Choose a CSV with some rows and try again.");
   }

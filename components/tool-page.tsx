@@ -3,10 +3,12 @@ import type { ComponentType } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, FileSpreadsheet, LockKeyhole } from "lucide-react";
 import { ToolCard } from "@/components/tool-card";
 import ExcelFormatterTool from "@/tools/excel-formatter/Tool";
+import DataCleanerTool from "@/tools/data-cleaner/Tool";
 import { categories, getToolsByCategory, tools, type ToolMetadata } from "@/tools/registry";
 
 const toolComponents: Record<string, ComponentType> = {
   "excel-formatter": ExcelFormatterTool,
+  "data-cleaner": DataCleanerTool,
 };
 
 export function ToolPage({ tool }: { tool: ToolMetadata }) {
