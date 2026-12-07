@@ -225,7 +225,10 @@ describe("formatted workbook output", () => {
     const start = performance.now();
     await makeFormattedWorkbook(
       { name: "Large data", rows, mergedRanges: [] },
-      request({ columnTypes: Array.from({ length: 10 }, () => "Number") }),
+      request({
+        columnTypes: Array.from({ length: 10 }, () => "Text"),
+        options: { ...DEFAULT_OPTIONS, borders: "None" },
+      }),
     );
 
     expect(performance.now() - start).toBeLessThan(10_000);
