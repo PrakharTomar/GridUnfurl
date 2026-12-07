@@ -66,7 +66,7 @@ Strict thresholds are 0.55 / 0.97 / 0.97; Loose thresholds are 0.45 / 0.87 / 0.8
 - Each A row takes its best-scoring B row.
 - If the second-best is within 5 points and also qualifies, demote the row to Possible ("2 close candidates") only when the two B rows are not duplicates.
 - Treat two B rows as duplicates if they share an email key or phone key, or if their name score is ≥ 0.92 with no contradictory phone or email evidence. Keep the best B match, add "Also matches B row N", and report the other row as "Duplicate in B of row M". Duplicate B rows must not appear in "Only in B".
-- Several A rows may match the same B row. Do not demote them: keep each row's tier, flag each as "Possible duplicate in A", and add "Also matched by A row N" for every other A row in the group.
+- Several A rows may match the same B row. If at least one A row has confirming phone or email evidence, demote any other A row whose match has no confirming contact evidence to Possible, with reason "Same name as A row N, which also matches by contact details" (N is a confirming A row). Keep the confirming rows' tiers. If no A row has confirming contact evidence, keep each row's tier. In all cases, flag each as "Possible duplicate in A", and add "Also matched by A row N" for every other A row in the group.
 
 ## Remembered decisions
 - In the Possible tab, each row has Accept or Reject.

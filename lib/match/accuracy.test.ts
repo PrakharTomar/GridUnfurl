@@ -154,6 +154,12 @@ function percent(numerator: number, denominator: number): number {
 }
 
 function possibleReason(reasons: readonly string[]): string {
+  if (reasons.some((reason) =>
+    reason.startsWith("Same name as A row ") &&
+    reason.endsWith(", which also matches by contact details")
+  )) {
+    return "Name-only duplicate, contact confirmed by another A row";
+  }
   const priority = [
     "2 close candidates",
     "Same contact details, different name",
