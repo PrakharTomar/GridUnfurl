@@ -6,6 +6,7 @@ import { determineTier, getMatchThresholds, scorePair } from "./score";
 import {
   jaroWinklerSimilarity,
   levenshteinDistance,
+  levenshteinDistanceAtMost,
   tokenJaccardSimilarity,
 } from "./similarity";
 import type { CanonicalMatchKeys, MatchRow } from "./types";
@@ -26,6 +27,13 @@ describe("similarity functions", () => {
     expect(levenshteinDistance("", "abc")).toBe(3);
     expect(levenshteinDistance("kitten", "sitting")).toBe(3);
     expect(levenshteinDistance("😀a", "😀b")).toBe(1);
+  });
+
+  it("calculates Levenshtein distance only within a requested bound", () => {
+    expect(levenshteinDistanceAtMost("kitten", "sitting", 3)).toBe(3);
+    expect(levenshteinDistanceAtMost("kitten", "sitting", 2)).toBeUndefined();
+    expect(levenshteinDistanceAtMost("😀a", "😀b", 1)).toBe(1);
+    expect(levenshteinDistanceAtMost("cat", "cats", 0)).toBeUndefined();
   });
 
   it("calculates token Jaccard similarity without double-counting", () => {
