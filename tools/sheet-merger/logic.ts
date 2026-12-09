@@ -1,4 +1,5 @@
 import ExcelJS from "exceljs";
+import { levenshteinDistance, levenshteinDistanceAtMost } from "../../lib/match/similarity";
 import { displayCell, findHeaderRow, normalizeHeaders, type CellValue } from "../excel-formatter/logic";
 
 export const MAX_ROWS = 50_000;
@@ -213,24 +214,11 @@ export function similarityThreshold(sensitivity: FuzzySensitivity): number {
 
 export function similarity(left: string, right: string): number {
   if (left === right) return 1;
-  const longest = Math.max(left.length, right.length);
+  const leftLength = Array.from(left).length;
+  const rightLength = Array.from(right).length;
+  const longest = Math.max(leftLength, rightLength);
   if (longest === 0) return 1;
-  if (Math.abs(left.length - right.length) >= longest) return 0;
-
-  let previous = Array.from({ length: right.length + 1 }, (_value, index) => index);
-  for (let row = 1; row <= left.length; row += 1) {
-    const current = [row];
-    for (let column = 1; column <= right.length; column += 1) {
-      const cost = left[row - 1] === right[column - 1] ? 0 : 1;
-      current[column] = Math.min(
-        (current[column - 1] ?? Number.POSITIVE_INFINITY) + 1,
-        (previous[column] ?? Number.POSITIVE_INFINITY) + 1,
-        (previous[column - 1] ?? Number.POSITIVE_INFINITY) + cost,
-      );
-    }
-    previous = current;
-  }
-  return 1 - (previous[right.length] ?? longest) / longest;
+  return 1 - levenshteinDistance(left, right) / longest;
 }
 
 function findBestFuzzyMatch(
@@ -239,17 +227,19 @@ function findBestFuzzyMatch(
   used: ReadonlySet<number>,
   threshold: number,
 ): number | undefined {
-  if (key.length > MAX_FUZZY_KEY_LENGTH) {
+  const keyLength = Array.from(key).length;
+  if (keyLength > MAX_FUZZY_KEY_LENGTH) {
     throw new Error(`Fuzzy matching needs key values of ${MAX_FUZZY_KEY_LENGTH} characters or fewer. Use exact matching or choose a shorter key.`);
   }
   let bestIndex: number | undefined;
   let bestScore = threshold;
   candidates.forEach((candidate, index) => {
     if (!candidate || used.has(index)) return;
-    if (candidate.length > MAX_FUZZY_KEY_LENGTH) {
+    const candidateLength = Array.from(candidate).length;
+    if (candidateLength > MAX_FUZZY_KEY_LENGTH) {
       throw new Error(`Fuzzy matching needs key values of ${MAX_FUZZY_KEY_LENGTH} characters or fewer. Use exact matching or choose a shorter key.`);
     }
-    const longest = Math.max(key.length, candidate.length);
+    const longest = Math.max(keyLength, candidateLength);
     const maxDistance = Math.floor((1 - bestScore) * longest + 1e-9);
     const distance = levenshteinDistanceAtMost(key, candidate, maxDistance);
     if (distance === undefined) return;
@@ -260,35 +250,6 @@ function findBestFuzzyMatch(
     }
   });
   return bestIndex;
-}
-
-function levenshteinDistanceAtMost(left: string, right: string, limit: number): number | undefined {
-  if (Math.abs(left.length - right.length) > limit) return undefined;
-  const outsideBand = limit + 1;
-  let previous = Array.from({ length: right.length + 1 }, (_value, index) =>
-    index <= limit ? index : outsideBand,
-  );
-
-  for (let row = 1; row <= left.length; row += 1) {
-    const current = Array.from({ length: right.length + 1 }, () => outsideBand);
-    if (row <= limit) current[0] = row;
-    const start = Math.max(1, row - limit);
-    const end = Math.min(right.length, row + limit);
-    let rowMinimum = outsideBand;
-    for (let column = start; column <= end; column += 1) {
-      const cost = left[row - 1] === right[column - 1] ? 0 : 1;
-      current[column] = Math.min(
-        (current[column - 1] ?? outsideBand) + 1,
-        (previous[column] ?? outsideBand) + 1,
-        (previous[column - 1] ?? outsideBand) + cost,
-      );
-      rowMinimum = Math.min(rowMinimum, current[column] ?? outsideBand);
-    }
-    if (rowMinimum > limit) return undefined;
-    previous = current;
-  }
-  const distance = previous[right.length];
-  return distance !== undefined && distance <= limit ? distance : undefined;
 }
 
 function makeOutputHeaders(headersA: readonly string[], headersB: readonly string[], keyB: number): string[] {
