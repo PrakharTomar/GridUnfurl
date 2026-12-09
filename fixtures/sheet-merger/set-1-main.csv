@@ -1,0 +1,7 @@
+Record Key,Left Value,Notes
+rec-001,alpha,exact match
+ REC-002 ,beta,case and whitespace
+rec-003,unpaired,left-only row
+rec-004,first duplicate,repeat key
+rec-004,second duplicate,repeat key
+,blank key,never matches
