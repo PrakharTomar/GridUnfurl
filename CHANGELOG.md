@@ -6,3 +6,4 @@
 - sheet-merger 1.0.0: Join two CSV or Excel files by key with exact and optional fuzzy matching.
 - duplicate-finder 1.0.0: Find exact or fuzzy duplicate rows and export cleaned data with a group report.
 - column-splitter 1.0.0: Split names, email addresses, or custom-separated spreadsheet columns.
+- pdf-table-to-excel 1.0.0: Extract selectable-text PDF tables, CSV, and Excel data into a reviewable workbook.

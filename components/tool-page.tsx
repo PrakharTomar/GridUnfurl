@@ -8,6 +8,7 @@ import ListMatcherTool from "@/tools/list-matcher/Tool";
 import SheetMergerTool from "@/tools/sheet-merger/Tool";
 import DuplicateFinderTool from "@/tools/duplicate-finder/Tool";
 import ColumnSplitterTool from "@/tools/column-splitter/Tool";
+import PdfTableToExcelTool from "@/tools/pdf-table-to-excel/Tool";
 import { categories, getToolsByCategory, tools, type ToolMetadata } from "@/tools/registry";
 
 const toolComponents: Record<string, ComponentType> = {
@@ -17,12 +18,14 @@ const toolComponents: Record<string, ComponentType> = {
   "sheet-merger": SheetMergerTool,
   "duplicate-finder": DuplicateFinderTool,
   "column-splitter": ColumnSplitterTool,
+  "pdf-table-to-excel": PdfTableToExcelTool,
 };
 
 export function ToolPage({ tool }: { tool: ToolMetadata }) {
   const isSheetMerger = tool.slug === "sheet-merger";
   const isDuplicateFinder = tool.slug === "duplicate-finder";
   const isColumnSplitter = tool.slug === "column-splitter";
+  const isPdfTableToExcel = tool.slug === "pdf-table-to-excel";
   const ToolComponent = toolComponents[tool.slug];
   const category = categories.find((item) => item.slug === tool.category);
   const relatedTools = getToolsByCategory(tool.category).filter((item) => item.slug !== tool.slug);
@@ -63,15 +66,15 @@ export function ToolPage({ tool }: { tool: ToolMetadata }) {
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             <div className="flex items-center gap-2 text-xs font-semibold text-slate-500"><span className="h-2 w-2 rounded-full bg-slate-400" /> Before · your original{isSheetMerger ? " files" : " file"}</div>
             <div className="mt-4 overflow-hidden rounded-lg border border-slate-200 text-[10px]">
-              <div className="grid grid-cols-3 bg-slate-50 font-semibold text-slate-600">{(isSheetMerger ? ["File A rows", "File B rows", "Originals"] : isDuplicateFinder ? ["Repeated rows", "Original sheet", "Never modified"] : isColumnSplitter ? ["Source column", "Other data", "Original file"] : ["Column 1", "Column 2", "Column 3"]).map((item) => <span className="border-b border-slate-200 px-2 py-2" key={item}>{item}</span>)}</div>
-              <div className="grid grid-cols-3 text-slate-500">{(isSheetMerger ? ["Both inputs", "Stay local", "Never changed"] : isDuplicateFinder ? ["Reviewable", "Stays on device", "Untouched"] : isColumnSplitter ? ["Name, email or text", "Other columns", "Not changed"] : ["Original data", " stays as-is", "on your device"]).map((item, index) => <span className="truncate px-2 py-2" key={index}>{item}</span>)}</div>
+              <div className="grid grid-cols-3 bg-slate-50 font-semibold text-slate-600">{(isSheetMerger ? ["File A rows", "File B rows", "Originals"] : isDuplicateFinder ? ["Repeated rows", "Original sheet", "Never modified"] : isColumnSplitter ? ["Source column", "Other data", "Original file"] : isPdfTableToExcel ? ["PDF text", "Page positions", "Original file"] : ["Column 1", "Column 2", "Column 3"]).map((item) => <span className="border-b border-slate-200 px-2 py-2" key={item}>{item}</span>)}</div>
+              <div className="grid grid-cols-3 text-slate-500">{(isSheetMerger ? ["Both inputs", "Stay local", "Never changed"] : isDuplicateFinder ? ["Reviewable", "Stays on device", "Untouched"] : isColumnSplitter ? ["Name, email or text", "Other columns", "Not changed"] : isPdfTableToExcel ? ["Selectable text", "Grouped as rows", "Never changed"] : ["Original data", " stays as-is", "on your device"]).map((item, index) => <span className="truncate px-2 py-2" key={index}>{item}</span>)}</div>
             </div>
           </div>
           <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5">
-            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700"><CheckCircle2 size={14} /> After · {isSheetMerger ? "a merged workbook" : isDuplicateFinder ? "a cleaned workbook" : isColumnSplitter ? "a split workbook" : "a new formatted workbook"}</div>
+            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700"><CheckCircle2 size={14} /> After · {isSheetMerger ? "a merged workbook" : isDuplicateFinder ? "a cleaned workbook" : isColumnSplitter ? "a split workbook" : isPdfTableToExcel ? "a reviewable Excel workbook" : "a new formatted workbook"}</div>
             <div className="mt-4 overflow-hidden rounded-lg border border-emerald-100 bg-white text-[10px]">
-              <div className="grid grid-cols-3 bg-blue-600 font-semibold text-white">{(isSheetMerger ? ["Matched rows", "Unmatched rows", "New workbook"] : isDuplicateFinder ? ["First copy", "Repeated rows", "Group report"] : isColumnSplitter ? ["Source column", "Two new columns", "Ready to save"] : ["Your headers", "Kept in order", "Styled"]).map((item) => <span className="px-2 py-2" key={item}>{item}</span>)}</div>
-              <div className="grid grid-cols-3 text-slate-600">{(isSheetMerger ? ["Exact or fuzzy", "By join type", "Ready to save"] : isDuplicateFinder ? ["Kept", "Removed", "Listed"] : isColumnSplitter ? ["Kept or replaced", "First split", "Second split"] : ["Rows preserved", "Columns fit", "Ready to save"]).map((item, index) => <span className="truncate px-2 py-2" key={index}>{item}</span>)}</div>
+              <div className="grid grid-cols-3 bg-blue-600 font-semibold text-white">{(isSheetMerger ? ["Matched rows", "Unmatched rows", "New workbook"] : isDuplicateFinder ? ["First copy", "Repeated rows", "Group report"] : isColumnSplitter ? ["Source column", "Two new columns", "Ready to save"] : isPdfTableToExcel ? ["Page", "Detected columns", "Ready to save"] : ["Your headers", "Kept in order", "Styled"]).map((item) => <span className="px-2 py-2" key={item}>{item}</span>)}</div>
+              <div className="grid grid-cols-3 text-slate-600">{(isSheetMerger ? ["Exact or fuzzy", "By join type", "Ready to save"] : isDuplicateFinder ? ["Kept", "Removed", "Listed"] : isColumnSplitter ? ["Kept or replaced", "First split", "Second split"] : isPdfTableToExcel ? ["Pages in order", "Previewed", "New workbook"] : ["Rows preserved", "Columns fit", "Ready to save"]).map((item, index) => <span className="truncate px-2 py-2" key={index}>{item}</span>)}</div>
             </div>
           </div>
         </div>
@@ -82,9 +85,9 @@ export function ToolPage({ tool }: { tool: ToolMetadata }) {
         <h2 className="mt-1 text-xl font-bold text-slate-900">Three simple steps</h2>
         <ol className="mt-5 grid gap-5 sm:grid-cols-3">
           {[
-            [isSheetMerger ? "Choose both files" : "Choose your file", isSheetMerger ? "Select two .csv or .xlsx files from your device. They stay in your browser." : "Select a .csv or .xlsx file from your device. It stays in your browser."],
-            [isSheetMerger ? "Check the merged preview" : isDuplicateFinder ? "Check the duplicate groups" : isColumnSplitter ? "Check the split preview" : "Check the preview", isSheetMerger ? "Review the join type, match counts, unmatched rows, and sample data before saving." : isDuplicateFinder ? "Review the rows kept, removed row numbers, and duplicate examples before saving." : isColumnSplitter ? "Review your selected column, split settings, and transformed rows before saving." : "Review the row count, headers, column types, and sample data before saving."],
-            [isSheetMerger ? "Download your merged workbook" : isDuplicateFinder ? "Download the cleaned workbook" : isColumnSplitter ? "Download your split workbook" : "Download your workbook", isSheetMerger ? "Save a separate .xlsx file with the merged rows. Your originals are untouched." : isDuplicateFinder ? "Save the cleaned rows and duplicate-group report as a new .xlsx file." : isColumnSplitter ? "Save a separate .xlsx file with the new columns. Your original is untouched." : "Save a separate, formatted .xlsx file. Your original is untouched."],
+            [isSheetMerger ? "Choose both files" : "Choose your file", isSheetMerger ? "Select two .csv or .xlsx files from your device. They stay in your browser." : isPdfTableToExcel ? "Select a text-based .pdf, .csv, or .xlsx file. It stays in your browser." : "Select a .csv or .xlsx file from your device. It stays in your browser."],
+            [isSheetMerger ? "Check the merged preview" : isDuplicateFinder ? "Check the duplicate groups" : isColumnSplitter ? "Check the split preview" : "Check the preview", isSheetMerger ? "Review the join type, match counts, unmatched rows, and sample data before saving." : isDuplicateFinder ? "Review the rows kept, removed row numbers, and duplicate examples before saving." : isColumnSplitter ? "Review your selected column, split settings, and transformed rows before saving." : isPdfTableToExcel ? "Review extracted rows and choose combined or per-page worksheets for PDFs." : "Review the row count, headers, column types, and sample data before saving."],
+            [isSheetMerger ? "Download your merged workbook" : isDuplicateFinder ? "Download the cleaned workbook" : isColumnSplitter ? "Download your split workbook" : "Download your workbook", isSheetMerger ? "Save a separate .xlsx file with the merged rows. Your originals are untouched." : isDuplicateFinder ? "Save the cleaned rows and duplicate-group report as a new .xlsx file." : isColumnSplitter ? "Save a separate .xlsx file with the new columns. Your original is untouched." : isPdfTableToExcel ? "Save a separate .xlsx workbook. Your original file is untouched." : "Save a separate, formatted .xlsx file. Your original is untouched."],
           ].map(([title, description], index) => (
             <li className="flex gap-3" key={title}><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-xs font-bold text-blue-700">{index + 1}</span><div><h3 className="text-sm font-semibold text-slate-800">{title}</h3><p className="mt-1 text-xs leading-5 text-slate-500">{description}</p></div></li>
           ))}
