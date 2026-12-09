@@ -1,0 +1,4 @@
+Path,Label
+alpha::beta::gamma,one
+single-value,two
+" left::right ",three

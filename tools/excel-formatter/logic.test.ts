@@ -53,6 +53,18 @@ describe("Excel Formatter input parsing", () => {
     expect(parseCsv("one,two\n1,2")[0]).toEqual(["one", "two"]);
   });
 
+  it("accepts valid one- and two-column CSVs with trailing newlines while preserving parse errors", () => {
+    expect(parseCsv("Name,Value\nSample,1\n", { keepEmptyLines: true })).toEqual([
+      ["Name", "Value"],
+      ["Sample", "1"],
+    ]);
+    expect(parseCsv("Record\nitem\n", { keepEmptyLines: true })).toEqual([
+      ["Record"],
+      ["item"],
+    ]);
+    expect(() => parseCsv('Name,Value\n"Asha,1\n')).toThrow("format");
+  });
+
   it("decodes UTF-8 with a BOM and falls back to Windows-1252", () => {
     const utf8 = new TextEncoder().encode("\uFEFFname;amount\nsample;₹1");
     const windows1252 = new Uint8Array([0x6e, 0x61, 0x6d, 0x65, 0x2c, 0x63, 0x61, 0x66, 0xe9]);

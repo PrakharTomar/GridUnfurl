@@ -1,0 +1,5 @@
+Email address,Status
+alpha@example.test,active
+beta+tag@sub.example.test,pending
+plain-text,review
+" first @second@example.test ",held
