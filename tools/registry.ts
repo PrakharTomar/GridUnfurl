@@ -1,6 +1,7 @@
 import { excelFormatterMeta } from "./excel-formatter/meta";
 import { dataCleanerMeta } from "./data-cleaner/meta";
 import { listMatcherMeta } from "./list-matcher/meta";
+import { sheetMergerMeta } from "./sheet-merger/meta";
 
 export const categories = [
   { slug: "excel-sheets", label: "Excel & Sheets", description: "Make everyday spreadsheet work a little easier." },
@@ -20,7 +21,7 @@ export type ToolMetadata = {
   faq: readonly { question: string; answer: string }[];
 };
 
-export const tools: readonly ToolMetadata[] = [listMatcherMeta, excelFormatterMeta, dataCleanerMeta];
+export const tools: readonly ToolMetadata[] = [listMatcherMeta, excelFormatterMeta, dataCleanerMeta, sheetMergerMeta];
 
 export function getCategory(slug: string) {
   return categories.find((category) => category.slug === slug);
