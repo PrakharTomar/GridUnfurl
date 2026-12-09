@@ -196,6 +196,34 @@ describe("candidate blocking and assignment", () => {
     expect(result.assignments[1]?.reasons).toContain("Also matched by A row 1");
   });
 
+  it("demotes name-only duplicate A assignments when another row matches by contact details", () => {
+    const result = matchLists(
+      [
+        { name: "Aarav Shah" },
+        { name: "Aarav Shah", email: "aarav@example.org" },
+      ],
+      [{ name: "Aarav Shah", email: "aarav@example.org" }],
+    );
+
+    expect(result.assignments.map((assignment) => assignment.tier)).toEqual(["Possible", "Matched"]);
+    expect(result.assignments[0]?.reasons).toContain(
+      "Same name as A row 2, which also matches by contact details",
+    );
+    expect(result.assignments[1]?.reasons).toContain("Also matched by A row 1");
+  });
+
+  it("keeps name-only duplicate A assignments Matched when neither has contact confirmation", () => {
+    const result = matchLists(
+      [{ name: "Aarav Shah" }, { name: "Aarav Shah" }],
+      [{ name: "Aarav Shah" }],
+    );
+
+    expect(result.assignments.map((assignment) => assignment.tier)).toEqual(["Matched", "Matched"]);
+    expect(result.assignments.every((assignment) =>
+      assignment.reasons.every((reason) => !reason.startsWith("Same name as A row"))
+    )).toBe(true);
+  });
+
   it("does not demote for close B candidates that are duplicates", () => {
     const result = matchLists(
       [{ name: "Aarav Shah", phone: "+91 9876543210" }],

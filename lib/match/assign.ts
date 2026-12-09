@@ -61,9 +61,11 @@ export function matchLists(
   }
 
   const duplicateBByRow = new Map<number, number>();
+  const selectedAssessments: Array<ReturnType<typeof scorePair> | undefined> = [];
   const assignments = candidatesByA.map((candidates, aIndex): MatchAssignment => {
     const ordered = orderCandidates(candidates);
     const best = ordered[0];
+    selectedAssessments[aIndex] = best?.assessment;
     if (!best) {
       const contradicted = orderCandidates(contradictedByA[aIndex] ?? [])[0];
       const bRow = contradicted ? keysB[contradicted.bIndex]?.rowNumber ?? contradicted.bIndex + 1 : undefined;
@@ -115,6 +117,7 @@ export function matchLists(
     };
   });
 
+  demoteUnconfirmedDuplicateAssignments(assignments, selectedAssessments);
   flagDuplicateAssignments(assignments);
   const assignedB = new Set(assignments.flatMap((assignment) =>
     assignment.listBRow === undefined ? [] : [assignment.listBRow]
@@ -132,6 +135,40 @@ export function matchLists(
     .map((row) => row.rowNumber);
 
   return { assignments, unmatchedBRows, duplicateBRows };
+}
+
+function demoteUnconfirmedDuplicateAssignments(
+  assignments: MatchAssignment[],
+  assessments: readonly (ReturnType<typeof scorePair> | undefined)[],
+): void {
+  const byBRow = new Map<number, number[]>();
+  assignments.forEach((assignment, index) => {
+    if (assignment.listBRow === undefined) return;
+    const group = byBRow.get(assignment.listBRow);
+    if (group) group.push(index);
+    else byBRow.set(assignment.listBRow, [index]);
+  });
+
+  for (const group of byBRow.values()) {
+    const confirmingIndex = group.find((index) => {
+      const assessment = assessments[index];
+      return assessment?.phoneEvidence === "confirm" || assessment?.emailEvidence === "confirm";
+    });
+    if (confirmingIndex === undefined) continue;
+
+    const confirmingAssignment = assignments[confirmingIndex];
+    if (!confirmingAssignment) continue;
+    for (const index of group) {
+      const assignment = assignments[index];
+      const assessment = assessments[index];
+      if (!assignment || !assessment || index === confirmingIndex) continue;
+      if (assessment.phoneEvidence === "confirm" || assessment.emailEvidence === "confirm") continue;
+      assignment.tier = "Possible";
+      assignment.reasons.push(
+        `Same name as A row ${confirmingAssignment.listARow}, which also matches by contact details`,
+      );
+    }
+  }
 }
 
 function validateRowLimit(rows: readonly MatchRow[], label: string): void {

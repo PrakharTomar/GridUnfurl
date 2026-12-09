@@ -14,6 +14,7 @@ type Accuracy = {
   possiblePercent: number;
   possibleByReason: Map<string, number>;
   missedA: Array<{ row: number; reason: string }>;
+  wrongMatched: Array<{ aRow: number; bRow: number; why: string }>;
 };
 
 const requestedSets = process.env.MATCH_ACCURACY_SETS
@@ -66,6 +67,13 @@ describe("List Matcher fixture accuracy", () => {
           row,
           reason: assignmentByA.get(row)?.reasons.join(" · ") || "No candidate qualified",
         }));
+      const wrongMatched = matched
+        .filter((assignment) => !isCorrect(assignment))
+        .map((assignment) => ({
+          aRow: assignment.listARow,
+          bRow: assignment.listBRow ?? 0,
+          why: assignment.reasons.join(" · ") || "No reason recorded",
+        }));
       const accuracy: Accuracy = {
         set,
         matchedPrecision: percent(correctlyMatched.length, matched.length),
@@ -74,6 +82,7 @@ describe("List Matcher fixture accuracy", () => {
         possiblePercent: percent(possible.length, outreach.length),
         possibleByReason,
         missedA,
+        wrongMatched,
       };
       results.push(accuracy);
 
@@ -100,6 +109,7 @@ describe("List Matcher fixture accuracy", () => {
       ].join(" | "));
       console.log(`Set ${result.set} Possible rows by reason: ${JSON.stringify(Object.fromEntries(result.possibleByReason))}`);
       console.log(`Set ${result.set} missed answer-key A rows: ${result.missedA.map(({ row, reason }) => `A${row}: ${reason}`).join(" | ") || "none"}`);
+      console.log(`Set ${result.set} wrong Matched rows: ${result.wrongMatched.map(({ aRow, bRow, why }) => `A${aRow} → B${bRow}: ${why}`).join(" | ") || "none"}`);
     }
   });
 });
@@ -144,6 +154,12 @@ function percent(numerator: number, denominator: number): number {
 }
 
 function possibleReason(reasons: readonly string[]): string {
+  if (reasons.some((reason) =>
+    reason.startsWith("Same name as A row ") &&
+    reason.endsWith(", which also matches by contact details")
+  )) {
+    return "Name-only duplicate, contact confirmed by another A row";
+  }
   const priority = [
     "2 close candidates",
     "Same contact details, different name",
