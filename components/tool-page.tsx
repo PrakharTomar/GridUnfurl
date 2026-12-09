@@ -5,15 +5,18 @@ import { ToolCard } from "@/components/tool-card";
 import ExcelFormatterTool from "@/tools/excel-formatter/Tool";
 import DataCleanerTool from "@/tools/data-cleaner/Tool";
 import ListMatcherTool from "@/tools/list-matcher/Tool";
+import SheetMergerTool from "@/tools/sheet-merger/Tool";
 import { categories, getToolsByCategory, tools, type ToolMetadata } from "@/tools/registry";
 
 const toolComponents: Record<string, ComponentType> = {
   "list-matcher": ListMatcherTool,
   "excel-formatter": ExcelFormatterTool,
   "data-cleaner": DataCleanerTool,
+  "sheet-merger": SheetMergerTool,
 };
 
 export function ToolPage({ tool }: { tool: ToolMetadata }) {
+  const isSheetMerger = tool.slug === "sheet-merger";
   const ToolComponent = toolComponents[tool.slug];
   const category = categories.find((item) => item.slug === tool.category);
   const relatedTools = getToolsByCategory(tool.category).filter((item) => item.slug !== tool.slug);
@@ -52,17 +55,17 @@ export function ToolPage({ tool }: { tool: ToolMetadata }) {
         <div className="mb-4"><p className="eyebrow">See what to expect</p><h2 className="mt-1 text-xl font-bold text-slate-900">A clear preview, before you save</h2></div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500"><span className="h-2 w-2 rounded-full bg-slate-400" /> Before · your original file</div>
+            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500"><span className="h-2 w-2 rounded-full bg-slate-400" /> Before · your original{isSheetMerger ? " files" : " file"}</div>
             <div className="mt-4 overflow-hidden rounded-lg border border-slate-200 text-[10px]">
-              <div className="grid grid-cols-3 bg-slate-50 font-semibold text-slate-600">{["Column 1", "Column 2", "Column 3"].map((item) => <span className="border-b border-slate-200 px-2 py-2" key={item}>{item}</span>)}</div>
-              <div className="grid grid-cols-3 text-slate-500">{["Original data", " stays as-is", "on your device"].map((item, index) => <span className="truncate px-2 py-2" key={index}>{item}</span>)}</div>
+              <div className="grid grid-cols-3 bg-slate-50 font-semibold text-slate-600">{(isSheetMerger ? ["File A rows", "File B rows", "Originals"] : ["Column 1", "Column 2", "Column 3"]).map((item) => <span className="border-b border-slate-200 px-2 py-2" key={item}>{item}</span>)}</div>
+              <div className="grid grid-cols-3 text-slate-500">{(isSheetMerger ? ["Both inputs", "Stay local", "Never changed"] : ["Original data", " stays as-is", "on your device"]).map((item, index) => <span className="truncate px-2 py-2" key={index}>{item}</span>)}</div>
             </div>
           </div>
           <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5">
-            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700"><CheckCircle2 size={14} /> After · a new formatted workbook</div>
+            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700"><CheckCircle2 size={14} /> After · {isSheetMerger ? "a merged workbook" : "a new formatted workbook"}</div>
             <div className="mt-4 overflow-hidden rounded-lg border border-emerald-100 bg-white text-[10px]">
-              <div className="grid grid-cols-3 bg-blue-600 font-semibold text-white">{["Your headers", "Kept in order", "Styled"].map((item) => <span className="px-2 py-2" key={item}>{item}</span>)}</div>
-              <div className="grid grid-cols-3 text-slate-600">{["Rows preserved", "Columns fit", "Ready to save"].map((item) => <span className="truncate px-2 py-2" key={item}>{item}</span>)}</div>
+              <div className="grid grid-cols-3 bg-blue-600 font-semibold text-white">{(isSheetMerger ? ["Matched rows", "Unmatched rows", "New workbook"] : ["Your headers", "Kept in order", "Styled"]).map((item) => <span className="px-2 py-2" key={item}>{item}</span>)}</div>
+              <div className="grid grid-cols-3 text-slate-600">{(isSheetMerger ? ["Exact or fuzzy", "By join type", "Ready to save"] : ["Rows preserved", "Columns fit", "Ready to save"]).map((item, index) => <span className="truncate px-2 py-2" key={index}>{item}</span>)}</div>
             </div>
           </div>
         </div>
@@ -73,9 +76,9 @@ export function ToolPage({ tool }: { tool: ToolMetadata }) {
         <h2 className="mt-1 text-xl font-bold text-slate-900">Three simple steps</h2>
         <ol className="mt-5 grid gap-5 sm:grid-cols-3">
           {[
-            ["Choose your file", "Select a .csv or .xlsx file from your device. It stays in your browser."],
-            ["Check the preview", "Review the row count, headers, column types, and sample data before saving."],
-            ["Download your workbook", "Save a separate, formatted .xlsx file. Your original is untouched."],
+            [isSheetMerger ? "Choose both files" : "Choose your file", isSheetMerger ? "Select two .csv or .xlsx files from your device. They stay in your browser." : "Select a .csv or .xlsx file from your device. It stays in your browser."],
+            [isSheetMerger ? "Check the merged preview" : "Check the preview", isSheetMerger ? "Review the join type, match counts, unmatched rows, and sample data before saving." : "Review the row count, headers, column types, and sample data before saving."],
+            [isSheetMerger ? "Download your merged workbook" : "Download your workbook", isSheetMerger ? "Save a separate .xlsx file with the merged rows. Your originals are untouched." : "Save a separate, formatted .xlsx file. Your original is untouched."],
           ].map(([title, description], index) => (
             <li className="flex gap-3" key={title}><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-xs font-bold text-blue-700">{index + 1}</span><div><h3 className="text-sm font-semibold text-slate-800">{title}</h3><p className="mt-1 text-xs leading-5 text-slate-500">{description}</p></div></li>
           ))}
