@@ -92,7 +92,7 @@ export function parseCsv(text: string, options: { keepEmptyLines?: boolean } = {
     skipEmptyLines: options.keepEmptyLines ? false : "greedy",
     dynamicTyping: false,
   });
-  if (parsed.errors.length > 0) {
+  if (parsed.errors.some((error) => error.code !== "UndetectableDelimiter")) {
     throw new Error("We couldn't read this CSV. Check the file format and try again.");
   }
   const rows = parsed.data.map((row) => row.map((value) => value));

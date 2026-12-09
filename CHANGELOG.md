@@ -5,3 +5,4 @@
 - list-matcher 1.0.0: Match two spreadsheet lists, review possible matches, and export a six-sheet workbook locally.
 - sheet-merger 1.0.0: Join two CSV or Excel files by key with exact and optional fuzzy matching.
 - duplicate-finder 1.0.0: Find exact or fuzzy duplicate rows and export cleaned data with a group report.
+- column-splitter 1.0.0: Split names, email addresses, or custom-separated spreadsheet columns.
