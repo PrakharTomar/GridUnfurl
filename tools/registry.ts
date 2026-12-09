@@ -3,6 +3,7 @@ import { dataCleanerMeta } from "./data-cleaner/meta";
 import { listMatcherMeta } from "./list-matcher/meta";
 import { sheetMergerMeta } from "./sheet-merger/meta";
 import { duplicateFinderMeta } from "./duplicate-finder/meta";
+import { columnSplitterMeta } from "./column-splitter/meta";
 
 export const categories = [
   { slug: "excel-sheets", label: "Excel & Sheets", description: "Make everyday spreadsheet work a little easier." },
@@ -28,6 +29,7 @@ export const tools: readonly ToolMetadata[] = [
   dataCleanerMeta,
   sheetMergerMeta,
   duplicateFinderMeta,
+  columnSplitterMeta,
 ];
 
 export function getCategory(slug: string) {
