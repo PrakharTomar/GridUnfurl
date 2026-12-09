@@ -66,6 +66,42 @@ export function levenshteinDistance(left: string, right: string): number {
   return previous[b.length] ?? 0;
 }
 
+export function levenshteinDistanceAtMost(
+  left: string,
+  right: string,
+  limit: number,
+): number | undefined {
+  const a = Array.from(left);
+  const b = Array.from(right);
+  if (!Number.isInteger(limit) || limit < 0 || Math.abs(a.length - b.length) > limit) return undefined;
+  const outsideBand = limit + 1;
+  let previous = Array.from({ length: b.length + 1 }, (_value, index) =>
+    index <= limit ? index : outsideBand,
+  );
+
+  for (let aIndex = 1; aIndex <= a.length; aIndex += 1) {
+    const current = Array.from({ length: b.length + 1 }, () => outsideBand);
+    if (aIndex <= limit) current[0] = aIndex;
+    const start = Math.max(1, aIndex - limit);
+    const end = Math.min(b.length, aIndex + limit);
+    let rowMinimum = aIndex <= limit ? aIndex : outsideBand;
+    for (let bIndex = start; bIndex <= end; bIndex += 1) {
+      const substitutionCost = a[aIndex - 1] === b[bIndex - 1] ? 0 : 1;
+      current[bIndex] = Math.min(
+        (current[bIndex - 1] ?? outsideBand) + 1,
+        (previous[bIndex] ?? outsideBand) + 1,
+        (previous[bIndex - 1] ?? outsideBand) + substitutionCost,
+      );
+      rowMinimum = Math.min(rowMinimum, current[bIndex] ?? outsideBand);
+    }
+    if (rowMinimum > limit) return undefined;
+    previous = current;
+  }
+
+  const distance = previous[b.length];
+  return distance !== undefined && distance <= limit ? distance : undefined;
+}
+
 export function tokenJaccardSimilarity(
   left: string | readonly string[],
   right: string | readonly string[],
