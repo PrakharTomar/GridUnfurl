@@ -1,0 +1,7 @@
+Lookup Code,Right Value,Detail
+REC-001,one,first reference
+rec-002,two,second reference
+rec-004,first copy,repeat key
+rec-004,second copy,repeat key
+ref-005,right-only row,outer join
+,empty key,never matches
