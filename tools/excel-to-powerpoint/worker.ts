@@ -1,5 +1,5 @@
 import ExcelJS from "exceljs";
-import { decodeCsv, displayCell, parseCsv, sheetDataFromWorksheet, type CellValue } from "../excel-formatter/logic";
+import { decodeCsv, displayCell, parseCsv, sheetDataFromWorksheet, type CellValue, pickWorksheet } from "../excel-formatter/logic";
 import { buildDeck, renderPptx, safeBaseName, tableFromRows, type DeckOptions, type DeckTable, type SlideModel } from "./logic";
 
 type Request =
@@ -35,15 +35,7 @@ async function readFile(fileName: string, fileBuffer: ArrayBuffer): Promise<Deck
   } catch {
     throw new Error("We couldn't open that Excel workbook. Check that it is a valid .xlsx file and try again.");
   }
-  const sheet = workbook.worksheets.find((worksheet) => {
-    let hasContent = false;
-    worksheet.eachRow((row) => {
-      row.eachCell({ includeEmpty: false }, (cell) => {
-        if (displayCell(cell.value as CellValue).trim()) hasContent = true;
-      });
-    });
-    return hasContent;
-  }) ?? workbook.worksheets[0];
+  const sheet = pickWorksheet(workbook);
   if (!sheet) throw new Error("This workbook has no worksheets with data.");
   return tableFromRows(sheetDataFromWorksheet(sheet).rows, sheet.name);
 }

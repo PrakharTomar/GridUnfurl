@@ -4,6 +4,7 @@ import {
   findHeaderRow,
   normalizeHeaders,
   type CellValue,
+  dropTrailingTotalRows,
 } from "../excel-formatter/logic";
 
 export const MAX_ROWS = 50_000;
@@ -61,7 +62,8 @@ export function tableFromRows(rows: CellValue[][], sheetName: string): DeckTable
   }
   const headerRow = findHeaderRow(rows);
   const rawHeaders = rows[headerRow - 1] ?? [];
-  const dataRows = rows.slice(headerRow).filter((row) => row.some((cell) => displayCell(cell).trim() !== ""));
+  // Trailing "Total" rows would be counted twice, so they are left out.
+  const dataRows = dropTrailingTotalRows(rows.slice(headerRow).filter((row) => row.some((cell) => displayCell(cell).trim() !== "")), displayCell).rows;
   if (dataRows.length > MAX_ROWS) {
     throw new Error(`This file has ${dataRows.length.toLocaleString()} data rows. The limit is 50,000.`);
   }

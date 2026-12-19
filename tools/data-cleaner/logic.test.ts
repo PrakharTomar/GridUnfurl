@@ -129,7 +129,7 @@ describe("Data Cleaner fixture processing", () => {
     const sourceWorkbook = await openWorkbook(eventBuffer);
     const sourceSheet = sourceWorkbook.worksheets[0];
     expect(sourceSheet).toBeDefined();
-    const sheetData = sheetDataFromWorksheet(sourceSheet as ExcelJS.Worksheet);
+    const sheetData = sheetDataFromWorksheet(sourceSheet as ExcelJS.Worksheet, { keepMergedBlank: true });
     const cleaned = cleanSheet(sheetData, request(sheetData));
     const workbook = new ExcelJS.Workbook();
     await workbook.xlsx.load(await createCleanWorkbook(cleaned));
