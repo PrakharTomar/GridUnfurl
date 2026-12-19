@@ -5,7 +5,7 @@ export const excelToPowerpointMeta = {
   description:
     "Make one slide per row (speakers, products, candidates) or split a table across slides. Pick a theme, preview the slides, and download a .pptx. Your file stays on your device.",
   category: "powerpoint-documents",
-  version: "1.0.0",
+  version: "1.1.0",
   keywords: [
     "excel to powerpoint",
     "convert excel to ppt",

@@ -9,6 +9,9 @@ import {
   buildDeck,
   countSlides,
   guessColumns,
+  guessHighlightColumn,
+  numberFrom,
+  numericColumns,
   renderPptx,
   tableFromRows,
   type DeckOptions,
@@ -181,5 +184,88 @@ describe("excel to powerpoint: pptx output", () => {
     const table = tableFromRows(sheetDataFromWorksheet(workbook.worksheets[0]).rows, "Catalogue");
     await renderPptx(buildDeck(table, options(table)), "Dark");
     expect(new Uint8Array(original)).toEqual(copy);
+  });
+});
+
+describe("excel to powerpoint: layouts and customisation", () => {
+  const countries: DeckTable = {
+    sheetName: "Countries",
+    headerRow: 1,
+    headers: ["Country", "Population", "% of world", "Region", "Code"],
+    rows: [
+      ["Brazil", "213,421,037", "2.6%", "Americas", "BR"],
+      ["India", "1,417,492,000", "17.2%", "Asia", "IN"],
+      ["Nigeria", "237,527,782", "2.9%", "Africa", "NG"],
+      ["China", "1,404,890,000", "17.1%", "Asia", "CN"],
+      ["Chile", "", "0.2%", "Americas", "CL"],
+      ["Kenya", "56,432,944", "0.7%", "Africa", "KE"],
+      ["Japan", "123,360,000", "1.5%", "Asia", "JP"],
+    ],
+  };
+
+  it("finds number columns and suggests a sensible featured number", () => {
+    expect(numericColumns(countries)).toEqual([1, 2]);
+    expect(guessHighlightColumn(countries, [0])).toBe(1);
+    expect(numberFrom("₹1,23,456.5")).toBe(123456.5);
+    expect(numberFrom("17.2%")).toBe(17.2);
+    expect(numberFrom("n/a")).toBeNull();
+  });
+
+  it("puts several cards on a slide in grid mode, keeping the grid size on the last slide", () => {
+    const deck = buildDeck(countries, options(countries, { mode: "grid", cardsPerSlide: 6, includeTitleSlide: false, detailColumns: [2, 3] }));
+    expect(deck.slides.map((slide) => slide.kind)).toEqual(["grid", "grid"]);
+    const [first, last] = deck.slides;
+    expect(first.kind === "grid" && first.cards.length).toBe(6);
+    expect(last.kind === "grid" && last.perSlide).toBe(6);
+    expect(last.kind === "grid" && last.pageLabel).toBe("2 of 2");
+    expect(countSlides(countries, options(countries, { mode: "grid", cardsPerSlide: 4, includeTitleSlide: true }))).toBe(3);
+  });
+
+  it("features a number, sorts by it, limits rows and adds a top chart", () => {
+    const opts = options(countries, { titleColumn: 0, subtitleColumn: 3, detailColumns: [2, 4], highlightColumn: 1, sortByHighlight: true, rowLimit: 3, includeChart: true, includeTitleSlide: false, align: "center", fieldStyle: "boxes" });
+    const deck = buildDeck(countries, opts);
+    expect(deck.style).toEqual({ align: "center", fieldStyle: "boxes" });
+    const chart = deck.slides[0];
+    expect(chart.kind).toBe("chart");
+    if (chart.kind === "chart") {
+      expect(chart.labels).toEqual(["India", "China", "Nigeria"]);
+      expect(chart.values[0]).toBe(1417492000);
+    }
+    const cards = deck.slides.filter((slide) => slide.kind === "card");
+    expect(cards.map((slide) => slide.kind === "card" && slide.title)).toEqual(["India", "China", "Nigeria"]);
+    const india = cards[0];
+    expect(india.kind === "card" && india.highlight).toEqual({ label: "Population", value: "1,417,492,000" });
+    expect(india.kind === "card" && india.fields.map((field) => field.label)).toEqual(["% of world", "Code"]);
+    expect(countSlides(countries, opts)).toBe(deck.slides.length);
+  });
+
+  it("caps details per card when many cards share a slide, and says so", () => {
+    const deck = buildDeck(countries, options(countries, { mode: "grid", cardsPerSlide: 8, detailColumns: [1, 2, 3, 4], includeTitleSlide: false }));
+    const grid = deck.slides[0];
+    expect(grid.kind === "grid" && grid.cards[0].fields.length).toBe(2);
+    expect(deck.warnings.join(" ")).toMatch(/up to 2 details/);
+  });
+
+  it("writes every layout and style to a valid deck with an editable chart", async () => {
+    for (const fieldStyle of ["list", "boxes", "side-by-side"] as const) {
+      for (const align of ["left", "center", "right"] as const) {
+        for (const mode of ["cards", "grid"] as const) {
+          const deck = buildDeck(countries, options(countries, { mode, fieldStyle, align, highlightColumn: 1, includeChart: true, detailColumns: [2, 3, 4] }));
+          const zip = await JSZip.loadAsync(await renderPptx(deck, "Dark"));
+          const slides = Object.keys(zip.files).filter((name) => /^ppt\/slides\/slide\d+\.xml$/.test(name));
+          expect(slides.length).toBe(deck.slides.length);
+          expect(Object.keys(zip.files).some((name) => /^ppt\/charts\/chart\d+\.xml$/.test(name))).toBe(true);
+        }
+      }
+    }
+  });
+});
+
+describe("excel to powerpoint: heading guess from the data", () => {
+  it("uses the most distinctive text column when no header looks like a name", () => {
+    const headers = ["Region", "Country", "Population"];
+    const rows = [["Asia", "India", "1"], ["Asia", "China", "2"], ["Asia", "Japan", "3"], ["Africa", "Kenya", "4"]];
+    expect(guessColumns(headers, rows)).toMatchObject({ titleColumn: 1, subtitleColumn: 0 });
+    expect(guessColumns(["Full name", "Team"]).titleColumn).toBe(0);
   });
 });

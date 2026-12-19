@@ -16,3 +16,4 @@
 - team-activity-dashboard 1.0.0: Turn an activity log into KPIs, a leaderboard, a trend and outcomes, with a five-sheet Excel report; merges name variants and reports skipped rows.
 - instant-dashboard 1.0.0: Replaces Team Activity Dashboard. Reads any table, detects 16 kinds of business data, recommends and explains charts, lets you edit, add, filter and override columns, and exports an Excel report.
 - 2026-12-19: All tools: tidy web-copied tables (header line breaks, [1] footnote marks, non-breaking spaces), fill merged category cells, pick the largest sheet, skip trailing totals in Dashboard and Excel to PowerPoint.
+- excel-to-powerpoint 1.1.0: Card grid (2-8 per slide), text alignment, details as list / boxes / side by side, featured number, top-10 chart slide, row limit and sort, big-deck nudge, smarter heading guess.
