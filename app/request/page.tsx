@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Lightbulb, LockKeyhole } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonProps } from "@/components/ui/button";
 import { RequestForm } from "./request-form";
 
 export const metadata: Metadata = {
@@ -33,7 +33,7 @@ export default function RequestPage() {
       </div>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-blue-50 px-4 py-3 text-xs text-blue-800">
         <span>Your suggestion helps keep GridUnfurl useful and free.</span>
-        <Link href="/"><Button className="min-h-8 px-3 py-1 text-xs" variant="secondary">Back to tools <ArrowUpRight size={13} /></Button></Link>
+        <Link {...buttonProps("secondary", "min-h-8 px-3 py-1 text-xs")} href="/">Back to tools <ArrowUpRight size={13} /></Link>
       </div>
     </div>
   );
