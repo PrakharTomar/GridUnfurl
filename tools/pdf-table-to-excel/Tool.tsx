@@ -53,16 +53,18 @@ export default function PdfTableToExcelTool() {
     if (workerRef.current) return workerRef.current;
     const worker = new Worker(new URL("./worker.ts", import.meta.url), { type: "module" });
     worker.onmessage = ({ data }: MessageEvent<WorkerMessage>) => {
-      if (data.type === "progress") {
+      if (data?.type === "progress") {
         setProgress(data.progress);
         setProgressMessage(data.message);
         return;
       }
-      if (data.type === "error") {
+      if (data?.type === "error") {
         setError(data.message);
         setBusy(false);
         return;
       }
+      // pdf.js posts its own messages on this channel; only accept ours.
+      if (data?.type !== "complete") return;
       setResult(data);
       setBusy(false);
     };
