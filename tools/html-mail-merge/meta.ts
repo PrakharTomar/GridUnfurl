@@ -5,7 +5,7 @@ export const htmlMailMergeMeta = {
   description:
     "Write your email once in Gmail with {{First name}}-style placeholders, list people in a sheet, preview, send yourself a test, then send. Formatting, images and attachments come from your draft. Runs in your own Google account.",
   category: "email",
-  version: "1.1.0",
+  version: "1.2.0",
   delivery: "sheets-template",
   sourcePath: "apps-script/html-mail-merge",
   keywords: [
@@ -22,6 +22,11 @@ export const htmlMailMergeMeta = {
       question: "What are the {{ }} placeholders?",
       answer:
         "They mark where each person's details go. Type a column header from your sheet inside double curly brackets, for example {{First name}} or {{Company}}, in the draft's subject or body. When you send, each email gets that person's value from the matching column.",
+    },
+    {
+      question: "Are there ready-made email templates?",
+      answer:
+        "Yes. Six templates (event invitation, meeting follow-up, payment reminder, thank-you, introduction and update) can be copied in one click and pasted into a Gmail draft. Blue {{ }} parts fill in per person; replace the yellow [bracketed] parts once in Gmail.",
     },
     {
       question: "Why does Google say the app isn't verified?",

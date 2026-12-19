@@ -10,3 +10,4 @@
 - excel-to-powerpoint 1.0.0: Turn spreadsheet rows into an editable PowerPoint deck: one slide per row or table slides, three themes.
 - html-mail-merge 1.0.0: Google Sheets template that sends a personalised copy of a Gmail draft to each row, with preview, test send, Cc/Bcc and resumable sending.
 - html-mail-merge 1.1.0: "How to write your email" guide with a worked example, a How to use tab, Create an example draft, clearer errors.
+- html-mail-merge 1.2.0: six ready-made email templates with one-click copy (subject and formatted body) and the columns each one needs.
