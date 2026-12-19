@@ -22,6 +22,8 @@ function postProgress(progress: number, message: string): void {
 }
 
 workerContext.onmessage = async ({ data }) => {
+  // pdf.js uses this same channel internally; ignore anything that isn't our request.
+  if (data?.type !== "sample" && data?.type !== "convert") return;
   try {
     if (data.type === "sample") postProgress(5, "Creating a sample PDF…");
     const result = await processFile(data, postProgress);
