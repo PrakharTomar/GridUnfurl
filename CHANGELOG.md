@@ -7,3 +7,4 @@
 - duplicate-finder 1.0.0: Find exact or fuzzy duplicate rows and export cleaned data with a group report.
 - column-splitter 1.0.0: Split names, email addresses, or custom-separated spreadsheet columns.
 - pdf-table-to-excel 1.0.0: Extract selectable-text PDF tables, CSV, and Excel data into a reviewable workbook.
+- excel-to-powerpoint 1.0.0: Turn spreadsheet rows into an editable PowerPoint deck: one slide per row or table slides, three themes.

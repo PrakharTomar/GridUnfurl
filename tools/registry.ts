@@ -5,6 +5,7 @@ import { sheetMergerMeta } from "./sheet-merger/meta";
 import { duplicateFinderMeta } from "./duplicate-finder/meta";
 import { columnSplitterMeta } from "./column-splitter/meta";
 import { pdfTableToExcelMeta } from "./pdf-table-to-excel/meta";
+import { excelToPowerpointMeta } from "./excel-to-powerpoint/meta";
 
 export const categories = [
   { slug: "excel-sheets", label: "Excel & Sheets", description: "Make everyday spreadsheet work a little easier." },
@@ -32,6 +33,7 @@ export const tools: readonly ToolMetadata[] = [
   duplicateFinderMeta,
   columnSplitterMeta,
   pdfTableToExcelMeta,
+  excelToPowerpointMeta,
 ];
 
 export const populatedCategories = categories.filter((category) => tools.some((tool) => tool.category === category.slug));
