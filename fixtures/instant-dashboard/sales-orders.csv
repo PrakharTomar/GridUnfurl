@@ -1,0 +1,401 @@
+Order ID,Order Date,Customer,Region,Channel,Sales Rep,Product,Category,Qty,Unit Price,Amount (₹),Payment Status
+ORD-10000,2026-03-06,Customer 88,East,Website,Arjun Singh,Steel bottle,Kitchen,6,499,"₹ 2,994",Refunded
+ORD-10001,23/06/2026,Customer 30,South,Store,Meera Iyer,Notebook pack,Stationery,5,249,1245,Paid
+ORD-10002,22-Sep-2026,Customer 15,East,Store,Meera Iyer,Ceramic mug,Kitchen,3,349,1047,Pending
+ORD-10003,2026-09-11,Customer 41,West,Website,Asha Rao,Notebook pack,Stationery,6,249,1494,Paid
+ORD-10004,16/09/2026,Customer 88,West,Website,Ravi Kumar,Desk lamp,Home,2,1299,"₹ 2,598",Pending
+ORD-10005,25-Feb-2026,Customer 7,South,Marketplace,Meera Iyer,Notebook pack,Stationery,3,249,747,Refunded
+ORD-10006,2026-04-08,Customer 44,South,Website,Meera Iyer,Notebook pack,Stationery,1,249,249,Pending
+ORD-10007,24/05/2026,Customer 77,East,Marketplace,Meera Iyer,Cotton tote,Bags,6,299,1794,Pending
+ORD-10008,07-Jul-2026,Customer 71,South,Website,Ravi Kumar,Backpack,Bags,3,1899,"₹ 5,697",Refunded
+ORD-10009,2026-08-03,Customer 49,North,Website,Arjun Singh,Backpack,Bags,1,1899,1899,Paid
+ORD-10010,17/05/2026,Customer 17,West,Store,Arjun Singh,Notebook pack,Stationery,1,249,249,Refunded
+ORD-10011,01-Mar-2026,Customer 30,North,Website,Meera Iyer,Backpack,Bags,5,1899,9495,Paid
+ORD-10012,2026-07-07,Customer 106,North,Marketplace,Arjun Singh,Ceramic mug,Kitchen,3,349,"₹ 1,047",Paid
+ORD-10013,18/09/2026,Customer 111,North,Store,Asha Rao,Desk lamp,Home,1,1299,1299,Refunded
+ORD-10014,07-Mar-2026,Customer 26,East,Website,Arjun Singh,Notebook pack,Stationery,5,249,1245,Pending
+ORD-10015,2026-01-03,Customer 111,North,Store,Arjun Singh,Ceramic mug,Kitchen,3,349,1047,Paid
+ORD-10016,26/09/2026,Customer 92,South,Website,Meera Iyer,Backpack,Bags,6,1899,"₹ 11,394",Refunded
+ORD-10017,24-Apr-2026,Customer 68,South,Marketplace,Meera Iyer,Desk lamp,Home,2,1299,2598,Paid
+ORD-10018,2026-02-09,Customer 119,West,Marketplace,Arjun Singh,Ceramic mug,Kitchen,3,349,1047,Refunded
+ORD-10019,14/02/2026,Customer 67,West,Store,Ravi Kumar,Cotton tote,Bags,4,299,1196,Paid
+ORD-10020,15-Jun-2026,Customer 68,East,Store,Ravi Kumar,Desk lamp,Home,1,1299,"₹ 1,299",Refunded
+ORD-10021,2026-05-06,Customer 87,South,Website,Meera Iyer,Steel bottle,Kitchen,2,499,998,Paid
+ORD-10022,25/08/2026,Customer 110,East,Store,Asha Rao,Steel bottle,Kitchen,5,499,2495,Refunded
+ORD-10023,01-Sep-2026,Customer 17,North,Website,Asha Rao,Notebook pack,Stationery,5,249,1245,Paid
+ORD-10024,2026-02-04,Customer 25,East,Website,Ravi Kumar,Notebook pack,Stationery,6,249,"₹ 1,494",Refunded
+ORD-10025,11/07/2026,Customer 50,North,Website,Arjun Singh,Desk lamp,Home,5,1299,6495,Refunded
+ORD-10026,04-May-2026,Customer 26,East,Website,Asha Rao,Steel bottle,Kitchen,6,499,2994,Paid
+ORD-10027,2026-05-27,Customer 10,South,Website,Asha Rao,Notebook pack,Stationery,4,249,996,Paid
+ORD-10028,25/03/2026,Customer 94,West,Marketplace,Arjun Singh,Desk lamp,Home,1,1299,"₹ 1,299",Refunded
+ORD-10029,10-Jun-2026,Customer 49,South,Marketplace,Meera Iyer,Ceramic mug,Kitchen,4,349,1396,Pending
+ORD-10030,2026-07-24,Customer 102,West,Marketplace,Ravi Kumar,Notebook pack,Stationery,4,249,996,Refunded
+ORD-10031,10/01/2026,Customer 106,East,Store,Arjun Singh,Backpack,Bags,3,1899,5697,Refunded
+ORD-10032,03-Aug-2026,Customer 110,West,Marketplace,Meera Iyer,Cotton tote,Bags,2,299,"₹ 598",Pending
+ORD-10033,2026-06-24,Customer 33,East,Marketplace,Ravi Kumar,Desk lamp,Home,6,1299,7794,Paid
+ORD-10034,23/09/2026,Customer 41,East,Store,Asha Rao,Notebook pack,Stationery,2,249,498,Paid
+ORD-10035,11-Feb-2026,Customer 3,East,Store,Asha Rao,Backpack,Bags,1,1899,1899,Paid
+ORD-10036,2026-02-04,Customer 76,North,Store,Meera Iyer,Backpack,Bags,5,1899,"₹ 9,495",Refunded
+ORD-10037,26/07/2026,Customer 66,East,Store,Meera Iyer,Steel bottle,Kitchen,2,499,998,Pending
+ORD-10038,17-Jan-2026,Customer 27,East,Website,Asha Rao,Notebook pack,Stationery,1,249,249,Pending
+ORD-10039,2026-03-25,Customer 7,East,Marketplace,Arjun Singh,Notebook pack,Stationery,5,249,1245,Pending
+ORD-10040,14/09/2026,Customer 99,South,Store,Arjun Singh,Ceramic mug,Kitchen,1,349,"₹ 349",Pending
+ORD-10041,20-Feb-2026,Customer 19,North,Store,Arjun Singh,Backpack,Bags,6,1899,11394,Paid
+ORD-10042,2026-09-24,Customer 115,South,Website,Asha Rao,Steel bottle,Kitchen,2,499,998,Paid
+ORD-10043,13/03/2026,Customer 28,North,Website,Asha Rao,Notebook pack,Stationery,1,249,249,Pending
+ORD-10044,14-Jul-2026,Customer 85,South,Marketplace,Arjun Singh,Desk lamp,Home,5,1299,"₹ 6,495",Refunded
+ORD-10045,2026-06-22,Customer 21,North,Store,Meera Iyer,Backpack,Bags,5,1899,9495,Paid
+ORD-10046,04/05/2026,Customer 8,North,Marketplace,Ravi Kumar,Notebook pack,Stationery,3,249,747,Paid
+ORD-10047,01-Jan-2026,Customer 101,West,Website,Arjun Singh,Notebook pack,Stationery,1,249,249,Paid
+ORD-10048,2026-08-01,Customer 120,North,Marketplace,Ravi Kumar,Desk lamp,Home,6,1299,"₹ 7,794",Paid
+ORD-10049,07/07/2026,Customer 103,West,Website,Ravi Kumar,Cotton tote,Bags,5,299,1495,Paid
+ORD-10050,19-Aug-2026,Customer 60,West,Store,Arjun Singh,Cotton tote,Bags,6,299,1794,Refunded
+ORD-10051,2026-03-20,Customer 39,West,Website,Arjun Singh,Backpack,Bags,5,1899,9495,Pending
+ORD-10052,23/08/2026,Customer 6,North,Website,Asha Rao,Ceramic mug,Kitchen,3,349,"₹ 1,047",Pending
+ORD-10053,24-Aug-2026,Customer 98,North,Marketplace,Ravi Kumar,Ceramic mug,Kitchen,4,349,1396,Paid
+ORD-10054,2026-05-11,Customer 60,North,Store,Arjun Singh,Notebook pack,Stationery,5,249,1245,Paid
+ORD-10055,26/05/2026,Customer 69,South,Marketplace,Meera Iyer,Cotton tote,Bags,4,299,1196,Pending
+ORD-10056,04-Feb-2026,Customer 41,East,Store,Meera Iyer,Notebook pack,Stationery,1,249,"₹ 249",Paid
+ORD-10057,2026-02-05,Customer 7,South,Marketplace,Asha Rao,Desk lamp,Home,3,1299,3897,Pending
+ORD-10058,23/01/2026,Customer 33,South,Website,Asha Rao,Desk lamp,Home,3,1299,3897,Paid
+ORD-10059,21-Jun-2026,Customer 95,South,Store,Meera Iyer,Cotton tote,Bags,4,299,1196,Paid
+ORD-10060,2026-09-16,Customer 117,South,Store,Asha Rao,Notebook pack,Stationery,5,249,"₹ 1,245",Paid
+ORD-10061,20/09/2026,Customer 66,North,Marketplace,Arjun Singh,Cotton tote,Bags,6,299,1794,Paid
+ORD-10062,26-Jun-2026,Customer 37,North,Store,Meera Iyer,Ceramic mug,Kitchen,5,349,1745,Pending
+ORD-10063,2026-01-20,Customer 118,West,Store,Meera Iyer,Ceramic mug,Kitchen,5,349,1745,Paid
+ORD-10064,01/04/2026,Customer 104,East,Store,Ravi Kumar,Notebook pack,Stationery,4,249,"₹ 996",Pending
+ORD-10065,06-Jun-2026,Customer 30,South,Marketplace,Asha Rao,Backpack,Bags,4,1899,7596,Pending
+ORD-10066,2026-01-09,Customer 74,South,Website,Ravi Kumar,Ceramic mug,Kitchen,6,349,2094,Paid
+ORD-10067,14/06/2026,Customer 66,South,Marketplace,Arjun Singh,Desk lamp,Home,3,1299,3897,Refunded
+ORD-10068,18-Sep-2026,Customer 49,East,Website,Ravi Kumar,Desk lamp,Home,5,1299,"₹ 6,495",Paid
+ORD-10069,2026-03-18,Customer 27,South,Website,Arjun Singh,Backpack,Bags,1,1899,1899,Paid
+ORD-10070,23/01/2026,Customer 110,West,Store,Asha Rao,Notebook pack,Stationery,5,249,1245,Paid
+ORD-10071,08-May-2026,Customer 63,West,Store,Arjun Singh,Steel bottle,Kitchen,6,499,2994,Paid
+ORD-10072,2026-07-03,Customer 35,South,Store,Meera Iyer,Steel bottle,Kitchen,4,499,"₹ 1,996",Pending
+ORD-10073,17/09/2026,Customer 87,North,Store,Asha Rao,Steel bottle,Kitchen,6,499,2994,Paid
+ORD-10074,27-May-2026,Customer 54,East,Marketplace,Asha Rao,Ceramic mug,Kitchen,3,349,1047,Paid
+ORD-10075,2026-04-27,Customer 65,North,Marketplace,Meera Iyer,Cotton tote,Bags,6,299,1794,Paid
+ORD-10076,06/04/2026,Customer 9,East,Marketplace,Asha Rao,Notebook pack,Stationery,5,249,"₹ 1,245",Refunded
+ORD-10077,25-Jul-2026,Customer 81,East,Store,Ravi Kumar,Steel bottle,Kitchen,6,499,2994,Pending
+ORD-10078,2026-02-03,Customer 8,East,Website,Asha Rao,Desk lamp,Home,1,1299,1299,Paid
+ORD-10079,20/03/2026,Customer 91,East,Store,Asha Rao,Notebook pack,Stationery,2,249,498,Paid
+ORD-10080,11-Jun-2026,Customer 67,West,Store,Ravi Kumar,Notebook pack,Stationery,3,249,"₹ 747",Paid
+ORD-10081,2026-09-07,Customer 116,West,Store,Meera Iyer,Backpack,Bags,5,1899,9495,Pending
+ORD-10082,12/05/2026,Customer 93,East,Store,Meera Iyer,Backpack,Bags,2,1899,3798,Paid
+ORD-10083,01-Jun-2026,Customer 67,West,Website,Arjun Singh,Cotton tote,Bags,5,299,1495,Pending
+ORD-10084,2026-09-25,Customer 7,West,Marketplace,Meera Iyer,Notebook pack,Stationery,6,249,"₹ 1,494",Paid
+ORD-10085,10/03/2026,Customer 38,South,Website,Ravi Kumar,Desk lamp,Home,1,1299,1299,Paid
+ORD-10086,12-Jan-2026,Customer 69,East,Website,Asha Rao,Ceramic mug,Kitchen,5,349,1745,Paid
+ORD-10087,2026-06-06,Customer 117,West,Marketplace,Asha Rao,Steel bottle,Kitchen,2,499,998,Paid
+ORD-10088,09/04/2026,Customer 47,North,Website,Asha Rao,Ceramic mug,Kitchen,2,349,"₹ 698",Pending
+ORD-10089,03-Sep-2026,Customer 13,East,Store,Meera Iyer,Notebook pack,Stationery,1,249,249,Pending
+ORD-10090,2026-03-05,Customer 44,South,Website,Asha Rao,Backpack,Bags,1,1899,1899,Paid
+ORD-10091,14/02/2026,Customer 76,North,Store,Meera Iyer,Notebook pack,Stationery,6,249,1494,Pending
+ORD-10092,11-Feb-2026,Customer 54,South,Website,Ravi Kumar,Backpack,Bags,5,1899,"₹ 9,495",Refunded
+ORD-10093,2026-08-24,Customer 65,North,Marketplace,Arjun Singh,Notebook pack,Stationery,5,249,1245,Pending
+ORD-10094,21/04/2026,Customer 44,East,Website,Meera Iyer,Ceramic mug,Kitchen,5,349,1745,Paid
+ORD-10095,05-Apr-2026,Customer 60,North,Marketplace,Asha Rao,Notebook pack,Stationery,3,249,747,Paid
+ORD-10096,2026-08-24,Customer 81,East,Store,Ravi Kumar,Ceramic mug,Kitchen,4,349,"₹ 1,396",Refunded
+ORD-10097,03/01/2026,Customer 12,North,Marketplace,Meera Iyer,Desk lamp,Home,3,1299,3897,Paid
+ORD-10098,27-Jul-2026,Customer 107,West,Store,Meera Iyer,Steel bottle,Kitchen,1,499,499,Pending
+ORD-10099,2026-04-13,Customer 64,East,Marketplace,Meera Iyer,Notebook pack,Stationery,1,249,249,Pending
+ORD-10100,01/08/2026,Customer 5,East,Store,Asha Rao,Ceramic mug,Kitchen,3,349,"₹ 1,047",Paid
+ORD-10101,19-May-2026,Customer 74,South,Store,Asha Rao,Cotton tote,Bags,1,299,299,Refunded
+ORD-10102,2026-04-06,Customer 77,North,Website,Meera Iyer,Backpack,Bags,3,1899,5697,Paid
+ORD-10103,25/01/2026,Customer 30,East,Website,Arjun Singh,Notebook pack,Stationery,6,249,1494,Pending
+ORD-10104,14-Apr-2026,Customer 51,West,Store,Arjun Singh,Cotton tote,Bags,4,299,"₹ 1,196",Refunded
+ORD-10105,2026-05-15,Customer 16,East,Website,Ravi Kumar,Steel bottle,Kitchen,2,499,998,Pending
+ORD-10106,05/02/2026,Customer 29,North,Store,Meera Iyer,Backpack,Bags,3,1899,5697,Pending
+ORD-10107,24-Jun-2026,Customer 16,South,Marketplace,Arjun Singh,Backpack,Bags,1,1899,1899,Pending
+ORD-10108,2026-02-24,Customer 102,East,Website,Meera Iyer,Backpack,Bags,1,1899,"₹ 1,899",Paid
+ORD-10109,03/03/2026,Customer 12,South,Store,Meera Iyer,Ceramic mug,Kitchen,4,349,1396,Refunded
+ORD-10110,09-Jul-2026,Customer 82,West,Store,Meera Iyer,Backpack,Bags,6,1899,11394,Pending
+ORD-10111,2026-02-24,Customer 88,North,Marketplace,Asha Rao,Ceramic mug,Kitchen,4,349,1396,Refunded
+ORD-10112,19/08/2026,Customer 89,North,Store,Arjun Singh,Cotton tote,Bags,3,299,"₹ 897",Paid
+ORD-10113,01-Feb-2026,Customer 28,South,Store,Meera Iyer,Ceramic mug,Kitchen,3,349,1047,Pending
+ORD-10114,2026-02-26,Customer 12,North,Marketplace,Ravi Kumar,Steel bottle,Kitchen,3,499,1497,Refunded
+ORD-10115,12/08/2026,Customer 119,South,Website,Arjun Singh,Steel bottle,Kitchen,2,499,998,Paid
+ORD-10116,20-Jun-2026,Customer 81,South,Store,Meera Iyer,Desk lamp,Home,6,1299,"₹ 7,794",Paid
+ORD-10117,2026-05-10,Customer 87,South,Website,Arjun Singh,Notebook pack,Stationery,1,249,249,Refunded
+ORD-10118,15/06/2026,Customer 83,West,Website,Meera Iyer,Ceramic mug,Kitchen,4,349,1396,Refunded
+ORD-10119,19-Aug-2026,Customer 104,North,Marketplace,Ravi Kumar,Ceramic mug,Kitchen,5,349,1745,Refunded
+ORD-10120,2026-03-15,Customer 55,North,Marketplace,Asha Rao,Steel bottle,Kitchen,5,499,"₹ 2,495",Paid
+ORD-10121,16/02/2026,Customer 84,West,Website,Asha Rao,Steel bottle,Kitchen,1,499,499,Paid
+ORD-10122,15-Aug-2026,Customer 114,West,Store,Asha Rao,Steel bottle,Kitchen,6,499,2994,Pending
+ORD-10123,2026-03-24,Customer 19,West,Marketplace,Ravi Kumar,Notebook pack,Stationery,6,249,1494,Paid
+ORD-10124,24/07/2026,Customer 45,East,Store,Ravi Kumar,Cotton tote,Bags,4,299,"₹ 1,196",Refunded
+ORD-10125,10-May-2026,Customer 38,North,Marketplace,Ravi Kumar,Notebook pack,Stationery,3,249,747,Paid
+ORD-10126,2026-08-04,Customer 29,West,Website,Meera Iyer,Ceramic mug,Kitchen,4,349,1396,Paid
+ORD-10127,04/03/2026,Customer 49,South,Store,Asha Rao,Ceramic mug,Kitchen,4,349,1396,Refunded
+ORD-10128,17-Apr-2026,Customer 65,South,Marketplace,Asha Rao,Steel bottle,Kitchen,6,499,"₹ 2,994",Paid
+ORD-10129,2026-07-14,Customer 6,South,Marketplace,Arjun Singh,Backpack,Bags,3,1899,5697,Paid
+ORD-10130,12/01/2026,Customer 92,South,Store,Asha Rao,Desk lamp,Home,2,1299,2598,Paid
+ORD-10131,23-Sep-2026,Customer 106,South,Website,Ravi Kumar,Backpack,Bags,4,1899,7596,Paid
+ORD-10132,2026-04-22,Customer 69,West,Website,Arjun Singh,Ceramic mug,Kitchen,4,349,"₹ 1,396",Pending
+ORD-10133,22/04/2026,Customer 119,East,Marketplace,Arjun Singh,Notebook pack,Stationery,2,249,498,Paid
+ORD-10134,19-Sep-2026,Customer 108,North,Store,Arjun Singh,Notebook pack,Stationery,3,249,747,Paid
+ORD-10135,2026-07-01,Customer 16,East,Marketplace,Asha Rao,Ceramic mug,Kitchen,6,349,2094,Paid
+ORD-10136,17/02/2026,Customer 77,North,Marketplace,Ravi Kumar,Backpack,Bags,4,1899,"₹ 7,596",Paid
+ORD-10137,22-May-2026,Customer 22,West,Marketplace,Ravi Kumar,Desk lamp,Home,4,1299,5196,Refunded
+ORD-10138,2026-02-27,Customer 13,West,Marketplace,Asha Rao,Notebook pack,Stationery,6,249,1494,Pending
+ORD-10139,25/01/2026,Customer 47,West,Store,Meera Iyer,Notebook pack,Stationery,5,249,1245,Pending
+ORD-10140,24-May-2026,Customer 86,South,Marketplace,Arjun Singh,Backpack,Bags,1,1899,"₹ 1,899",Pending
+ORD-10141,2026-06-17,Customer 36,West,Store,Asha Rao,Cotton tote,Bags,4,299,1196,Refunded
+ORD-10142,06/02/2026,Customer 16,South,Store,Arjun Singh,Backpack,Bags,6,1899,11394,Paid
+ORD-10143,02-Jan-2026,Customer 52,East,Website,Ravi Kumar,Backpack,Bags,3,1899,5697,Paid
+ORD-10144,2026-07-07,Customer 1,West,Store,Meera Iyer,Cotton tote,Bags,3,299,"₹ 897",Refunded
+ORD-10145,02/04/2026,Customer 89,West,Store,Asha Rao,Desk lamp,Home,2,1299,2598,Paid
+ORD-10146,22-Feb-2026,Customer 92,South,Website,Meera Iyer,Notebook pack,Stationery,3,249,747,Paid
+ORD-10147,2026-06-24,Customer 4,East,Marketplace,Meera Iyer,Cotton tote,Bags,6,299,1794,Paid
+ORD-10148,25/05/2026,Customer 17,South,Website,Asha Rao,Desk lamp,Home,5,1299,"₹ 6,495",Pending
+ORD-10149,13-Aug-2026,Customer 37,South,Website,Arjun Singh,Ceramic mug,Kitchen,1,349,349,Paid
+ORD-10150,2026-02-06,Customer 34,West,Store,Asha Rao,Desk lamp,Home,3,1299,3897,Pending
+ORD-10151,03/06/2026,Customer 112,West,Website,Arjun Singh,Notebook pack,Stationery,4,249,996,Refunded
+ORD-10152,12-Aug-2026,Customer 40,West,Store,Arjun Singh,Steel bottle,Kitchen,5,499,"₹ 2,495",Refunded
+ORD-10153,2026-04-04,Customer 52,North,Website,Arjun Singh,Backpack,Bags,2,1899,3798,Refunded
+ORD-10154,18/03/2026,Customer 72,West,Website,Asha Rao,Backpack,Bags,6,1899,11394,Refunded
+ORD-10155,27-Feb-2026,Customer 53,South,Marketplace,Ravi Kumar,Backpack,Bags,5,1899,9495,Refunded
+ORD-10156,2026-01-11,Customer 84,South,Store,Meera Iyer,Cotton tote,Bags,1,299,"₹ 299",Paid
+ORD-10157,23/02/2026,Customer 54,North,Website,Asha Rao,Ceramic mug,Kitchen,2,349,698,Paid
+ORD-10158,17-Jul-2026,Customer 32,South,Website,Meera Iyer,Desk lamp,Home,5,1299,6495,Paid
+ORD-10159,2026-06-17,Customer 22,East,Marketplace,Asha Rao,Steel bottle,Kitchen,1,499,499,Paid
+ORD-10160,26/05/2026,Customer 90,East,Website,Asha Rao,Steel bottle,Kitchen,5,499,"₹ 2,495",Paid
+ORD-10161,06-Aug-2026,Customer 50,East,Marketplace,Asha Rao,Cotton tote,Bags,3,299,897,Refunded
+ORD-10162,2026-03-06,Customer 71,East,Store,Arjun Singh,Cotton tote,Bags,2,299,598,Paid
+ORD-10163,25/03/2026,Customer 91,North,Store,Arjun Singh,Steel bottle,Kitchen,2,499,998,Refunded
+ORD-10164,18-Jul-2026,Customer 100,South,Store,Asha Rao,Backpack,Bags,5,1899,"₹ 9,495",Paid
+ORD-10165,2026-05-08,Customer 10,South,Website,Meera Iyer,Cotton tote,Bags,3,299,897,Paid
+ORD-10166,05/02/2026,Customer 115,West,Store,Ravi Kumar,Desk lamp,Home,6,1299,7794,Paid
+ORD-10167,18-Mar-2026,Customer 59,North,Website,Ravi Kumar,Desk lamp,Home,1,1299,1299,Pending
+ORD-10168,2026-01-21,Customer 10,East,Website,Asha Rao,Ceramic mug,Kitchen,3,349,"₹ 1,047",Refunded
+ORD-10169,13/07/2026,Customer 19,West,Store,Ravi Kumar,Ceramic mug,Kitchen,2,349,698,Pending
+ORD-10170,22-Jul-2026,Customer 8,East,Store,Arjun Singh,Desk lamp,Home,4,1299,5196,Paid
+ORD-10171,2026-09-09,Customer 38,West,Website,Meera Iyer,Backpack,Bags,5,1899,9495,Refunded
+ORD-10172,06/01/2026,Customer 114,South,Website,Ravi Kumar,Ceramic mug,Kitchen,4,349,"₹ 1,396",Paid
+ORD-10173,15-Jan-2026,Customer 63,South,Website,Ravi Kumar,Ceramic mug,Kitchen,2,349,698,Refunded
+ORD-10174,2026-04-09,Customer 100,South,Website,Asha Rao,Ceramic mug,Kitchen,5,349,1745,Pending
+ORD-10175,17/04/2026,Customer 22,South,Store,Meera Iyer,Notebook pack,Stationery,5,249,1245,Paid
+ORD-10176,05-Apr-2026,Customer 61,West,Store,Ravi Kumar,Desk lamp,Home,6,1299,"₹ 7,794",Refunded
+ORD-10177,2026-08-11,Customer 24,East,Store,Ravi Kumar,Cotton tote,Bags,4,299,1196,Paid
+ORD-10178,09/02/2026,Customer 57,West,Marketplace,Arjun Singh,Backpack,Bags,5,1899,9495,Pending
+ORD-10179,18-Apr-2026,Customer 21,North,Store,Asha Rao,Notebook pack,Stationery,4,249,996,Pending
+ORD-10180,2026-08-07,Customer 67,South,Website,Arjun Singh,Notebook pack,Stationery,5,249,"₹ 1,245",Pending
+ORD-10181,23/06/2026,Customer 113,South,Website,Arjun Singh,Backpack,Bags,3,1899,5697,Pending
+ORD-10182,23-Feb-2026,Customer 46,West,Website,Meera Iyer,Desk lamp,Home,2,1299,2598,Paid
+ORD-10183,2026-07-23,Customer 62,West,Store,Ravi Kumar,Cotton tote,Bags,3,299,897,Pending
+ORD-10184,25/06/2026,Customer 16,North,Store,Meera Iyer,Backpack,Bags,6,1899,"₹ 11,394",Paid
+ORD-10185,23-Aug-2026,Customer 16,South,Marketplace,Arjun Singh,Backpack,Bags,6,1899,11394,Paid
+ORD-10186,2026-07-14,Customer 35,East,Store,Ravi Kumar,Backpack,Bags,4,1899,7596,Refunded
+ORD-10187,26/05/2026,Customer 30,South,Website,Meera Iyer,Notebook pack,Stationery,1,249,249,Refunded
+ORD-10188,01-Aug-2026,Customer 66,South,Website,Meera Iyer,Steel bottle,Kitchen,1,499,"₹ 499",Pending
+ORD-10189,2026-06-23,Customer 19,West,Store,Ravi Kumar,Cotton tote,Bags,5,299,1495,Pending
+ORD-10190,23/09/2026,Customer 4,East,Marketplace,Ravi Kumar,Ceramic mug,Kitchen,5,349,1745,Paid
+ORD-10191,20-Apr-2026,Customer 118,West,Store,Asha Rao,Backpack,Bags,1,1899,1899,Pending
+ORD-10192,2026-08-25,Customer 3,West,Store,Ravi Kumar,Backpack,Bags,2,1899,"₹ 3,798",Refunded
+ORD-10193,23/02/2026,Customer 108,North,Website,Meera Iyer,Ceramic mug,Kitchen,1,349,349,Pending
+ORD-10194,12-Feb-2026,Customer 49,North,Store,Ravi Kumar,Notebook pack,Stationery,5,249,1245,Pending
+ORD-10195,2026-06-04,Customer 88,South,Marketplace,Meera Iyer,Steel bottle,Kitchen,4,499,1996,Paid
+ORD-10196,25/05/2026,Customer 82,West,Marketplace,Arjun Singh,Cotton tote,Bags,2,299,"₹ 598",Refunded
+ORD-10197,03-Jul-2026,Customer 113,East,Marketplace,Arjun Singh,Desk lamp,Home,3,1299,3897,Pending
+ORD-10198,2026-01-09,Customer 35,North,Store,Asha Rao,Backpack,Bags,1,1899,1899,Paid
+ORD-10199,21/09/2026,Customer 81,North,Marketplace,Arjun Singh,Notebook pack,Stationery,4,249,996,Refunded
+ORD-10200,12-Jun-2026,Customer 59,East,Marketplace,Arjun Singh,Desk lamp,Home,1,1299,"₹ 1,299",Paid
+ORD-10201,2026-03-10,Customer 56,North,Store,Ravi Kumar,Cotton tote,Bags,1,299,299,Refunded
+ORD-10202,15/05/2026,Customer 35,West,Store,Arjun Singh,Cotton tote,Bags,2,299,598,Paid
+ORD-10203,11-Jul-2026,Customer 48,South,Website,Arjun Singh,Steel bottle,Kitchen,6,499,2994,Paid
+ORD-10204,2026-08-25,Customer 56,South,Store,Meera Iyer,Notebook pack,Stationery,2,249,"₹ 498",Refunded
+ORD-10205,12/08/2026,Customer 74,North,Marketplace,Meera Iyer,Notebook pack,Stationery,6,249,1494,Pending
+ORD-10206,17-Mar-2026,Customer 79,North,Website,Meera Iyer,Ceramic mug,Kitchen,5,349,1745,Refunded
+ORD-10207,2026-03-27,Customer 111,South,Store,Arjun Singh,Steel bottle,Kitchen,4,499,1996,Pending
+ORD-10208,21/07/2026,Customer 36,West,Store,Arjun Singh,Ceramic mug,Kitchen,3,349,"₹ 1,047",Pending
+ORD-10209,05-Sep-2026,Customer 27,East,Store,Asha Rao,Steel bottle,Kitchen,2,499,998,Paid
+ORD-10210,2026-03-21,Customer 36,East,Website,Arjun Singh,Desk lamp,Home,6,1299,7794,Refunded
+ORD-10211,23/02/2026,Customer 62,North,Marketplace,Meera Iyer,Steel bottle,Kitchen,6,499,2994,Paid
+ORD-10212,05-Jan-2026,Customer 44,East,Website,Arjun Singh,Desk lamp,Home,5,1299,"₹ 6,495",Paid
+ORD-10213,2026-09-20,Customer 103,South,Marketplace,Ravi Kumar,Notebook pack,Stationery,6,249,1494,Paid
+ORD-10214,25/02/2026,Customer 93,East,Marketplace,Asha Rao,Ceramic mug,Kitchen,1,349,349,Paid
+ORD-10215,18-Apr-2026,Customer 98,South,Marketplace,Ravi Kumar,Ceramic mug,Kitchen,2,349,698,Paid
+ORD-10216,2026-08-10,Customer 70,West,Marketplace,Arjun Singh,Cotton tote,Bags,2,299,"₹ 598",Pending
+ORD-10217,25/01/2026,Customer 33,West,Store,Ravi Kumar,Backpack,Bags,2,1899,3798,Paid
+ORD-10218,18-Sep-2026,Customer 74,West,Store,Asha Rao,Ceramic mug,Kitchen,4,349,1396,Paid
+ORD-10219,2026-04-23,Customer 59,North,Website,Asha Rao,Cotton tote,Bags,2,299,598,Paid
+ORD-10220,10/01/2026,Customer 19,North,Marketplace,Arjun Singh,Ceramic mug,Kitchen,1,349,"₹ 349",Refunded
+ORD-10221,14-Jan-2026,Customer 11,South,Website,Asha Rao,Desk lamp,Home,2,1299,2598,Pending
+ORD-10222,2026-03-13,Customer 112,South,Marketplace,Asha Rao,Desk lamp,Home,2,1299,2598,Paid
+ORD-10223,12/08/2026,Customer 10,East,Store,Arjun Singh,Ceramic mug,Kitchen,3,349,1047,Refunded
+ORD-10224,04-Feb-2026,Customer 36,North,Website,Meera Iyer,Notebook pack,Stationery,2,249,"₹ 498",Pending
+ORD-10225,2026-01-25,Customer 12,West,Marketplace,Asha Rao,Backpack,Bags,6,1899,11394,Paid
+ORD-10226,03/01/2026,Customer 82,South,Website,Asha Rao,Ceramic mug,Kitchen,1,349,349,Paid
+ORD-10227,07-Aug-2026,Customer 17,West,Website,Arjun Singh,Cotton tote,Bags,4,299,1196,Paid
+ORD-10228,2026-02-20,Customer 3,South,Marketplace,Arjun Singh,Ceramic mug,Kitchen,4,349,"₹ 1,396",Refunded
+ORD-10229,19/04/2026,Customer 62,East,Marketplace,Asha Rao,Steel bottle,Kitchen,1,499,499,Refunded
+ORD-10230,24-May-2026,Customer 110,East,Website,Arjun Singh,Notebook pack,Stationery,4,249,996,Refunded
+ORD-10231,2026-08-16,Customer 114,East,Website,Arjun Singh,Steel bottle,Kitchen,3,499,1497,Refunded
+ORD-10232,08/04/2026,Customer 51,North,Store,Arjun Singh,Notebook pack,Stationery,5,249,"₹ 1,245",Refunded
+ORD-10233,05-Mar-2026,Customer 77,North,Store,Asha Rao,Desk lamp,Home,4,1299,5196,Paid
+ORD-10234,2026-03-05,Customer 61,East,Store,Ravi Kumar,Cotton tote,Bags,5,299,1495,Refunded
+ORD-10235,21/09/2026,Customer 19,West,Store,Asha Rao,Backpack,Bags,3,1899,5697,Pending
+ORD-10236,16-Jan-2026,Customer 29,North,Store,Ravi Kumar,Ceramic mug,Kitchen,3,349,"₹ 1,047",Paid
+ORD-10237,2026-03-16,Customer 85,North,Website,Arjun Singh,Cotton tote,Bags,1,299,299,Refunded
+ORD-10238,20/01/2026,Customer 119,North,Marketplace,Ravi Kumar,Cotton tote,Bags,2,299,598,Pending
+ORD-10239,05-Jun-2026,Customer 76,East,Marketplace,Meera Iyer,Steel bottle,Kitchen,4,499,1996,Paid
+ORD-10240,2026-07-09,Customer 6,West,Website,Asha Rao,Backpack,Bags,1,1899,"₹ 1,899",Paid
+ORD-10241,15/05/2026,Customer 37,South,Marketplace,Arjun Singh,Steel bottle,Kitchen,2,499,998,Paid
+ORD-10242,06-Sep-2026,Customer 20,West,Marketplace,Meera Iyer,Notebook pack,Stationery,3,249,747,Pending
+ORD-10243,2026-05-01,Customer 68,East,Website,Asha Rao,Notebook pack,Stationery,3,249,747,Refunded
+ORD-10244,11/09/2026,Customer 66,West,Website,Asha Rao,Ceramic mug,Kitchen,2,349,"₹ 698",Paid
+ORD-10245,05-Apr-2026,Customer 70,East,Store,Meera Iyer,Steel bottle,Kitchen,1,499,499,Refunded
+ORD-10246,2026-05-07,Customer 56,West,Store,Ravi Kumar,Desk lamp,Home,2,1299,2598,Paid
+ORD-10247,15/03/2026,Customer 85,North,Store,Meera Iyer,Backpack,Bags,4,1899,7596,Paid
+ORD-10248,07-Apr-2026,Customer 28,East,Marketplace,Meera Iyer,Steel bottle,Kitchen,1,499,"₹ 499",Pending
+ORD-10249,2026-02-02,Customer 32,East,Marketplace,Arjun Singh,Notebook pack,Stationery,4,249,996,Paid
+ORD-10250,22/03/2026,Customer 107,South,Website,Arjun Singh,Steel bottle,Kitchen,4,499,1996,Pending
+ORD-10251,27-Apr-2026,Customer 25,North,Marketplace,Asha Rao,Notebook pack,Stationery,3,249,747,Refunded
+ORD-10252,2026-03-17,Customer 10,West,Website,Arjun Singh,Steel bottle,Kitchen,3,499,"₹ 1,497",Paid
+ORD-10253,25/07/2026,Customer 26,South,Marketplace,Meera Iyer,Notebook pack,Stationery,4,249,996,Pending
+ORD-10254,24-Feb-2026,Customer 104,North,Store,Meera Iyer,Cotton tote,Bags,2,299,598,Paid
+ORD-10255,2026-06-10,Customer 22,West,Website,Arjun Singh,Cotton tote,Bags,5,299,1495,Paid
+ORD-10256,19/08/2026,Customer 112,East,Marketplace,Meera Iyer,Notebook pack,Stationery,5,249,"₹ 1,245",Paid
+ORD-10257,19-Sep-2026,Customer 82,North,Store,Arjun Singh,Notebook pack,Stationery,3,249,747,Refunded
+ORD-10258,2026-05-04,Customer 16,West,Website,Ravi Kumar,Notebook pack,Stationery,1,249,249,Refunded
+ORD-10259,19/07/2026,Customer 106,West,Store,Ravi Kumar,Notebook pack,Stationery,5,249,1245,Paid
+ORD-10260,13-Jul-2026,Customer 53,North,Marketplace,Asha Rao,Steel bottle,Kitchen,4,499,"₹ 1,996",Refunded
+ORD-10261,2026-07-05,Customer 104,North,Store,Arjun Singh,Desk lamp,Home,5,1299,6495,Refunded
+ORD-10262,22/07/2026,Customer 38,West,Marketplace,Ravi Kumar,Notebook pack,Stationery,6,249,1494,Pending
+ORD-10263,11-Feb-2026,Customer 82,North,Marketplace,Ravi Kumar,Steel bottle,Kitchen,3,499,1497,Paid
+ORD-10264,2026-08-20,Customer 102,East,Store,Asha Rao,Backpack,Bags,4,1899,"₹ 7,596",Paid
+ORD-10265,21/06/2026,Customer 74,West,Store,Ravi Kumar,Ceramic mug,Kitchen,5,349,1745,Paid
+ORD-10266,25-Jan-2026,Customer 31,West,Marketplace,Arjun Singh,Backpack,Bags,6,1899,11394,Pending
+ORD-10267,2026-03-05,Customer 67,South,Store,Arjun Singh,Desk lamp,Home,6,1299,7794,Pending
+ORD-10268,03/08/2026,Customer 120,West,Marketplace,Asha Rao,Backpack,Bags,4,1899,"₹ 7,596",Refunded
+ORD-10269,05-Aug-2026,Customer 70,East,Website,Ravi Kumar,Ceramic mug,Kitchen,3,349,1047,Refunded
+ORD-10270,2026-03-25,Customer 37,East,Store,Asha Rao,Ceramic mug,Kitchen,4,349,1396,Paid
+ORD-10271,18/04/2026,Customer 100,South,Marketplace,Meera Iyer,Notebook pack,Stationery,3,249,747,Paid
+ORD-10272,08-Jan-2026,Customer 53,North,Marketplace,Ravi Kumar,Cotton tote,Bags,4,299,"₹ 1,196",Refunded
+ORD-10273,2026-02-14,Customer 31,West,Website,Arjun Singh,Notebook pack,Stationery,4,249,996,Paid
+ORD-10274,14/02/2026,Customer 75,East,Marketplace,Ravi Kumar,Steel bottle,Kitchen,6,499,2994,Paid
+ORD-10275,14-Sep-2026,Customer 47,East,Marketplace,Ravi Kumar,Steel bottle,Kitchen,3,499,1497,Paid
+ORD-10276,2026-01-02,Customer 65,West,Store,Meera Iyer,Notebook pack,Stationery,3,249,"₹ 747",Refunded
+ORD-10277,16/03/2026,Customer 47,South,Store,Ravi Kumar,Desk lamp,Home,4,1299,5196,Pending
+ORD-10278,04-Apr-2026,Customer 50,West,Website,Asha Rao,Notebook pack,Stationery,6,249,1494,Paid
+ORD-10279,2026-05-08,Customer 101,South,Store,Ravi Kumar,Cotton tote,Bags,3,299,897,Paid
+ORD-10280,08/02/2026,Customer 88,West,Website,Ravi Kumar,Desk lamp,Home,2,1299,"₹ 2,598",Pending
+ORD-10281,02-Mar-2026,Customer 87,South,Website,Ravi Kumar,Backpack,Bags,1,1899,1899,Refunded
+ORD-10282,2026-01-11,Customer 14,East,Website,Asha Rao,Steel bottle,Kitchen,2,499,998,Refunded
+ORD-10283,09/05/2026,Customer 52,North,Store,Arjun Singh,Notebook pack,Stationery,6,249,1494,Paid
+ORD-10284,09-Apr-2026,Customer 10,East,Marketplace,Asha Rao,Cotton tote,Bags,2,299,"₹ 598",Paid
+ORD-10285,2026-07-04,Customer 74,North,Website,Meera Iyer,Notebook pack,Stationery,4,249,996,Pending
+ORD-10286,21/08/2026,Customer 113,South,Marketplace,Meera Iyer,Notebook pack,Stationery,4,249,996,Pending
+ORD-10287,21-May-2026,Customer 86,South,Marketplace,Meera Iyer,Steel bottle,Kitchen,5,499,2495,Paid
+ORD-10288,2026-06-19,Customer 97,North,Website,Meera Iyer,Notebook pack,Stationery,2,249,"₹ 498",Paid
+ORD-10289,21/05/2026,Customer 28,East,Store,Ravi Kumar,Desk lamp,Home,1,1299,1299,Refunded
+ORD-10290,25-Sep-2026,Customer 100,East,Marketplace,Asha Rao,Desk lamp,Home,3,1299,3897,Paid
+ORD-10291,2026-01-20,Customer 97,West,Website,Ravi Kumar,Desk lamp,Home,6,1299,7794,Paid
+ORD-10292,17/03/2026,Customer 100,West,Website,Ravi Kumar,Cotton tote,Bags,4,299,"₹ 1,196",Pending
+ORD-10293,19-Jan-2026,Customer 1,West,Marketplace,Arjun Singh,Notebook pack,Stationery,6,249,1494,Pending
+ORD-10294,2026-04-26,Customer 98,East,Store,Arjun Singh,Steel bottle,Kitchen,3,499,1497,Refunded
+ORD-10295,14/01/2026,Customer 98,West,Store,Asha Rao,Ceramic mug,Kitchen,1,349,349,Paid
+ORD-10296,12-Aug-2026,Customer 113,South,Website,Ravi Kumar,Ceramic mug,Kitchen,1,349,"₹ 349",Pending
+ORD-10297,2026-01-24,Customer 78,North,Website,Asha Rao,Notebook pack,Stationery,3,249,747,Pending
+ORD-10298,10/06/2026,Customer 96,East,Store,Ravi Kumar,Steel bottle,Kitchen,1,499,499,Refunded
+ORD-10299,25-Feb-2026,Customer 36,West,Website,Arjun Singh,Notebook pack,Stationery,4,249,996,Pending
+ORD-10300,2026-07-12,Customer 74,West,Store,Arjun Singh,Notebook pack,Stationery,1,249,"₹ 249",Paid
+ORD-10301,03/04/2026,Customer 8,West,Website,Asha Rao,Steel bottle,Kitchen,6,499,2994,Pending
+ORD-10302,23-May-2026,Customer 89,North,Website,Asha Rao,Ceramic mug,Kitchen,4,349,1396,Paid
+ORD-10303,2026-04-25,Customer 101,South,Website,Ravi Kumar,Cotton tote,Bags,2,299,598,Paid
+ORD-10304,14/08/2026,Customer 116,North,Marketplace,Asha Rao,Ceramic mug,Kitchen,3,349,"₹ 1,047",Pending
+ORD-10305,12-Mar-2026,Customer 82,West,Store,Ravi Kumar,Steel bottle,Kitchen,4,499,1996,Pending
+ORD-10306,2026-06-17,Customer 73,South,Website,Ravi Kumar,Desk lamp,Home,3,1299,3897,Pending
+ORD-10307,13/07/2026,Customer 67,South,Store,Ravi Kumar,Backpack,Bags,4,1899,7596,Paid
+ORD-10308,15-Jan-2026,Customer 92,North,Website,Arjun Singh,Backpack,Bags,3,1899,"₹ 5,697",Refunded
+ORD-10309,2026-01-08,Customer 67,East,Marketplace,Meera Iyer,Steel bottle,Kitchen,5,499,2495,Paid
+ORD-10310,27/09/2026,Customer 3,West,Marketplace,Asha Rao,Ceramic mug,Kitchen,2,349,698,Refunded
+ORD-10311,11-Mar-2026,Customer 7,North,Website,Arjun Singh,Cotton tote,Bags,5,299,1495,Pending
+ORD-10312,2026-08-03,Customer 17,West,Website,Arjun Singh,Steel bottle,Kitchen,2,499,"₹ 998",Paid
+ORD-10313,11/09/2026,Customer 108,South,Website,Asha Rao,Ceramic mug,Kitchen,2,349,698,Paid
+ORD-10314,18-Feb-2026,Customer 78,North,Website,Ravi Kumar,Ceramic mug,Kitchen,2,349,698,Paid
+ORD-10315,2026-08-13,Customer 119,East,Marketplace,Asha Rao,Desk lamp,Home,5,1299,6495,Pending
+ORD-10316,15/07/2026,Customer 4,East,Marketplace,Meera Iyer,Cotton tote,Bags,5,299,"₹ 1,495",Paid
+ORD-10317,04-Jan-2026,Customer 4,South,Store,Ravi Kumar,Notebook pack,Stationery,4,249,996,Refunded
+ORD-10318,2026-07-27,Customer 117,South,Store,Ravi Kumar,Notebook pack,Stationery,4,249,996,Refunded
+ORD-10319,16/08/2026,Customer 17,West,Website,Ravi Kumar,Cotton tote,Bags,1,299,299,Paid
+ORD-10320,18-Jun-2026,Customer 89,North,Website,Meera Iyer,Steel bottle,Kitchen,1,499,"₹ 499",Paid
+ORD-10321,2026-01-23,Customer 20,North,Store,Arjun Singh,Desk lamp,Home,2,1299,2598,Refunded
+ORD-10322,23/04/2026,Customer 23,West,Website,Arjun Singh,Notebook pack,Stationery,5,249,1245,Refunded
+ORD-10323,10-Sep-2026,Customer 86,South,Website,Arjun Singh,Notebook pack,Stationery,6,249,1494,Paid
+ORD-10324,2026-07-09,Customer 39,West,Marketplace,Arjun Singh,Cotton tote,Bags,3,299,"₹ 897",Paid
+ORD-10325,09/02/2026,Customer 40,West,Marketplace,Asha Rao,Steel bottle,Kitchen,2,499,998,Pending
+ORD-10326,27-Sep-2026,Customer 87,East,Store,Ravi Kumar,Steel bottle,Kitchen,6,499,2994,Paid
+ORD-10327,2026-04-06,Customer 3,North,Website,Ravi Kumar,Desk lamp,Home,4,1299,5196,Paid
+ORD-10328,06/02/2026,Customer 75,East,Website,Arjun Singh,Backpack,Bags,3,1899,"₹ 5,697",Pending
+ORD-10329,19-Jan-2026,Customer 10,East,Website,Asha Rao,Desk lamp,Home,5,1299,6495,Refunded
+ORD-10330,2026-09-11,Customer 54,South,Marketplace,Arjun Singh,Desk lamp,Home,2,1299,2598,Refunded
+ORD-10331,18/03/2026,Customer 27,South,Marketplace,Meera Iyer,Backpack,Bags,5,1899,9495,Refunded
+ORD-10332,20-Mar-2026,Customer 58,North,Marketplace,Asha Rao,Backpack,Bags,3,1899,"₹ 5,697",Paid
+ORD-10333,2026-08-12,Customer 10,South,Marketplace,Arjun Singh,Steel bottle,Kitchen,4,499,1996,Refunded
+ORD-10334,15/02/2026,Customer 112,East,Marketplace,Asha Rao,Ceramic mug,Kitchen,5,349,1745,Refunded
+ORD-10335,20-May-2026,Customer 71,East,Website,Ravi Kumar,Desk lamp,Home,2,1299,2598,Paid
+ORD-10336,2026-06-27,Customer 34,West,Website,Ravi Kumar,Notebook pack,Stationery,2,249,"₹ 498",Paid
+ORD-10337,21/07/2026,Customer 99,North,Marketplace,Arjun Singh,Backpack,Bags,2,1899,3798,Paid
+ORD-10338,21-Sep-2026,Customer 90,North,Marketplace,Asha Rao,Desk lamp,Home,3,1299,3897,Paid
+ORD-10339,2026-01-20,Customer 58,North,Website,Ravi Kumar,Backpack,Bags,2,1899,3798,Paid
+ORD-10340,01/08/2026,Customer 80,North,Website,Asha Rao,Cotton tote,Bags,2,299,"₹ 598",Paid
+ORD-10341,04-Jul-2026,Customer 104,North,Store,Ravi Kumar,Steel bottle,Kitchen,3,499,1497,Paid
+ORD-10342,2026-08-02,Customer 75,South,Website,Asha Rao,Ceramic mug,Kitchen,1,349,349,Refunded
+ORD-10343,02/01/2026,Customer 12,South,Marketplace,Meera Iyer,Ceramic mug,Kitchen,6,349,2094,Paid
+ORD-10344,26-May-2026,Customer 25,West,Marketplace,Ravi Kumar,Backpack,Bags,2,1899,"₹ 3,798",Paid
+ORD-10345,2026-08-06,Customer 76,West,Marketplace,Arjun Singh,Notebook pack,Stationery,6,249,1494,Pending
+ORD-10346,15/07/2026,Customer 4,South,Marketplace,Arjun Singh,Backpack,Bags,3,1899,5697,Refunded
+ORD-10347,13-Aug-2026,Customer 6,East,Store,Asha Rao,Steel bottle,Kitchen,3,499,1497,Paid
+ORD-10348,2026-09-15,Customer 101,North,Website,Meera Iyer,Ceramic mug,Kitchen,1,349,"₹ 349",Paid
+ORD-10349,27/02/2026,Customer 5,South,Marketplace,Ravi Kumar,Notebook pack,Stationery,2,249,498,Paid
+ORD-10350,16-May-2026,Customer 46,East,Website,Arjun Singh,Steel bottle,Kitchen,3,499,1497,Paid
+ORD-10351,2026-05-24,Customer 69,East,Marketplace,Asha Rao,Notebook pack,Stationery,5,249,1245,Paid
+ORD-10352,19/05/2026,Customer 99,East,Marketplace,Ravi Kumar,Desk lamp,Home,5,1299,"₹ 6,495",Refunded
+ORD-10353,06-Feb-2026,Customer 69,North,Marketplace,Ravi Kumar,Desk lamp,Home,1,1299,1299,Pending
+ORD-10354,2026-07-15,Customer 64,North,Website,Meera Iyer,Cotton tote,Bags,6,299,1794,Refunded
+ORD-10355,06/09/2026,Customer 103,East,Website,Ravi Kumar,Ceramic mug,Kitchen,1,349,349,Paid
+ORD-10356,12-Jul-2026,Customer 29,West,Marketplace,Ravi Kumar,Notebook pack,Stationery,3,249,"₹ 747",Refunded
+ORD-10357,2026-07-06,Customer 1,North,Website,Arjun Singh,Backpack,Bags,1,1899,1899,Paid
+ORD-10358,11/01/2026,Customer 73,North,Marketplace,Arjun Singh,Ceramic mug,Kitchen,3,349,1047,Paid
+ORD-10359,08-Jan-2026,Customer 54,South,Website,Asha Rao,Desk lamp,Home,2,1299,2598,Refunded
+ORD-10360,2026-09-01,Customer 19,South,Website,Asha Rao,Ceramic mug,Kitchen,1,349,"₹ 349",Refunded
+ORD-10361,25/07/2026,Customer 81,West,Website,Asha Rao,Backpack,Bags,5,1899,9495,Paid
+ORD-10362,06-Jul-2026,Customer 97,West,Store,Arjun Singh,Cotton tote,Bags,6,299,1794,Paid
+ORD-10363,2026-08-24,Customer 2,North,Store,Arjun Singh,Ceramic mug,Kitchen,2,349,698,Pending
+ORD-10364,11/03/2026,Customer 33,West,Marketplace,Arjun Singh,Backpack,Bags,1,1899,"₹ 1,899",Refunded
+ORD-10365,27-Apr-2026,Customer 43,North,Store,Arjun Singh,Desk lamp,Home,4,1299,5196,Paid
+ORD-10366,2026-05-27,Customer 70,East,Marketplace,Ravi Kumar,Ceramic mug,Kitchen,6,349,2094,Paid
+ORD-10367,08/06/2026,Customer 80,East,Marketplace,Meera Iyer,Backpack,Bags,1,1899,1899,Paid
+ORD-10368,04-Mar-2026,Customer 9,North,Marketplace,Meera Iyer,Steel bottle,Kitchen,3,499,"₹ 1,497",Paid
+ORD-10369,2026-01-23,Customer 62,East,Website,Ravi Kumar,Notebook pack,Stationery,4,249,996,Paid
+ORD-10370,06/08/2026,Customer 113,South,Marketplace,Meera Iyer,Notebook pack,Stationery,5,249,1245,Pending
+ORD-10371,06-Jul-2026,Customer 10,South,Marketplace,Arjun Singh,Backpack,Bags,3,1899,5697,Paid
+ORD-10372,2026-07-20,Customer 29,West,Store,Meera Iyer,Ceramic mug,Kitchen,2,349,"₹ 698",Refunded
+ORD-10373,23/01/2026,Customer 58,East,Marketplace,Asha Rao,Backpack,Bags,1,1899,1899,Paid
+ORD-10374,19-Sep-2026,Customer 115,South,Marketplace,Meera Iyer,Steel bottle,Kitchen,4,499,1996,Paid
+ORD-10375,2026-04-11,Customer 106,East,Website,Arjun Singh,Backpack,Bags,6,1899,11394,Paid
+ORD-10376,10/06/2026,Customer 9,West,Store,Arjun Singh,Notebook pack,Stationery,4,249,"₹ 996",Pending
+ORD-10377,16-Feb-2026,Customer 93,South,Marketplace,Meera Iyer,Cotton tote,Bags,1,299,299,Paid
+ORD-10378,2026-01-08,Customer 50,South,Store,Arjun Singh,Cotton tote,Bags,1,299,299,Paid
+ORD-10379,14/09/2026,Customer 12,West,Marketplace,Asha Rao,Ceramic mug,Kitchen,6,349,2094,Pending
+ORD-10380,12-Apr-2026,Customer 106,West,Marketplace,Meera Iyer,Desk lamp,Home,6,1299,"₹ 7,794",Refunded
+ORD-10381,2026-04-07,Customer 50,South,Store,Arjun Singh,Steel bottle,Kitchen,6,499,2994,Refunded
+ORD-10382,19/01/2026,Customer 3,South,Marketplace,Ravi Kumar,Notebook pack,Stationery,3,249,747,Pending
+ORD-10383,14-Jul-2026,Customer 61,East,Marketplace,Ravi Kumar,Backpack,Bags,5,1899,9495,Paid
+ORD-10384,2026-04-01,Customer 85,South,Store,Arjun Singh,Desk lamp,Home,4,1299,"₹ 5,196",Refunded
+ORD-10385,26/05/2026,Customer 20,West,Marketplace,Ravi Kumar,Backpack,Bags,2,1899,3798,Paid
+ORD-10386,04-Apr-2026,Customer 2,West,Marketplace,Meera Iyer,Backpack,Bags,4,1899,7596,Pending
+ORD-10387,2026-05-24,Customer 84,South,Website,Ravi Kumar,Desk lamp,Home,1,1299,1299,Refunded
+ORD-10388,16/02/2026,Customer 38,South,Store,Arjun Singh,Notebook pack,Stationery,4,249,"₹ 996",Pending
+ORD-10389,25-Jul-2026,Customer 71,North,Store,Ravi Kumar,Ceramic mug,Kitchen,2,349,698,Refunded
+ORD-10390,2026-03-09,Customer 119,South,Website,Meera Iyer,Cotton tote,Bags,6,299,1794,Paid
+ORD-10391,23/08/2026,Customer 3,East,Website,Ravi Kumar,Ceramic mug,Kitchen,5,349,1745,Pending
+ORD-10392,03-Jan-2026,Customer 44,West,Website,Asha Rao,Desk lamp,Home,1,1299,"₹ 1,299",Refunded
+ORD-10393,2026-09-17,Customer 9,West,Website,Asha Rao,Cotton tote,Bags,6,299,1794,Refunded
+ORD-10394,12/01/2026,Customer 79,West,Marketplace,Asha Rao,Notebook pack,Stationery,3,249,747,Paid
+ORD-10395,26-Jul-2026,Customer 56,East,Website,Asha Rao,Ceramic mug,Kitchen,5,349,1745,Refunded
+ORD-10396,2026-07-10,Customer 24,North,Store,Meera Iyer,Backpack,Bags,1,1899,"₹ 1,899",Pending
+ORD-10397,23/08/2026,Customer 116,South,Marketplace,Arjun Singh,Desk lamp,Home,4,1299,5196,Paid
+ORD-10398,15-Jul-2026,Customer 49,North,Marketplace,Meera Iyer,Cotton tote,Bags,4,299,1196,Paid
+ORD-10399,2026-03-09,Customer 109,South,Marketplace,Ravi Kumar,Cotton tote,Bags,5,299,1495,Paid

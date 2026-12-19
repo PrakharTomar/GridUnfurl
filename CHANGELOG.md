@@ -14,3 +14,4 @@
 - gmail-to-sheet 1.0.0: Google Sheets template that copies matching Gmail emails into a sheet (friendly search fields, resumable, no duplicates) and builds a sender contact list. Read-only.
 - sheet-to-slides 1.0.0: Google Sheets template that fills a Google Slides template per row (one deck, or one file and PDF per row) with a sample certificate template.
 - team-activity-dashboard 1.0.0: Turn an activity log into KPIs, a leaderboard, a trend and outcomes, with a five-sheet Excel report; merges name variants and reports skipped rows.
+- instant-dashboard 1.0.0: Replaces Team Activity Dashboard. Reads any table, detects 16 kinds of business data, recommends and explains charts, lets you edit, add, filter and override columns, and exports an Excel report.
