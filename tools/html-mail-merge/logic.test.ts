@@ -127,3 +127,25 @@ describe("html mail merge: manifest", () => {
     }
   });
 });
+
+describe("html mail merge: ready-made templates", async () => {
+  const { emailTemplates, templateBodyHtml, templateColumns } = await import("./templates");
+  it("has unique ids and opens with a Dear {{First name}} greeting", () => {
+    expect(new Set(emailTemplates.map((item) => item.id)).size).toBe(emailTemplates.length);
+    for (const template of emailTemplates) expect(template.body.startsWith("Dear {{First name}},")).toBe(true);
+  });
+  it("lists the columns each template needs, and the merge accepts them", () => {
+    const invoice = emailTemplates.find((item) => item.id === "payment-reminder")!;
+    expect(templateColumns(invoice)).toEqual(["Invoice no", "Due date", "First name", "Amount"]);
+    for (const template of emailTemplates) {
+      const columns = ["Email", ...templateColumns(template)];
+      const plan = merge.planMerge(columns, [["a@example.com", ...templateColumns(template).map(() => "x")]], [template.subject, templateBodyHtml(template)]);
+      expect(plan.error).toBeUndefined();
+      expect(plan.rows[0].action).toBe("send");
+    }
+  });
+  it("turns paragraphs into HTML and escapes special characters", () => {
+    const html = templateBodyHtml({ id: "t", name: "t", useFor: "", subject: "", body: "Dear {{First name}},\n\nA & B <ok>\nLine two" });
+    expect(html).toBe("<p>Dear {{First name}},</p><p>A &amp; B &lt;ok&gt;<br>Line two</p>");
+  });
+});

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Code2, Copy, ExternalLink, ShieldCheck } from "lucide-react";
 import { templateCopyUrl } from "@/tools/sheets-templates";
 import type { ToolMetadata } from "@/tools/registry";
+import { EmailTemplatePicker } from "@/components/email-template-picker";
 
 const repoUrl = "https://github.com/PrakharTomar/GridUnfurl/tree/main";
 
@@ -58,6 +59,7 @@ export function SheetsTemplatePanel({ tool }: { tool: ToolMetadata }) {
       </div>
 
       {tool.slug === "html-mail-merge" && <MailMergeExample />}
+      {tool.slug === "html-mail-merge" && <EmailTemplatePicker />}
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4">
@@ -121,7 +123,7 @@ function MailMergeExample() {
         <li>• Bold text, links, images and attachments in the draft are kept.</li>
         <li>• Save it as a draft: write it in Compose, then close without sending.</li>
         <li>• A misspelled placeholder such as {"{{Frist name}}"} stops the send and tells you which one.</li>
-        <li>• Stuck? The sheet&rsquo;s menu has <b>Create an example draft</b>, which writes this example for you.</li>
+        <li>• Stuck? Copy a ready-made template below, or use the sheet menu&rsquo;s <b>Create an example draft</b>.</li>
       </ul>
     </section>
   );
