@@ -4,6 +4,7 @@
 @import "@fontsource/inter/700.css";
 @import "tailwindcss";
 
+
 :root {
   --background: #f7f8fa;
   --foreground: #182230;
@@ -13,79 +14,178 @@
   --green: #159466;
 }
 
-* {
-  box-sizing: border-box;
+/*
+ * Element defaults live in the base layer and shared classes in the components layer,
+ * so Tailwind utility classes (text-white, border-0, ...) can always override them.
+ */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: #dbeafe;
+  }
+
+  select,
+  input,
+  textarea {
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+
+  select:hover:not(:disabled),
+  input[type="date"]:hover {
+    border-color: #cbd5e1;
+  }
+
+  select:focus-visible,
+  input:not(.bare):focus-visible,
+  textarea:focus-visible {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgb(37 99 235 / 15%);
+    outline: none;
+  }
+
+  input.bare:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-}
+@layer components {
+  .page-shell {
+    min-height: 100vh;
+  }
 
-body {
-  margin: 0;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 14px;
-  -webkit-font-smoothing: antialiased;
-}
-
-button,
-input {
-  font: inherit;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-::selection {
-  background: #dbeafe;
-}
-
-.page-shell {
-  min-height: 100vh;
-}
-
-.sidebar {
-  width: 260px;
-  min-width: 260px;
-  border-right: 1px solid var(--line);
-  background: #fff;
-}
-
-.main-content {
-  min-width: 0;
-  width: 100%;
-}
-
-.panel {
-  border: 1px solid var(--line);
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 2px 6px rgb(16 24 40 / 3%);
-}
-
-.eyebrow {
-  color: #475467;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-.focus-ring:focus-visible {
-  outline: 3px solid #93c5fd;
-  outline-offset: 2px;
-}
-
-@media (max-width: 767px) {
   .sidebar {
-    width: 100%;
+    width: 260px;
+    min-width: 260px;
+    border-right: 1px solid var(--line);
+    background: #fff;
+  }
+
+  .main-content {
     min-width: 0;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
+    width: 100%;
+  }
+
+  .panel {
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 6px rgb(16 24 40 / 3%);
+  }
+
+  .eyebrow {
+    color: #475467;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .focus-ring:not(.bare):focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 767px) {
+    .sidebar {
+      width: 100%;
+      min-width: 0;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  /* Liquid fill: a rounded blob rises and swirls behind the label on hover. */
+  .btn-liquid {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .btn-liquid::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 260%;
+    aspect-ratio: 1;
+    border-radius: 42%;
+    background: var(--fill, #1d4ed8);
+    transform: translateX(-50%) rotate(0deg);
+    transition: top 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .btn-liquid:hover::before,
+  .btn-liquid:focus-visible::before {
+    top: -60%;
+    animation: liquid-swirl 3s linear infinite;
+  }
+
+  /* Drop areas light up while a file is dragged over them (see components/interaction-polish.tsx). */
+  .border-dashed {
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .border-dashed.is-dragover {
+    border-color: #2563eb;
+    background-color: #eff6ff;
+    box-shadow: 0 0 0 4px rgb(37 99 235 / 12%);
+    transform: scale(1.01);
+  }
+
+  details[open] > :not(summary) {
+    animation: fade-up 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  [role="progressbar"] > div {
+    transition: width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    background-image: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 35%) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: sheen 1.4s linear infinite;
+  }
+
+  .grow-up {
+    transform-origin: bottom;
+    animation: grow-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .float-slow {
+    animation: float 6s ease-in-out infinite;
+    animation-delay: var(--delay, 0ms);
   }
 }
 
@@ -100,44 +200,13 @@ a {
   }
 }
 
-.animate-fade-up {
-  animation: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: var(--delay, 0ms);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-fade-up {
-    animation: none;
+@keyframes liquid-swirl {
+  from {
+    transform: translateX(-50%) rotate(0deg);
   }
-}
-
-/* Drop areas light up while a file is dragged over them (see components/interaction-polish.tsx). */
-.border-dashed {
-  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.border-dashed.is-dragover {
-  border-color: #2563eb !important;
-  background-color: #eff6ff !important;
-  box-shadow: 0 0 0 4px rgb(37 99 235 / 12%);
-  transform: scale(1.01);
-}
-
-/* FAQ answers ease in. */
-details[open] > :not(summary) {
-  animation: fade-up 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-/* Progress bars glide instead of jumping. */
-[role="progressbar"] > div {
-  transition: width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-/* A soft sheen on progress bars while work is happening. */
-[role="progressbar"] > div {
-  background-image: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 35%) 50%, transparent 100%);
-  background-size: 200% 100%;
-  animation: sheen 1.4s linear infinite;
+  to {
+    transform: translateX(-50%) rotate(360deg);
+  }
 }
 
 @keyframes sheen {
@@ -149,27 +218,23 @@ details[open] > :not(summary) {
   }
 }
 
-/* Selects, inputs and checkboxes respond on hover. */
-select,
-input[type="date"],
-input[type="text"],
-input[type="email"],
-input[type="url"],
-textarea {
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+@keyframes grow-up {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
 }
 
-select:hover,
-input[type="date"]:hover {
-  border-color: #cbd5e1;
-}
-
-select:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-  border-color: #60a5fa;
-  box-shadow: 0 0 0 3px rgb(37 99 235 / 15%);
-  outline: none;
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -180,4 +245,21 @@ textarea:focus-visible {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Tool demo loops (7s): before is scanned, then the result builds in */
+@layer components {
+  .demo-scan { animation: demo-scan 7s ease-in-out infinite both; }
+  .demo-in { animation: demo-in 7s ease-out infinite both; animation-delay: var(--d, 0ms); }
+  .demo-mark { animation: demo-mark 7s ease-out infinite both; animation-delay: var(--d, 0ms); }
+  .demo-bar { transform-origin: bottom; animation: demo-bar 7s cubic-bezier(.2,.8,.2,1) infinite both; animation-delay: var(--d, 0ms); }
+}
+@keyframes demo-scan { 0% { top: 0; opacity: 0 } 5% { opacity: 1 } 30% { top: 100%; opacity: 1 } 34%, 100% { top: 100%; opacity: 0 } }
+@keyframes demo-in { 0%, 32% { opacity: 0; transform: translateY(6px) } 42%, 90% { opacity: 1; transform: none } 97%, 100% { opacity: 0; transform: none } }
+@keyframes demo-mark { 0%, 45% { background-color: transparent } 52%, 90% { background-color: var(--mark, #dcfce7) } 97%, 100% { background-color: transparent } }
+@keyframes demo-bar { 0%, 32% { transform: scaleY(0) } 45%, 90% { transform: scaleY(1) } 97%, 100% { transform: scaleY(0) } }
+@media (prefers-reduced-motion: reduce) {
+  .demo-scan { display: none; }
+  .demo-in, .demo-mark, .demo-bar { animation: none !important; opacity: 1; transform: none; }
+  .demo-mark { background-color: var(--mark, #dcfce7); }
 }

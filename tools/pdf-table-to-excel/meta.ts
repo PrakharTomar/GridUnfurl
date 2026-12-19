@@ -4,7 +4,7 @@ export const pdfTableToExcelMeta = {
   oneLineResult: "Extract text-based PDF tables into a reviewable Excel workbook.",
   description:
     "Turn selectable-text PDF tables, CSV files, or Excel workbooks into a separate .xlsx file. Files stay on your device.",
-  category: "excel-sheets",
+  category: "data-files",
   version: "1.0.0",
   keywords: [
     "convert PDF table to Excel",

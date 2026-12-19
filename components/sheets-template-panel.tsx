@@ -3,6 +3,7 @@ import { ArrowRight, Code2, Copy, ExternalLink, ShieldCheck } from "lucide-react
 import { templateCopyUrl } from "@/tools/sheets-templates";
 import type { ToolMetadata } from "@/tools/registry";
 import { EmailTemplatePicker } from "@/components/email-template-picker";
+import { buttonProps } from "@/components/ui/button";
 
 const repoUrl = "https://github.com/PrakharTomar/GridUnfurl/tree/main";
 
@@ -53,7 +54,7 @@ export function SheetsTemplatePanel({ tool }: { tool: ToolMetadata }) {
         </div>
         {copyUrl ? (
           <a
-            className="focus-ring inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-semibold text-white hover:bg-blue-700"
+            {...buttonProps("primary", "h-11 shrink-0 px-5")}
             href={copyUrl}
             rel="noopener noreferrer"
             target="_blank"
@@ -62,7 +63,7 @@ export function SheetsTemplatePanel({ tool }: { tool: ToolMetadata }) {
           </a>
         ) : (
           <Link
-            className="focus-ring inline-flex h-11 shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-700"
+            {...buttonProps("secondary", "h-11 shrink-0 px-5")}
             href={`/request?tool=${tool.slug}`}
           >
             Template coming soon · get notified <ArrowRight size={15} />

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowUpRight, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { ToolIcon } from "@/components/tool-icon";
 import { tools } from "@/tools/registry";
 
 export function HomeToolSearch() {
@@ -23,21 +24,22 @@ export function HomeToolSearch() {
         <Search className="ml-2 shrink-0 text-slate-400" size={18} />
         <Input
           autoComplete="off"
-          className="h-10 border-0 px-1 shadow-none focus-visible:outline-0 focus-visible:ring-0"
+          className="bare h-11 border-0 bg-transparent px-1 text-[15px] shadow-none"
           id="home-tool-search"
           onChange={(event) => setQuery(event.target.value)}
           placeholder="What would you like to get done?"
           type="search"
           value={query}
         />
-        <span className="hidden shrink-0 rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white sm:block">Search</span>
+        <kbd className="mr-1 hidden shrink-0 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-medium text-slate-500 sm:block">Type to search</kbd>
       </div>
       {query.trim() && (
-        <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-10 rounded-xl border border-slate-200 bg-white p-2 shadow-xl">
+        <div className="animate-fade-up absolute left-0 right-0 top-[calc(100%+8px)] z-10 rounded-xl border border-slate-200 bg-white p-2 shadow-xl">
           {matches.length > 0 ? matches.map((tool) => (
-            <Link className="flex items-center justify-between gap-3 rounded-lg px-3 py-3 hover:bg-slate-50" href={`/tools/${tool.slug}`} key={tool.slug}>
-              <span><span className="block text-sm font-semibold text-slate-800">{tool.title}</span><span className="mt-1 block text-xs text-slate-500">{tool.oneLineResult}</span></span>
-              <ArrowUpRight className="shrink-0 text-slate-400" size={16} />
+            <Link className="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition hover:bg-blue-50/60" href={`/tools/${tool.slug}`} key={tool.slug}>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600 transition group-hover:bg-blue-600 group-hover:text-white"><ToolIcon size={17} slug={tool.slug} /></span>
+              <span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-slate-800">{tool.title}</span><span className="mt-1 block text-xs text-slate-500">{tool.oneLineResult}</span></span>
+              <ArrowUpRight className="shrink-0 text-slate-300 transition group-hover:text-blue-600" size={16} />
             </Link>
           )) : <p className="px-3 py-4 text-sm text-slate-500">No matching tools yet. Try another search.</p>}
         </div>

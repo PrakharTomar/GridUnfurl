@@ -18,6 +18,7 @@ import { populatedCategories, tools } from "@/tools/registry";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { InteractionPolish } from "@/components/interaction-polish";
+import { ToolIcon } from "@/components/tool-icon";
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -148,18 +149,18 @@ function SearchLauncher({ isMac }: { isMac: boolean }) {
       </button>
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/30 px-4 pt-[15vh] backdrop-blur-[2px]"
+          className="animate-fade-up fixed inset-0 z-50 flex items-start justify-center bg-slate-950/30 px-4 pt-[12vh] backdrop-blur-sm"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) setOpen(false);
           }}
         >
-          <section aria-label="Search tools" aria-modal="true" className="w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl" role="dialog">
+          <section aria-label="Search tools" aria-modal="true" className="w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl ring-1 ring-black/5" role="dialog">
             <div className="flex items-center gap-3 border-b border-slate-100 px-4">
               <Search className="text-slate-400" size={18} />
               <Input
                 autoFocus
                 aria-label="Search for a tool"
-                className="border-0 px-0 shadow-none focus-visible:outline-0 focus-visible:ring-0"
+                className="bare h-14 border-0 bg-transparent px-0 text-[15px] shadow-none"
                 onChange={(event) => setQuery(event.target.value)}
                 onKeyDown={(event) => {
                   if (event.key === "Enter" && matches[0]) openTool(matches[0].slug);
@@ -172,13 +173,13 @@ function SearchLauncher({ isMac }: { isMac: boolean }) {
             <div className="max-h-[55vh] overflow-y-auto p-2">
               <p className="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">{query ? "Matching tools" : "Available tools"}</p>
               {matches.map((tool) => (
-                <button key={tool.slug} className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left hover:bg-slate-50" onClick={() => openTool(tool.slug)}>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600"><FileSpreadsheet size={17} /></span>
+                <button key={tool.slug} className="group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition hover:bg-blue-50/60" onClick={() => openTool(tool.slug)}>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600 transition group-hover:bg-blue-600 group-hover:text-white"><ToolIcon size={17} slug={tool.slug} /></span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-semibold text-slate-800">{tool.title}</span>
                     <span className="mt-0.5 block truncate text-xs text-slate-500">{tool.oneLineResult}</span>
                   </span>
-                  <ChevronDown className="-rotate-90 text-slate-400" size={15} />
+                  <ChevronDown className="-rotate-90 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-blue-600" size={15} />
                 </button>
               ))}
               {matches.length === 0 && <p className="px-3 py-8 text-center text-sm text-slate-500">No tools found. Try a different search.</p>}
