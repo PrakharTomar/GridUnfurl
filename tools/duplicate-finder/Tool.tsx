@@ -192,7 +192,7 @@ export default function DuplicateFinderTool() {
           </div>
           <div className="flex flex-col items-center gap-2 text-center">
             <span className="text-xs text-slate-500">Not ready with a file?</span>
-            <Button onClick={useSample} variant="secondary"><Sparkles size={15} /> Try with sample data</Button>
+            <Button onClick={useSample} variant="sample"><Sparkles size={15} /> Try with sample data</Button>
           </div>
         </>
       )}
