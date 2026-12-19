@@ -3,12 +3,12 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { ToolCard } from "@/components/tool-card";
-import { categories, getCategory, getToolsByCategory } from "@/tools/registry";
+import { populatedCategories, getCategory, getToolsByCategory } from "@/tools/registry";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return categories.map((category) => ({ slug: category.slug }));
+  return populatedCategories.map((category) => ({ slug: category.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
