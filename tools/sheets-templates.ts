@@ -6,6 +6,7 @@
 const templates: Record<string, string | undefined> = {
   "html-mail-merge": process.env.NEXT_PUBLIC_TEMPLATE_HTML_MAIL_MERGE,
   "gmail-to-sheet": process.env.NEXT_PUBLIC_TEMPLATE_GMAIL_TO_SHEET,
+  "sheet-to-slides": process.env.NEXT_PUBLIC_TEMPLATE_SHEET_TO_SLIDES,
 };
 
 export function sheetIdFrom(value: string | undefined): string | null {

@@ -13,6 +13,12 @@ const steps: Record<string, { title: string; body: string }[]> = {
     { title: "Write your email in Gmail", body: "Write it once as a Gmail draft, typing {{First name}} wherever each person's name should go (see the example below). Or use the menu: Create an example draft." },
     { title: "Preview, test, send", body: "Use Preview to check counts and the first email, Send a test to me, then Send emails. Each row is marked Sent with the time." },
   ],
+  "sheet-to-slides": [
+    { title: "Make your copy", body: "Click the button below. Google asks you to confirm, then opens a copy in your own Drive. The copy and its script belong to you." },
+    { title: "Set up and allow access", body: "In your copy, open the GridUnfurl Slides menu → Set up sheets, and allow access when Google asks (see the note below)." },
+    { title: "Design your template", body: "In Google Slides, type {{Name}} or any column name in double curly brackets where values go. Or use the menu: Create a sample template." },
+    { title: "Check, then generate", body: "Paste the template link into Settings, pick one deck or one file per row, then Check template and Generate slides." },
+  ],
   "gmail-to-sheet": [
     { title: "Make your copy", body: "Click the button below. Google asks you to confirm, then opens a copy in your own Drive. The copy and its script belong to you." },
     { title: "Set up and allow access", body: "In your copy, open the GridUnfurl Gmail to Sheet menu → Set up sheets. Google asks for permission the first time (see the note below)." },
@@ -67,6 +73,7 @@ export function SheetsTemplatePanel({ tool }: { tool: ToolMetadata }) {
       {tool.slug === "html-mail-merge" && <MailMergeExample />}
       {tool.slug === "html-mail-merge" && <EmailTemplatePicker />}
       {tool.slug === "gmail-to-sheet" && <GmailToSheetExample />}
+      {tool.slug === "sheet-to-slides" && <SheetToSlidesExample />}
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4">
@@ -153,6 +160,50 @@ function GmailToSheetExample() {
         </table>
       </div>
       <p className="mt-3 text-[11px] text-slate-500">Read-only: it never sends, labels, moves or deletes email.</p>
+    </section>
+  );
+}
+
+function SheetToSlidesExample() {
+  const tag = (text: string) => <mark className="rounded bg-blue-100 px-1 font-semibold text-blue-800">{text}</mark>;
+  return (
+    <section aria-labelledby="sheet-to-slides-example" className="rounded-2xl border border-slate-200 bg-white p-5">
+      <h3 className="text-sm font-bold text-slate-900" id="sheet-to-slides-example">How the template works</h3>
+      <p className="mt-1 max-w-3xl text-xs leading-5 text-slate-600">
+        Type a column name inside double curly brackets, like {tag("{{Name}}")}, on your slide. Each row of the sheet gets its own slide with its values filled in, keeping your fonts, colours and images.
+      </p>
+      <div className="mt-4 grid gap-3 lg:grid-cols-3">
+        <div className="rounded-xl border border-slate-200 p-3">
+          <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">1 · Your sheet (Data)</p>
+          <table className="mt-2 w-full border-collapse text-left text-[11px]">
+            <thead><tr className="bg-blue-50 text-slate-700">{["Name", "Designation", "Event"].map((header) => <th className="border border-slate-200 px-1.5 py-1 font-semibold" key={header}>{header}</th>)}</tr></thead>
+            <tbody className="text-slate-600">
+              <tr><td className="border border-slate-200 px-1.5 py-1">Asha Rao</td><td className="border border-slate-200 px-1.5 py-1">Head of Data</td><td className="border border-slate-200 px-1.5 py-1">Demo Day</td></tr>
+              <tr><td className="border border-slate-200 px-1.5 py-1">Ravi Kumar</td><td className="border border-slate-200 px-1.5 py-1">Product Manager</td><td className="border border-slate-200 px-1.5 py-1">Demo Day</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div className="rounded-xl border border-slate-200 p-3">
+          <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">2 · Your template slide</p>
+          <div className="mt-2 flex aspect-video flex-col justify-center rounded-lg border border-slate-200 border-l-4 border-l-blue-600 px-4">
+            <p className="text-[8px] font-bold uppercase tracking-wider text-slate-500">Certificate of participation</p>
+            <p className="mt-1 text-sm font-bold text-slate-900">{tag("{{Name}}")}</p>
+            <p className="mt-1 text-[10px] text-blue-700">{tag("{{Designation}}")}</p>
+            <p className="mt-1 text-[10px] text-slate-600">for taking part in {tag("{{Event}}")}</p>
+          </div>
+        </div>
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3">
+          <p className="text-[11px] font-bold uppercase tracking-wide text-emerald-700">3 · What you get, per row</p>
+          <div className="mt-2 flex aspect-video flex-col justify-center rounded-lg border border-slate-200 border-l-4 border-l-blue-600 bg-white px-4">
+            <p className="text-[8px] font-bold uppercase tracking-wider text-slate-500">Certificate of participation</p>
+            <p className="mt-1 text-sm font-bold text-slate-900">Asha Rao</p>
+            <p className="mt-1 text-[10px] text-blue-700">Head of Data</p>
+            <p className="mt-1 text-[10px] text-slate-600">for taking part in Demo Day</p>
+          </div>
+          <p className="mt-2 text-[11px] text-slate-500">Ravi gets his own slide, or his own file and PDF.</p>
+        </div>
+      </div>
+      <p className="mt-3 text-[11px] text-slate-500">No template yet? The sheet&rsquo;s menu has <b>Create a sample template</b>, which makes this certificate for you to edit.</p>
     </section>
   );
 }
