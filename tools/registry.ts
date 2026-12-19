@@ -9,6 +9,7 @@ import { excelToPowerpointMeta } from "./excel-to-powerpoint/meta";
 import { htmlMailMergeMeta } from "./html-mail-merge/meta";
 import { gmailToSheetMeta } from "./gmail-to-sheet/meta";
 import { sheetToSlidesMeta } from "./sheet-to-slides/meta";
+import { teamActivityDashboardMeta } from "./team-activity-dashboard/meta";
 
 export const categories = [
   { slug: "excel-sheets", label: "Excel & Sheets", description: "Make everyday spreadsheet work a little easier." },
@@ -44,6 +45,7 @@ export const tools: readonly ToolMetadata[] = [
   htmlMailMergeMeta,
   gmailToSheetMeta,
   sheetToSlidesMeta,
+  teamActivityDashboardMeta,
 ];
 
 export const populatedCategories = categories.filter((category) => tools.some((tool) => tool.category === category.slug));
