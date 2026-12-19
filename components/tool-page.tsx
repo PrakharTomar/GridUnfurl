@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { ComponentType } from "react";
-import { ArrowLeft, ArrowRight, BadgeCheck, Download, Eye, LockKeyhole, ShieldCheck, Timer, Upload } from "lucide-react";
+import { ArrowLeft, ArrowRight, BadgeCheck, BookOpen, Download, Eye, LockKeyhole, ShieldCheck, Timer, Upload } from "lucide-react";
 import { ToolRow } from "@/components/tool-row";
 import { ToolDemo, hasToolDemo } from "@/components/tool-demo";
+import { getGuideForTool } from "@/guides/content";
 import { buttonProps } from "@/components/ui/button";
 import { ToolIcon } from "@/components/tool-icon";
 import ExcelFormatterTool from "@/tools/excel-formatter/Tool";
@@ -39,6 +40,7 @@ export function ToolPage({ tool }: { tool: ToolMetadata }) {
   const isSheetsTemplate = tool.delivery === "sheets-template";
   const ToolComponent = toolComponents[tool.slug];
   const category = categories.find((item) => item.slug === tool.category);
+  const guide = getGuideForTool(tool.slug);
   const relatedTools = getToolsByCategory(tool.category).filter((item) => item.slug !== tool.slug).slice(0, 3);
   const faqSchema = {
     "@context": "https://schema.org",
@@ -76,6 +78,13 @@ export function ToolPage({ tool }: { tool: ToolMetadata }) {
             <span className="text-emerald-600">{icon as React.ReactNode}</span>{label as string}
           </li>
         ))}
+        {guide && (
+          <li>
+            <Link className="focus-ring inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 transition hover:border-blue-300 hover:bg-blue-100" href={`/guides/${guide.slug}`}>
+              <BookOpen size={14} /> Read the step-by-step guide
+            </Link>
+          </li>
+        )}
       </ul>
 
       {hasToolDemo(tool.slug) && <div className="mt-7"><ToolDemo slug={tool.slug} /></div>}
