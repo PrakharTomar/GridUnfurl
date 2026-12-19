@@ -12,3 +12,4 @@
 - html-mail-merge 1.1.0: "How to write your email" guide with a worked example, a How to use tab, Create an example draft, clearer errors.
 - html-mail-merge 1.2.0: six ready-made email templates with one-click copy (subject and formatted body) and the columns each one needs.
 - gmail-to-sheet 1.0.0: Google Sheets template that copies matching Gmail emails into a sheet (friendly search fields, resumable, no duplicates) and builds a sender contact list. Read-only.
+- sheet-to-slides 1.0.0: Google Sheets template that fills a Google Slides template per row (one deck, or one file and PDF per row) with a sample certificate template.
