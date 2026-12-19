@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { ComponentType } from "react";
-import { ArrowLeft, ArrowRight, CheckCircle2, FileSpreadsheet, LockKeyhole } from "lucide-react";
+import { ArrowLeft, ArrowRight, LockKeyhole } from "lucide-react";
 import { ToolCard } from "@/components/tool-card";
+import { ToolIcon } from "@/components/tool-icon";
 import ExcelFormatterTool from "@/tools/excel-formatter/Tool";
 import DataCleanerTool from "@/tools/data-cleaner/Tool";
 import ListMatcherTool from "@/tools/list-matcher/Tool";
@@ -36,7 +37,7 @@ export function ToolPage({ tool }: { tool: ToolMetadata }) {
   const isSheetsTemplate = tool.delivery === "sheets-template";
   const ToolComponent = toolComponents[tool.slug];
   const category = categories.find((item) => item.slug === tool.category);
-  const relatedTools = getToolsByCategory(tool.category).filter((item) => item.slug !== tool.slug);
+  const relatedTools = getToolsByCategory(tool.category).filter((item) => item.slug !== tool.slug).slice(0, 3);
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -62,7 +63,7 @@ export function ToolPage({ tool }: { tool: ToolMetadata }) {
 
       <section aria-label={`${tool.title} tool`} className="panel mt-7 overflow-hidden">
         <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-7">
-          <div className="flex items-center gap-2.5"><span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600"><FileSpreadsheet size={16} /></span><span className="text-sm font-bold text-slate-800">Use the tool</span></div>
+          <div className="flex items-center gap-2.5"><span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600"><ToolIcon size={16} slug={tool.slug} /></span><span className="text-sm font-bold text-slate-800">Use the tool</span></div>
           <span className="flex items-center gap-1.5 text-[11px] font-medium text-emerald-700"><LockKeyhole size={13} /> {isSheetsTemplate ? "Runs in your Google account" : "Private & local"}</span>
         </div>
         <div className="p-5 sm:p-7">{isSheetsTemplate ? <SheetsTemplatePanel tool={tool} /> : <ToolComponent />}</div>
@@ -70,26 +71,6 @@ export function ToolPage({ tool }: { tool: ToolMetadata }) {
 
       {!isSheetsTemplate && (
         <>
-      <section className="mt-10">
-        <div className="mb-4"><p className="eyebrow">See what to expect</p><h2 className="mt-1 text-xl font-bold text-slate-900">A clear preview, before you save</h2></div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500"><span className="h-2 w-2 rounded-full bg-slate-400" /> Before · your original{isSheetMerger ? " files" : " file"}</div>
-            <div className="mt-4 overflow-hidden rounded-lg border border-slate-200 text-[10px]">
-              <div className="grid grid-cols-3 bg-slate-50 font-semibold text-slate-600">{(isSheetMerger ? ["File A rows", "File B rows", "Originals"] : isDuplicateFinder ? ["Repeated rows", "Original sheet", "Never modified"] : isColumnSplitter ? ["Source column", "Other data", "Original file"] : isPdfTableToExcel ? ["PDF text", "Page positions", "Original file"] : isExcelToPowerpoint ? ["Rows", "Columns", "Original file"] : isInstantDashboard ? ["Any columns", "Any data", "Raw rows"] : ["Column 1", "Column 2", "Column 3"]).map((item) => <span className="border-b border-slate-200 px-2 py-2" key={item}>{item}</span>)}</div>
-              <div className="grid grid-cols-3 text-slate-500">{(isSheetMerger ? ["Both inputs", "Stay local", "Never changed"] : isDuplicateFinder ? ["Reviewable", "Stays on device", "Untouched"] : isColumnSplitter ? ["Name, email or text", "Other columns", "Not changed"] : isPdfTableToExcel ? ["Selectable text", "Grouped as rows", "Never changed"] : isExcelToPowerpoint ? ["One per item", "You pick", "Never changed"] : isInstantDashboard ? ["Sales, HR…", "Mixed dates", "Messy names"] : ["Original data", " stays as-is", "on your device"]).map((item, index) => <span className="truncate px-2 py-2" key={index}>{item}</span>)}</div>
-            </div>
-          </div>
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5">
-            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700"><CheckCircle2 size={14} /> After · {isSheetMerger ? "a merged workbook" : isDuplicateFinder ? "a cleaned workbook" : isColumnSplitter ? "a split workbook" : isPdfTableToExcel ? "a reviewable Excel workbook" : isExcelToPowerpoint ? "an editable PowerPoint deck" : isInstantDashboard ? "a ready-made dashboard" : "a new formatted workbook"}</div>
-            <div className="mt-4 overflow-hidden rounded-lg border border-emerald-100 bg-white text-[10px]">
-              <div className="grid grid-cols-3 bg-blue-600 font-semibold text-white">{(isSheetMerger ? ["Matched rows", "Unmatched rows", "New workbook"] : isDuplicateFinder ? ["First copy", "Repeated rows", "Group report"] : isColumnSplitter ? ["Source column", "Two new columns", "Ready to save"] : isPdfTableToExcel ? ["Page", "Detected columns", "Ready to save"] : isExcelToPowerpoint ? ["Title slide", "One slide per row", "Or table slides"] : isInstantDashboard ? ["Key numbers", "Right charts", "Excel report"] : ["Your headers", "Kept in order", "Styled"]).map((item) => <span className="px-2 py-2" key={item}>{item}</span>)}</div>
-              <div className="grid grid-cols-3 text-slate-600">{(isSheetMerger ? ["Exact or fuzzy", "By join type", "Ready to save"] : isDuplicateFinder ? ["Kept", "Removed", "Listed"] : isColumnSplitter ? ["Kept or replaced", "First split", "Second split"] : isPdfTableToExcel ? ["Pages in order", "Previewed", "New workbook"] : isExcelToPowerpoint ? ["Your title", "Heading + details", "Header repeated"] : isInstantDashboard ? ["Auto-picked", "Editable", "Filterable"] : ["Rows preserved", "Columns fit", "Ready to save"]).map((item, index) => <span className="truncate px-2 py-2" key={index}>{item}</span>)}</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
         <p className="eyebrow">How it works</p>
         <h2 className="mt-1 text-xl font-bold text-slate-900">Three simple steps</h2>
@@ -102,10 +83,12 @@ export function ToolPage({ tool }: { tool: ToolMetadata }) {
             <li className="flex gap-3" key={title}><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-xs font-bold text-blue-700">{index + 1}</span><div><h3 className="text-sm font-semibold text-slate-800">{title}</h3><p className="mt-1 text-xs leading-5 text-slate-500">{description}</p></div></li>
           ))}
         </ol>
-        <figure aria-label={`${tool.title} guide GIF slot`} className="mt-6 flex min-h-36 flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50 px-5 py-6 text-center">
-          <span className="rounded-lg bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 shadow-sm">Guide GIF slot</span>
-          <figcaption className="mt-2 text-xs text-slate-500">A short visual walkthrough can be added here.</figcaption>
-        </figure>
+        {tool.guideGif && (
+          <figure className="mt-6 overflow-hidden rounded-xl border border-slate-200">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img alt={`${tool.title} walkthrough`} className="w-full" loading="lazy" src={tool.guideGif} />
+          </figure>
+        )}
         <p className="mt-6 flex items-center gap-2 border-t border-slate-100 pt-4 text-xs text-slate-500"><LockKeyhole size={14} className="text-emerald-600" /> Privacy first: your data is processed on your device and never uploaded.</p>
       </section>
         </>
@@ -127,7 +110,7 @@ export function ToolPage({ tool }: { tool: ToolMetadata }) {
       </section>
 
       <section className="mt-8 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-400">
-        <span>Version {tool.version} · Last updated December 7, 2026</span>
+        <span>Version {tool.version}</span>
         <span>{isSheetsTemplate ? "Runs in your own Google account. GridUnfurl never sees your data." : "Works in your browser, without an account."}</span>
       </section>
 
@@ -144,7 +127,7 @@ export function ToolPage({ tool }: { tool: ToolMetadata }) {
       {relatedTools.length > 0 && (
         <section className="mt-10 border-t border-slate-200 pt-8">
           <div className="mb-4 flex items-center justify-between"><div><p className="eyebrow">Keep exploring</p><h2 className="mt-1 text-xl font-bold text-slate-900">Related tools</h2></div><Link className="flex items-center gap-1 text-xs font-semibold text-blue-700" href={`/category/${tool.category}`}>Browse all <ArrowRight size={14} /></Link></div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{relatedTools.map((item) => <ToolCard key={item.slug} tool={item} />)}</div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{relatedTools.map((item, index) => <ToolCard index={index} key={item.slug} tool={item} />)}</div>
         </section>
       )}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />

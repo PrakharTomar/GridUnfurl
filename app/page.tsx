@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, ChevronRight, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { ToolCard } from "@/components/tool-card";
@@ -44,7 +45,7 @@ export default function HomePage() {
               <div className="w-full max-w-[330px] rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
                 <div className="mb-3 flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-red-300" /><span className="h-2 w-2 rounded-full bg-amber-300" /><span className="h-2 w-2 rounded-full bg-emerald-300" /><span className="ml-auto text-[9px] text-slate-400">two-lists.xlsx</span></div>
                 <div className="grid grid-cols-3 gap-px overflow-hidden rounded-md border border-slate-100 bg-slate-100 text-[9px]">
-                  {["Your list", "Reference", "Result", "Row 1", "Row 4", "Matched", "Row 2", "Row 8", "Possible"].map((cell, index) => <span className={`truncate px-2 py-2 ${index < 3 ? "bg-blue-50 font-semibold text-blue-700" : "bg-white text-slate-600"}`} key={index}>{cell}</span>)}
+                  {["Your list", "Reference", "Result", "Asha Rao", "A. Rao", "Matched", "ravi kumar", "Ravi Kumar", "Matched", "Meera I.", "Meera Iyer", "Possible"].map((cell, index) => <span className={`animate-fade-up truncate px-2 py-2 ${index < 3 ? "bg-blue-50 font-semibold text-blue-700" : index % 3 === 2 ? (cell.startsWith("Possible") ? "bg-white font-semibold text-amber-600" : "bg-white font-semibold text-emerald-600") : "bg-white text-slate-600"}`} key={index} style={{ "--delay": `${300 + Math.floor(index / 3) * 220}ms` } as CSSProperties}>{cell}</span>)}
                 </div>
                 <div className="mt-3 flex items-center justify-between text-[9px]"><span className="font-medium text-slate-500">Match preview</span><span className="rounded bg-emerald-50 px-2 py-1 font-semibold text-emerald-700">Private & local</span></div>
               </div>
@@ -70,7 +71,7 @@ export default function HomePage() {
                 <h3 className="text-sm font-bold text-slate-800">{category.label}</h3>
                 <Link className="flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-800" href={`/category/${category.slug}`}>View category <ChevronRight size={14} /></Link>
               </div>
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{tools.filter((tool) => tool.category === category.slug).map((tool) => <ToolCard key={tool.slug} tool={tool} />)}</div>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{tools.filter((tool) => tool.category === category.slug).map((tool, index) => <ToolCard index={index} key={tool.slug} tool={tool} />)}</div>
             </div>
           ))}
         </div>

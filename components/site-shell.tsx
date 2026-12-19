@@ -17,6 +17,7 @@ import {
 import { populatedCategories, tools } from "@/tools/registry";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { InteractionPolish } from "@/components/interaction-polish";
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -48,7 +49,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             {mobileOpen ? <X size={19} /> : <Menu size={19} />}
           </button>
         </div>
-        <div className={`${mobileOpen ? "block" : "hidden"} px-3 pb-4 md:block md:px-4`}>
+        <div className={`${mobileOpen ? "block animate-fade-up" : "hidden"} px-3 pb-4 md:block md:px-4`}>
           <SearchLauncher isMac={isMac} />
           <nav aria-label="Main navigation" className="mt-5 space-y-1">
             <NavLink href="/" label="All tools" icon={<LayoutGrid size={17} />} active={pathname === "/"} onClick={() => setMobileOpen(false)} />
@@ -91,8 +92,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       </aside>
       <div className="main-content md:ml-[260px]">
         <main className="mx-auto w-full max-w-[1440px] px-5 py-7 sm:px-8 sm:py-9 lg:px-12">
-          {children}
+          <div className="animate-fade-up" key={pathname}>{children}</div>
         </main>
+        <InteractionPolish />
         <footer className="mx-auto flex max-w-[1440px] flex-col gap-2 border-t border-slate-200 px-5 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
           <p>Free tools for the busywork around your work.</p>
           <p className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-emerald-500" /> Your files stay on your device</p>

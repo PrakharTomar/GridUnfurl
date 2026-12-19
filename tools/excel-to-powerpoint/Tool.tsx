@@ -190,7 +190,7 @@ export default function ExcelToPowerpointTool() {
       )}
 
       {busy && (
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+        <div className="animate-fade-up rounded-2xl border border-slate-200 bg-slate-50 p-4">
           <div className="flex items-center gap-2 text-sm font-semibold text-slate-700">
             <LoaderCircle className="animate-spin text-blue-600" size={17} />
             <span aria-live="polite">{progressMessage || "Working on your file…"}</span>
@@ -202,7 +202,7 @@ export default function ExcelToPowerpointTool() {
         </div>
       )}
 
-      {error && <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">{error}</p>}
+      {error && <p className="animate-fade-up rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">{error}</p>}
 
       {file && (
         <section className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5">
@@ -317,7 +317,7 @@ export default function ExcelToPowerpointTool() {
       )}
 
       {result && (
-        <section aria-live="polite" className="overflow-hidden rounded-2xl border border-emerald-200 bg-white">
+        <section aria-live="polite" className="animate-fade-up overflow-hidden rounded-2xl border border-emerald-200 bg-white">
           <div className="flex flex-col gap-3 border-b border-emerald-100 bg-emerald-50/70 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
             <div className="flex items-center gap-3">
               <CheckCircle2 className="shrink-0 text-emerald-600" size={20} />
