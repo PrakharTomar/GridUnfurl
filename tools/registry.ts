@@ -34,6 +34,8 @@ export const tools: readonly ToolMetadata[] = [
   pdfTableToExcelMeta,
 ];
 
+export const populatedCategories = categories.filter((category) => tools.some((tool) => tool.category === category.slug));
+
 export function getCategory(slug: string) {
   return categories.find((category) => category.slug === slug);
 }

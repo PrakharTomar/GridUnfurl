@@ -14,7 +14,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { categories, tools } from "@/tools/registry";
+import { populatedCategories, tools } from "@/tools/registry";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -53,7 +53,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <nav aria-label="Main navigation" className="mt-5 space-y-1">
             <NavLink href="/" label="All tools" icon={<LayoutGrid size={17} />} active={pathname === "/"} onClick={() => setMobileOpen(false)} />
             <p className="px-3 pb-1 pt-5 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-400">Browse categories</p>
-            {categories.map((category) => (
+            {populatedCategories.map((category) => (
               <NavLink
                 key={category.slug}
                 href={`/category/${category.slug}`}

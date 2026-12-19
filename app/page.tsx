@@ -61,7 +61,7 @@ export default function HomePage() {
       <section className="border-t border-slate-200 py-10 sm:py-12">
         <div className="mb-6 flex items-end justify-between gap-4">
           <div><p className="eyebrow">Browse the toolkit</p><h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">Small tools. Real time saved.</h2></div>
-          <span className="hidden text-xs text-slate-500 sm:block">{tools.length} tool available</span>
+          <span className="hidden text-xs text-slate-500 sm:block">{tools.length} {tools.length === 1 ? "tool" : "tools"} available</span>
         </div>
         <div className="space-y-9">
           {populatedCategories.map((category) => (
