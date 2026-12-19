@@ -10,6 +10,7 @@ import DuplicateFinderTool from "@/tools/duplicate-finder/Tool";
 import ColumnSplitterTool from "@/tools/column-splitter/Tool";
 import PdfTableToExcelTool from "@/tools/pdf-table-to-excel/Tool";
 import ExcelToPowerpointTool from "@/tools/excel-to-powerpoint/Tool";
+import { SheetsTemplatePanel } from "@/components/sheets-template-panel";
 import { categories, getToolsByCategory, tools, type ToolMetadata } from "@/tools/registry";
 
 const toolComponents: Record<string, ComponentType> = {
@@ -29,6 +30,7 @@ export function ToolPage({ tool }: { tool: ToolMetadata }) {
   const isColumnSplitter = tool.slug === "column-splitter";
   const isPdfTableToExcel = tool.slug === "pdf-table-to-excel";
   const isExcelToPowerpoint = tool.slug === "excel-to-powerpoint";
+  const isSheetsTemplate = tool.delivery === "sheets-template";
   const ToolComponent = toolComponents[tool.slug];
   const category = categories.find((item) => item.slug === tool.category);
   const relatedTools = getToolsByCategory(tool.category).filter((item) => item.slug !== tool.slug);
@@ -58,11 +60,13 @@ export function ToolPage({ tool }: { tool: ToolMetadata }) {
       <section aria-label={`${tool.title} tool`} className="panel mt-7 overflow-hidden">
         <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-7">
           <div className="flex items-center gap-2.5"><span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600"><FileSpreadsheet size={16} /></span><span className="text-sm font-bold text-slate-800">Use the tool</span></div>
-          <span className="flex items-center gap-1.5 text-[11px] font-medium text-emerald-700"><LockKeyhole size={13} /> Private & local</span>
+          <span className="flex items-center gap-1.5 text-[11px] font-medium text-emerald-700"><LockKeyhole size={13} /> {isSheetsTemplate ? "Runs in your Google account" : "Private & local"}</span>
         </div>
-        <div className="p-5 sm:p-7"><ToolComponent /></div>
+        <div className="p-5 sm:p-7">{isSheetsTemplate ? <SheetsTemplatePanel tool={tool} /> : <ToolComponent />}</div>
       </section>
 
+      {!isSheetsTemplate && (
+        <>
       <section className="mt-10">
         <div className="mb-4"><p className="eyebrow">See what to expect</p><h2 className="mt-1 text-xl font-bold text-slate-900">A clear preview, before you save</h2></div>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -101,6 +105,8 @@ export function ToolPage({ tool }: { tool: ToolMetadata }) {
         </figure>
         <p className="mt-6 flex items-center gap-2 border-t border-slate-100 pt-4 text-xs text-slate-500"><LockKeyhole size={14} className="text-emerald-600" /> Privacy first: your data is processed on your device and never uploaded.</p>
       </section>
+        </>
+      )}
 
       <section className="mt-10">
         <p className="eyebrow">Good to know</p>
@@ -119,7 +125,7 @@ export function ToolPage({ tool }: { tool: ToolMetadata }) {
 
       <section className="mt-8 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-400">
         <span>Version {tool.version} · Last updated December 7, 2026</span>
-        <span>Works in your browser, without an account.</span>
+        <span>{isSheetsTemplate ? "Runs in your own Google account. GridUnfurl never sees your data." : "Works in your browser, without an account."}</span>
       </section>
 
       <section className="mt-8 rounded-2xl border border-blue-100 bg-blue-50/60 p-5 sm:flex sm:items-center sm:justify-between sm:gap-4">
