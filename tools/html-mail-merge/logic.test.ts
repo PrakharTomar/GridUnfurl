@@ -110,3 +110,20 @@ describe("html mail merge: built-in example", () => {
     expect(api.exampleHtml()).toContain("<p>Hi {{First name}},</p>");
   });
 });
+
+describe("html mail merge: manifest", () => {
+  const manifest = JSON.parse(readFileSync(join(process.cwd(), "apps-script", "html-mail-merge", "appsscript.json"), "utf8")) as { oauthScopes: string[] };
+  const code = readFileSync(join(process.cwd(), "apps-script", "html-mail-merge", "Code.gs"), "utf8");
+  it("declares a scope for every Google service the script calls", () => {
+    const needs: [RegExp, string][] = [
+      [/Session\.get(Active|Effective)User\(\)\.getEmail/, "https://www.googleapis.com/auth/userinfo.email"],
+      [/GmailApp\./, "https://mail.google.com/"],
+      [/MailApp\.getRemainingDailyQuota/, "https://www.googleapis.com/auth/script.send_mail"],
+      [/SpreadsheetApp\./, "https://www.googleapis.com/auth/spreadsheets.currentonly"],
+      [/(HtmlService|getUi)\b/, "https://www.googleapis.com/auth/script.container.ui"],
+    ];
+    for (const [pattern, scope] of needs) {
+      if (pattern.test(code)) expect(manifest.oauthScopes).toContain(scope);
+    }
+  });
+});
