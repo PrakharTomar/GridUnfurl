@@ -139,3 +139,41 @@ function summarisePlan(plan) {
   });
   return summary;
 }
+
+/** Example used by "Create an example draft" and the How to use sheet. */
+var EXAMPLE_SUBJECT = "Invitation for {{First name}} – Demo Day";
+var EXAMPLE_TEXT =
+  "Hi {{First name}},\n\n" +
+  "We'd love to have you and the {{Company}} team at our Demo Day.\n\n" +
+  "Reply to this email to save your seat.\n\n" +
+  "Regards,\nYour name";
+
+function exampleHtml() {
+  return EXAMPLE_TEXT.split("\n\n").map(function (paragraph) {
+    return "<p>" + paragraph.split("\n").join("<br>") + "</p>";
+  }).join("");
+}
+
+/** Rows written to the "How to use" sheet. */
+var HOW_TO_ROWS = [
+  ["How to use GridUnfurl Mail Merge"],
+  [""],
+  ["1. Fill the Recipients sheet: one person per row. Keep the Email column; add any other columns you like (First name, Company, City…)."],
+  ["2. Write your email in Gmail as a draft (Compose, then close it without sending). Or use the menu: Create an example draft."],
+  ["3. Wherever a person's details should appear, type the column header inside double curly brackets: {{First name}}, {{Company}}."],
+  ["    Each person's email gets their own value. Capital letters and extra spaces inside the brackets don't matter, but the spelling must match the header."],
+  ["4. Copy the draft's subject exactly (placeholders included) into the Settings sheet, cell B1."],
+  ["5. Menu → Preview to check the first email and the counts, Send a test to me, then Send emails."],
+  [""],
+  ["Example"],
+  ["Recipients row:   Email = asha@example.com · First name = Asha · Company = Sample Co"],
+  ["Draft subject:    " + EXAMPLE_SUBJECT],
+  ["Draft body:       Hi {{First name}}, we'd love to have you and the {{Company}} team at our Demo Day."],
+  ["Asha receives:    Invitation for Asha – Demo Day / Hi Asha, we'd love to have you and the Sample Co team at our Demo Day."],
+  [""],
+  ["Good to know"],
+  ["• Formatting, links, images and attachments in the draft are kept. Each person gets a separate email and never sees the others."],
+  ["• Optional Cc and Bcc columns accept several addresses separated by commas."],
+  ["• Rows marked Sent are never sent again, so you can safely run Send emails again after adding people or hitting a limit."],
+  ["• Free Gmail accounts can send to about 100 recipients a day this way."],
+];

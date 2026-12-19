@@ -9,7 +9,7 @@ const steps: Record<string, { title: string; body: string }[]> = {
   "html-mail-merge": [
     { title: "Make your copy", body: "Click the button below. Google asks you to confirm, then opens a copy in your own Drive. The copy and its script belong to you." },
     { title: "Set up and allow access", body: "In your copy, open the GridUnfurl Mail Merge menu → Set up sheets. Google asks for permission the first time (see the note below)." },
-    { title: "Write your email in Gmail", body: "Create a Gmail draft with placeholders such as {{First name}} that match your column headers, then paste its subject into the Settings sheet." },
+    { title: "Write your email in Gmail", body: "Write it once as a Gmail draft, typing {{First name}} wherever each person's name should go (see the example below). Or use the menu: Create an example draft." },
     { title: "Preview, test, send", body: "Use Preview to check counts and the first email, Send a test to me, then Send emails. Each row is marked Sent with the time." },
   ],
 };
@@ -57,6 +57,8 @@ export function SheetsTemplatePanel({ tool }: { tool: ToolMetadata }) {
         )}
       </div>
 
+      {tool.slug === "html-mail-merge" && <MailMergeExample />}
+
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4">
           <p className="flex items-center gap-2 text-sm font-bold text-amber-950"><ShieldCheck size={16} /> &ldquo;Google hasn&rsquo;t verified this app&rdquo;</p>
@@ -75,5 +77,52 @@ export function SheetsTemplatePanel({ tool }: { tool: ToolMetadata }) {
         </div>
       </div>
     </div>
+  );
+}
+
+function Tag({ children }: { children: string }) {
+  return <mark className="rounded bg-blue-100 px-1 font-semibold text-blue-800">{children}</mark>;
+}
+
+function MailMergeExample() {
+  return (
+    <section aria-labelledby="mail-merge-example" className="rounded-2xl border border-slate-200 bg-white p-5">
+      <h3 className="text-sm font-bold text-slate-900" id="mail-merge-example">How to write your email</h3>
+      <p className="mt-1 max-w-3xl text-xs leading-5 text-slate-600">
+        Type a column header inside double curly brackets, like <Tag>{"{{First name}}"}</Tag>, wherever that person&rsquo;s value should appear.
+        When you send, each person gets their own copy with their own details filled in. Capital letters and spaces inside the brackets don&rsquo;t matter;
+        the spelling must match the column header.
+      </p>
+      <div className="mt-4 grid gap-3 lg:grid-cols-3">
+        <div className="rounded-xl border border-slate-200 p-3">
+          <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">1 · Your sheet (Recipients)</p>
+          <table className="mt-2 w-full border-collapse text-left text-[11px]">
+            <thead><tr className="bg-blue-50 text-slate-700">{["Email", "First name", "Company"].map((header) => <th className="border border-slate-200 px-1.5 py-1 font-semibold" key={header}>{header}</th>)}</tr></thead>
+            <tbody className="text-slate-600">
+              <tr><td className="border border-slate-200 px-1.5 py-1">asha@example.com</td><td className="border border-slate-200 px-1.5 py-1">Asha</td><td className="border border-slate-200 px-1.5 py-1">Sample Co</td></tr>
+              <tr><td className="border border-slate-200 px-1.5 py-1">ravi@example.com</td><td className="border border-slate-200 px-1.5 py-1">Ravi</td><td className="border border-slate-200 px-1.5 py-1">Demo Ltd</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div className="rounded-xl border border-slate-200 p-3">
+          <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">2 · Your Gmail draft</p>
+          <p className="mt-2 text-xs text-slate-700"><span className="text-slate-500">Subject:</span> Invitation for <Tag>{"{{First name}}"}</Tag> – Demo Day</p>
+          <p className="mt-2 text-xs leading-5 text-slate-700">Hi <Tag>{"{{First name}}"}</Tag>,<br />We&rsquo;d love to have the <Tag>{"{{Company}}"}</Tag> team at our Demo Day.</p>
+          <p className="mt-2 text-[11px] text-slate-500">Then paste the subject, exactly as written, into Settings B1.</p>
+        </div>
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3">
+          <p className="text-[11px] font-bold uppercase tracking-wide text-emerald-700">3 · What Asha receives</p>
+          <p className="mt-2 text-xs text-slate-700"><span className="text-slate-500">Subject:</span> Invitation for <b>Asha</b> – Demo Day</p>
+          <p className="mt-2 text-xs leading-5 text-slate-700">Hi <b>Asha</b>,<br />We&rsquo;d love to have the <b>Sample Co</b> team at our Demo Day.</p>
+          <p className="mt-2 text-[11px] text-slate-500">Ravi gets his own copy with Ravi and Demo Ltd.</p>
+        </div>
+      </div>
+      <ul className="mt-4 grid gap-1.5 text-xs text-slate-600 sm:grid-cols-2">
+        <li>• Bold text, links, images and attachments in the draft are kept.</li>
+        <li>• Save it as a draft: write it in Compose, then close without sending.</li>
+        <li>• A misspelled placeholder such as {"{{Frist name}}"} stops the send and tells you which one.</li>
+        <li>• Stuck? The sheet&rsquo;s menu has <b>Create an example draft</b>, which writes this example for you.</li>
+      </ul>
+    </section>
   );
 }

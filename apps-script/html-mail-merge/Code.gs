@@ -6,8 +6,9 @@
 
 var RECIPIENTS_SHEET = "Recipients";
 var SETTINGS_SHEET = "Settings";
+var HOW_TO_SHEET = "How to use";
 var SETTINGS_ROWS = [
-  ["Gmail draft subject", "", "Write your email as a Gmail draft, then paste its exact subject here."],
+  ["Gmail draft subject", "", "Paste the subject of your Gmail draft exactly, placeholders included, e.g. Invitation for {{First name}} – Demo Day"],
   ["Sender name (optional)", "", "The name people see. Leave blank to use your Google account name."],
   ["Reply-to (optional)", "", "Replies go here instead of your address."],
 ];
@@ -17,11 +18,12 @@ function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu("GridUnfurl Mail Merge")
     .addItem("1. Set up sheets", "setUpSheets")
-    .addItem("2. Preview", "previewMerge")
-    .addItem("3. Send a test to me", "sendTestToMe")
-    .addItem("4. Send emails", "sendEmails")
+    .addItem("2. Create an example draft", "createExampleDraft")
+    .addItem("3. Preview", "previewMerge")
+    .addItem("4. Send a test to me", "sendTestToMe")
+    .addItem("5. Send emails", "sendEmails")
     .addSeparator()
-    .addItem("Help", "showHelp")
+    .addItem("How to use", "showHelp")
     .addToUi();
 }
 
@@ -46,13 +48,45 @@ function setUpSheets() {
     settings.setColumnWidth(1, 200);
     settings.setColumnWidth(2, 320);
   }
+  writeHowTo(spreadsheet);
   SpreadsheetApp.getUi().alert(
     "Sheets are ready",
     "1. Put one person per row in Recipients (keep the Email column).\n" +
-      "2. In Gmail, write a draft. Use {{First name}} or any other column header as a placeholder.\n" +
-      "3. Paste the draft's subject into Settings, then use Preview.",
+      "2. Write your email as a Gmail draft. Type {{First name}} (any column header in double curly brackets) wherever that person's value should appear.\n" +
+      "   Not sure how? Use the menu: Create an example draft.\n" +
+      "3. Paste the draft's subject into Settings, then use Preview.\n\n" +
+      "The How to use tab has a full example.",
     SpreadsheetApp.getUi().ButtonSet.OK
   );
+}
+
+function writeHowTo(spreadsheet) {
+  var sheet = spreadsheet.getSheetByName(HOW_TO_SHEET) || spreadsheet.insertSheet(HOW_TO_SHEET);
+  sheet.clear();
+  sheet.getRange(1, 1, HOW_TO_ROWS.length, 1).setValues(HOW_TO_ROWS).setWrap(true).setVerticalAlignment("top");
+  sheet.setColumnWidth(1, 900);
+  sheet.getRange(1, 1).setFontSize(14).setFontWeight("bold");
+  [10, 16].forEach(function (row) { sheet.getRange(row, 1).setFontWeight("bold").setBackground("#dbeafe"); });
+  return sheet;
+}
+
+function createExampleDraft() {
+  var ui = SpreadsheetApp.getUi();
+  try {
+    var settings = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SETTINGS_SHEET);
+    if (!settings) throw new Error("Run 'Set up sheets' first.");
+    GmailApp.createDraft("", EXAMPLE_SUBJECT, EXAMPLE_TEXT, { htmlBody: exampleHtml() });
+    settings.getRange(1, 2).setValue(EXAMPLE_SUBJECT);
+    ui.alert(
+      "Example draft created",
+      "Open Gmail → Drafts to see \"" + EXAMPLE_SUBJECT + "\".\n\n" +
+        "Edit the text however you like; keep the {{ }} placeholders that match your column headers. " +
+        "If you change the subject, paste the new subject into Settings B1.\n\nThen use Preview.",
+      ui.ButtonSet.OK
+    );
+  } catch (error) {
+    ui.alert("Couldn't create the draft", error.message, ui.ButtonSet.OK);
+  }
 }
 
 function readSettings() {
@@ -60,7 +94,7 @@ function readSettings() {
   if (!sheet) throw new Error("Run 'Set up sheets' first.");
   var values = sheet.getRange(1, 1, SETTINGS_ROWS.length, 2).getValues();
   var subject = String(values[0][1] || "").trim();
-  if (!subject) throw new Error("Paste your Gmail draft's subject into the Settings sheet (cell B1).");
+  if (!subject) throw new Error("Settings B1 is empty. Paste the subject of your Gmail draft there, or use the menu: Create an example draft.");
   return { draftSubject: subject, senderName: String(values[1][1] || "").trim(), replyTo: String(values[2][1] || "").trim() };
 }
 
@@ -76,7 +110,7 @@ function loadDraft(subject) {
   var drafts = GmailApp.getDrafts().filter(function (draft) {
     return draft.getMessage().getSubject().trim() === subject;
   });
-  if (drafts.length === 0) throw new Error("No Gmail draft has the subject \"" + subject + "\". Check the spelling in Settings.");
+  if (drafts.length === 0) throw new Error("No Gmail draft has the subject \"" + subject + "\". In Gmail, open Drafts and copy the subject exactly (placeholders included) into Settings B1. The email must be saved as a draft, not sent.");
   if (drafts.length > 1) throw new Error("Two or more drafts have the subject \"" + subject + "\". Give your template draft a unique subject.");
   var message = drafts[0].getMessage();
   var inline = message.getAttachments({ includeInlineImages: true, includeAttachments: false });
@@ -240,13 +274,6 @@ function sendEmails() {
 }
 
 function showHelp() {
-  SpreadsheetApp.getUi().alert(
-    "GridUnfurl Mail Merge",
-    "• One person per row in Recipients; the Email column is required. Optional Cc and Bcc columns accept several addresses.\n" +
-      "• Placeholders like {{First name}} must match a column header (capital letters and spaces don't matter).\n" +
-      "• Formatting, images and attachments come from your Gmail draft.\n" +
-      "• Rows marked Sent are never sent twice, so you can safely run Send emails again.\n" +
-      "• Free Gmail accounts can send to about 100 recipients a day this way; Google Workspace accounts get more.",
-    SpreadsheetApp.getUi().ButtonSet.OK
-  );
+  var spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+  spreadsheet.setActiveSheet(writeHowTo(spreadsheet));
 }

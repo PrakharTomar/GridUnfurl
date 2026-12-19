@@ -97,3 +97,16 @@ describe("html mail merge: planning", () => {
     expect(merge.isValidEmail("a b@c.com")).toBe(false);
   });
 });
+
+describe("html mail merge: built-in example", () => {
+  const api = context as unknown as MergeApi & { EXAMPLE_SUBJECT: string; EXAMPLE_TEXT: string; exampleHtml(): string; HOW_TO_ROWS: string[][] };
+  it("uses only placeholders that the default Recipients columns provide", () => {
+    const plan = merge.planMerge(headers, [["a@example.com", "Asha", "Sample Co", "", ""]], [api.EXAMPLE_SUBJECT, api.exampleHtml()]);
+    expect(plan.error).toBeUndefined();
+    expect(merge.fillTemplate(api.EXAMPLE_SUBJECT, headers, ["a@example.com", "Asha", "Sample Co"], false)).toBe("Invitation for Asha – Demo Day");
+  });
+  it("writes the how-to as single-column rows", () => {
+    expect(api.HOW_TO_ROWS.every((row) => row.length === 1)).toBe(true);
+    expect(api.exampleHtml()).toContain("<p>Hi {{First name}},</p>");
+  });
+});
