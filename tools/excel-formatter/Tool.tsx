@@ -266,7 +266,7 @@ export default function ExcelFormatterTool() {
         </div>
       )}
 
-      {error && <p aria-live="assertive" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{error}</p>}
+      {error && <p aria-live="assertive" className="animate-fade-up rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">{error}</p>}
 
       {inspection && (
         <div className="space-y-5">
@@ -383,7 +383,7 @@ export default function ExcelFormatterTool() {
           </section>
 
           {result ? (
-            <section aria-live="polite" className="overflow-hidden rounded-2xl border border-emerald-200 bg-white">
+            <section aria-live="polite" className="animate-fade-up overflow-hidden rounded-2xl border border-emerald-200 bg-white">
               <div className="border-b border-emerald-100 bg-emerald-50/70 p-4 sm:px-5">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-3">

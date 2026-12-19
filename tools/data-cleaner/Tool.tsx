@@ -243,14 +243,14 @@ export default function DataCleanerTool() {
       )}
 
       {busy && (
-        <div aria-live="polite" className="rounded-xl border border-blue-100 bg-blue-50/60 p-4">
+        <div aria-live="polite" className="animate-fade-up rounded-xl border border-blue-100 bg-blue-50/60 p-4">
           <div className="flex items-center gap-2 text-sm font-semibold text-slate-700"><LoaderCircle className="animate-spin text-blue-600" size={17} />{progressMessage || "Working on your file…"}</div>
           <div className="mt-3 h-2 overflow-hidden rounded-full bg-blue-100" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
             <div className="h-full rounded-full bg-blue-600 transition-all" style={{ width: `${progress}%` }} />
           </div>
         </div>
       )}
-      {error && <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{error}</p>}
+      {error && <p className="animate-fade-up rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{error}</p>}
 
       {inspection && (
         <div className="space-y-5">
@@ -371,7 +371,7 @@ export default function DataCleanerTool() {
           </div>
 
           {result && (
-            <section aria-live="polite" className="space-y-4">
+            <section aria-live="polite" className="animate-fade-up space-y-4">
               <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-start gap-2.5">

@@ -29,6 +29,8 @@ export type ToolMetadata = {
   faq: readonly { question: string; answer: string }[];
   /** "browser" (default): runs on the page. "sheets-template": the user copies a Google Sheet with a bound Apps Script. */
   delivery?: "browser" | "sheets-template";
+  /** Optional walkthrough GIF in /public, shown in the guide section. */
+  guideGif?: string;
   /** For sheets-template tools: repo folder holding the Apps Script source. */
   sourcePath?: string;
 };

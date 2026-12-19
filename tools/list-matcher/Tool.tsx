@@ -391,7 +391,7 @@ export default function ListMatcherTool() {
       )}
 
       {busy && (
-        <div aria-live="polite" className="space-y-2 rounded-xl border border-blue-100 bg-blue-50/50 p-4">
+        <div aria-live="polite" className="animate-fade-up space-y-2 rounded-xl border border-blue-100 bg-blue-50/50 p-4">
           <div className="flex items-center justify-between gap-3 text-xs font-medium text-blue-800">
             <span>{progressMessage || "Working on your lists…"}</span><span>{progress}%</span>
           </div>
@@ -400,11 +400,11 @@ export default function ListMatcherTool() {
           </div>
         </div>
       )}
-      {error && <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">{error}</p>}
+      {error && <p className="animate-fade-up rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">{error}</p>}
       {notice && <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800" role="status">{notice}</p>}
 
       {presentation && (
-        <section aria-label="Matching results" className="space-y-5 border-t border-slate-200 pt-6">
+        <section aria-label="Matching results" aria-live="polite" className="animate-fade-up space-y-5 border-t border-slate-200 pt-6">
           <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
             <SummaryCard label="Matched" value={presentation.summary.matched} tone="green" />
             <SummaryCard label="Possible" value={presentation.summary.possible} tone="blue" />
@@ -444,7 +444,7 @@ export default function ListMatcherTool() {
             onDecision={decide}
           />
 
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+          <div className="animate-fade-up rounded-2xl border border-slate-200 bg-slate-50 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 className="text-sm font-bold text-slate-800">Remembered review decisions</h3>

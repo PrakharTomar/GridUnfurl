@@ -34,7 +34,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
         <p className="mt-3 text-base leading-7 text-slate-600">{category.description}</p>
       </div>
       {categoryTools.length > 0 ? (
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{categoryTools.map((tool) => <ToolCard key={tool.slug} tool={tool} />)}</div>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{categoryTools.map((tool, index) => <ToolCard index={index} key={tool.slug} tool={tool} />)}</div>
       ) : (
         <div className="panel mt-8 max-w-2xl p-7">
           <h2 className="text-base font-bold text-slate-900">More tools are on the way</h2>
