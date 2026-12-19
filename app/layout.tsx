@@ -6,6 +6,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://gridunfurl.tomarpra
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  icons: { icon: "/favicon.svg" },
   title: {
     default: "GridUnfurl — Free office automations, right in your browser",
     template: "%s | GridUnfurl",

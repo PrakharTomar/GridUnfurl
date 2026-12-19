@@ -18,6 +18,7 @@ import { populatedCategories, tools } from "@/tools/registry";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { InteractionPolish } from "@/components/interaction-polish";
+import { SiteFooter } from "@/components/site-footer";
 import { ToolIcon } from "@/components/tool-icon";
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
@@ -96,10 +97,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <div className="animate-fade-up" key={pathname}>{children}</div>
         </main>
         <InteractionPolish />
-        <footer className="mx-auto flex max-w-[1440px] flex-col gap-2 border-t border-slate-200 px-5 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
-          <p>Free tools for the busywork around your work.</p>
-          <p className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-emerald-500" /> Your files stay on your device</p>
-        </footer>
+        <SiteFooter />
       </div>
     </div>
   );
