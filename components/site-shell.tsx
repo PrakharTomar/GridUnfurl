@@ -13,6 +13,7 @@ import {
   Search,
   Sparkles,
   X,
+  BookOpen,
 } from "lucide-react";
 import { populatedCategories, tools } from "@/tools/registry";
 import { Button } from "@/components/ui/button";
@@ -54,6 +55,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <SearchLauncher isMac={isMac} />
           <nav aria-label="Main navigation" className="mt-5 space-y-1">
             <NavLink href="/" label="All tools" icon={<LayoutGrid size={17} />} active={pathname === "/"} onClick={() => setMobileOpen(false)} />
+            <NavLink href="/guides" label="Guides" icon={<BookOpen size={17} />} active={pathname.startsWith("/guides")} onClick={() => setMobileOpen(false)} />
             <p className="px-3 pb-1 pt-5 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-400">Browse categories</p>
             {populatedCategories.map((category) => (
               <NavLink
