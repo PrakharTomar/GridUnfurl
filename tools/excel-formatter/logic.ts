@@ -70,6 +70,74 @@ export const DEFAULT_OPTIONS: FormatterOptions = {
   monthFirst: false,
 };
 
+/**
+ * Footnote marks copied from web pages: [1], [12], [b], [iv], [note 3], [citation needed].
+ * Lowercase letters only, so real codes like "[A]" are left alone.
+ */
+const FOOTNOTE_MARKS = /\s?\[(?:\d{1,3}|[a-z]{1,2}|[ivx]{1,4}|[Nn]ote \d{1,3}|[Nn][Bb] \d{1,3}|citation needed|clarification needed|when\?|who\?)\]/g;
+const INVISIBLE = /[\u200B-\u200D\u2060\uFEFF\u00AD]/g;
+
+/** Remove footnote marks, invisible characters and non-breaking spaces from a cell. */
+export function tidyText(value: string): string {
+  const cleaned = value.replace(INVISIBLE, "").replace(/[\u00A0\u202F]/g, " ").replace(FOOTNOTE_MARKS, "");
+  return cleaned === value ? value : cleaned.trim();
+}
+
+/** Header text on one line: line breaks and repeated spaces become single spaces. */
+export function cleanHeaderText(value: string): string {
+  return tidyText(value).replace(/\s+/g, " ").trim();
+}
+
+function tidyCell(value: CellValue): CellValue {
+  return typeof value === "string" ? tidyText(value) : value;
+}
+
+const TOTAL_LABEL = /^(?:grand\s+|sub\s*-?\s*)?totals?\b|^(?:sum|overall)$/i;
+
+/**
+ * Drop "Total" / "Grand total" rows at the bottom of a table so they aren't
+ * counted twice. Only trailing rows are removed; a total in the middle stays.
+ */
+export function dropTrailingTotalRows<T>(rows: T[][], text: (value: T) => string = (value) => String(value ?? "")): { rows: T[][]; dropped: number } {
+  let end = rows.length;
+  while (end > 0) {
+    const firstText = rows[end - 1]?.map(text).find((cell) => cell.trim() !== "");
+    if (firstText === undefined) { end -= 1; continue; }
+    if (!TOTAL_LABEL.test(firstText.trim())) break;
+    end -= 1;
+  }
+  const kept = rows.slice(0, end);
+  return { rows: kept, dropped: rows.filter((row) => row.some((cell) => text(cell).trim() !== "")).length - kept.filter((row) => row.some((cell) => text(cell).trim() !== "")).length };
+}
+
+/** Index of the sheet holding the most data (not just the first non-empty one). */
+export function largestSheetIndex(sheets: { rows: CellValue[][] }[]): number {
+  let best = 0;
+  let bestCount = -1;
+  sheets.forEach((sheet, index) => {
+    let count = 0;
+    for (const row of sheet.rows) for (const value of row) if (displayCell(value).trim() !== "") count += 1;
+    if (count > bestCount) { best = index; bestCount = count; }
+  });
+  return best;
+}
+
+/** The worksheet with the most filled cells. */
+export function pickWorksheet(workbook: ExcelJS.Workbook): ExcelJS.Worksheet | undefined {
+  let best: ExcelJS.Worksheet | undefined;
+  let bestCount = 0;
+  for (const sheet of workbook.worksheets) {
+    let count = 0;
+    sheet.eachRow((row) => {
+      row.eachCell({ includeEmpty: false }, (cell) => {
+        if (cell.value !== null && cell.value !== undefined && String(cell.text ?? "").trim() !== "") count += 1;
+      });
+    });
+    if (count > bestCount) { best = sheet; bestCount = count; }
+  }
+  return best ?? workbook.worksheets[0];
+}
+
 export function decodeCsv(bytes: ArrayBuffer): string {
   const data = new Uint8Array(bytes);
   try {
@@ -95,7 +163,7 @@ export function parseCsv(text: string, options: { keepEmptyLines?: boolean } = {
   if (parsed.errors.some((error) => error.code !== "UndetectableDelimiter")) {
     throw new Error("We couldn't read this CSV. Check the file format and try again.");
   }
-  const rows = parsed.data.map((row) => row.map((value) => value));
+  const rows = parsed.data.map((row) => row.map((value) => tidyText(value)));
   if (options.keepEmptyLines && /(?:\r\n|\r|\n)$/.test(text) && rows.at(-1)?.every((cell) => cell.trim() === "")) {
     rows.pop();
   }
@@ -140,7 +208,7 @@ export function findHeaderRow(rows: CellValue[][]): number {
 export function normalizeHeaders(row: CellValue[]): string[] {
   const counts = new Map<string, number>();
   return row.map((value, index) => {
-    const raw = displayCell(value).trim();
+    const raw = cleanHeaderText(displayCell(value));
     const name = raw || `Column ${columnLabel(index + 1)}`;
     const count = (counts.get(name) ?? 0) + 1;
     counts.set(name, count);
@@ -514,7 +582,16 @@ function numberFormat(grouping: "Indian" | "International", decimals: number): s
   return "[>=10000000]##\\,##\\,##\\,##0;[>=100000]##\\,##\\,##0;##,##0";
 }
 
-export function sheetDataFromWorksheet(sheet: ExcelJS.Worksheet): SheetData {
+/**
+ * Read a worksheet into rows. Text is tidied (footnote marks, invisible
+ * characters). Cells merged down a column get the merged value in every row,
+ * so no data row is left blank; pass { keepMergedBlank: true } to keep the
+ * original layout (the Formatter re-applies the merges itself).
+ * The second argument may be an array index when used with .map(), so it is
+ * only read when it is an object.
+ */
+export function sheetDataFromWorksheet(sheet: ExcelJS.Worksheet, options?: { keepMergedBlank?: boolean } | number): SheetData {
+  const keepMergedBlank = typeof options === "object" && options !== null && options.keepMergedBlank === true;
   const rowCount = sheet.rowCount;
   const columnCount = sheet.columnCount;
   const rows: CellValue[][] = [];
@@ -523,13 +600,13 @@ export function sheetDataFromWorksheet(sheet: ExcelJS.Worksheet): SheetData {
     for (let columnNumber = 1; columnNumber <= columnCount; columnNumber += 1) {
       const value = sheet.getCell(rowNumber, columnNumber).value;
       if (value === null || value === undefined || typeof value === "string" || typeof value === "number" || typeof value === "boolean" || value instanceof Date) {
-        values.push(value ?? null);
+        values.push(tidyCell(value ?? null));
       } else if ("formula" in value) {
         values.push({ ...value } as CellValue);
       } else if ("richText" in value) {
-        values.push(value.richText.map((item) => item.text).join(""));
+        values.push(tidyText(value.richText.map((item) => item.text).join("")));
       } else if ("text" in value) {
-        values.push(value.text);
+        values.push(typeof value.text === "string" ? tidyText(value.text) : String(value.text));
       } else if ("hyperlink" in value) {
         values.push("text" in value && typeof value.text === "string" ? value.text : String(value.hyperlink));
       } else {
@@ -549,7 +626,9 @@ export function sheetDataFromWorksheet(sheet: ExcelJS.Worksheet): SheetData {
     for (let row = startRow; row <= endRow; row += 1) {
       for (let column = startColumn; column <= endColumn; column += 1) {
         if (row === startRow && column === startColumn) continue;
-        if (rows[row - 1]) rows[row - 1][column - 1] = null;
+        if (!rows[row - 1]) continue;
+        const fillDown = !keepMergedBlank && startColumn === endColumn && endRow > startRow;
+        rows[row - 1][column - 1] = fillDown ? rows[startRow - 1]?.[startColumn - 1] ?? null : null;
       }
     }
   }

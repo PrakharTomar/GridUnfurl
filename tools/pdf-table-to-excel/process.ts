@@ -19,6 +19,7 @@ import {
   parseCsv,
   sheetDataFromWorksheet,
   type CellValue,
+  pickWorksheet,
 } from "../excel-formatter/logic";
 
 export type ConversionRequest =
@@ -120,15 +121,7 @@ async function readXlsx(fileBuffer: ArrayBuffer): Promise<CellValue[][]> {
     throw new ConversionError("We couldn't open that Excel workbook. Check that it is a valid .xlsx file.");
   }
 
-  const worksheet = workbook.worksheets.find((sheet) => {
-    let hasContent = false;
-    sheet.eachRow((row) => {
-      row.eachCell({ includeEmpty: false }, (cell) => {
-        if (displayCell(cell.value as CellValue).trim() !== "") hasContent = true;
-      });
-    });
-    return hasContent;
-  });
+  const worksheet = pickWorksheet(workbook);
   if (!worksheet) throw new ConversionError("This Excel workbook has no worksheet with data.");
   return sheetDataFromWorksheet(worksheet).rows;
 }

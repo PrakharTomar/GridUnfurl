@@ -10,6 +10,7 @@ import {
   type ColumnType,
   type FormatterOptions,
   type SheetData,
+  largestSheetIndex,
 } from "./logic";
 
 type WorkerRequest =
@@ -89,10 +90,7 @@ function sheetOptions(): SheetOption[] {
 }
 
 function selectedSheetIndex(): number {
-  const found = sheets.findIndex((sheet) =>
-    sheet.rows.some((row) => row.some((value) => String(value ?? "").trim() !== "")),
-  );
-  return found < 0 ? 0 : found;
+  return largestSheetIndex(sheets);
 }
 
 function sendInspection(type: "inspected" | "preview", sheetIndex: number, headerRow?: number, requestId?: number): void {
@@ -133,7 +131,7 @@ workerContext.onmessage = async ({ data }) => {
       } else {
         const workbook = new ExcelJS.Workbook();
         await workbook.xlsx.load(data.fileBuffer);
-        sheets = workbook.worksheets.map(sheetDataFromWorksheet);
+        sheets = workbook.worksheets.map((sheet) => sheetDataFromWorksheet(sheet, { keepMergedBlank: true }));
       }
       if (sheets.length === 0 || sheets.every((sheet) => sheet.rows.length === 0)) {
         throw new Error("This file is empty. Choose a spreadsheet with some rows and try again.");

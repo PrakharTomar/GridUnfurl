@@ -1,5 +1,5 @@
 import ExcelJS from "exceljs";
-import { displayCell, findHeaderRow, normalizeHeaders, parseDate, type CellValue } from "../excel-formatter/logic";
+import { displayCell, dropTrailingTotalRows, findHeaderRow, normalizeHeaders, parseDate, type CellValue } from "../excel-formatter/logic";
 import { getDatasetType, type DatasetType } from "./datasets";
 
 export const MAX_ROWS = 50_000;
@@ -72,7 +72,8 @@ export function datasetFromRows(rows: CellValue[][], sheetName: string, monthFir
   }
   const headerRow = findHeaderRow(rows);
   const rawHeaders = rows[headerRow - 1] ?? [];
-  const dataRows = rows.slice(headerRow).filter((row) => row.some((cell) => displayCell(cell).trim() !== ""));
+  // Trailing "Total" rows would be counted twice, so they are left out.
+  const dataRows = dropTrailingTotalRows(rows.slice(headerRow).filter((row) => row.some((cell) => displayCell(cell).trim() !== "")), displayCell).rows;
   if (dataRows.length === 0) throw new Error("We found a header row but no data under it. Add some rows and try again.");
   if (dataRows.length > MAX_ROWS) throw new Error(`This file has ${dataRows.length.toLocaleString()} rows. The limit is 50,000.`);
   const columnCount = dataRows.reduce((count, row) => Math.max(count, row.length), rawHeaders.length);

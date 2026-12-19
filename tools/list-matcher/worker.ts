@@ -31,6 +31,7 @@ import {
   sheetDataFromWorksheet,
   type CellValue,
   type SheetData,
+  largestSheetIndex,
 } from "../excel-formatter/logic";
 
 type WorkerRequest =
@@ -165,9 +166,7 @@ async function inspectFile(side: ListSide, fileName: string, fileBuffer: ArrayBu
   if (sheets.length === 0 || sheets.every((sheet) => sheet.rows.length === 0)) {
     throw new Error("This file is empty. Choose a spreadsheet with some rows and try again.");
   }
-  const selectedSheetIndex = Math.max(0, sheets.findIndex((sheet) =>
-    sheet.rows.some((row) => row.some((value) => displayCell(value).trim() !== "")),
-  ));
+  const selectedSheetIndex = largestSheetIndex(sheets);
   const sheet = sheets[selectedSheetIndex];
   if (!sheet) throw new Error("We couldn't find a readable sheet in that file.");
   loaded.set(side, {
