@@ -168,7 +168,7 @@ export default function PdfTableToExcelTool() {
           </div>
           <div className="flex flex-col items-center gap-2 text-center">
             <span className="text-xs text-slate-500">Not ready with a file?</span>
-            <Button onClick={() => startProcessing({ type: "sample", mode })} variant="secondary">
+            <Button onClick={() => startProcessing({ type: "sample", mode })} variant="sample">
               <Sparkles size={15} /> Try with sample data
             </Button>
           </div>

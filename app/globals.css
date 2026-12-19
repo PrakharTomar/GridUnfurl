@@ -127,6 +127,26 @@
   }
 
   /* Liquid fill: a rounded blob rises and swirls behind the label on hover. */
+  .btn-fill {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .btn-fill::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--fill, #2563eb);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+    z-index: -1;
+    pointer-events: none;
+  }
+  .btn-fill:hover::before,
+  .btn-fill:focus-visible::before {
+    transform: scaleX(1);
+  }
   .btn-liquid {
     position: relative;
     isolation: isolate;
