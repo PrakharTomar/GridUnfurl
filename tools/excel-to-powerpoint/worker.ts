@@ -1,6 +1,6 @@
 import ExcelJS from "exceljs";
 import { decodeCsv, displayCell, parseCsv, sheetDataFromWorksheet, type CellValue, pickWorksheet } from "../excel-formatter/logic";
-import { buildDeck, renderPptx, safeBaseName, tableFromRows, type DeckOptions, type DeckTable, type SlideModel } from "./logic";
+import { buildDeck, renderPptx, safeBaseName, tableFromRows, type DeckOptions, type DeckStyle, type DeckTable, type SlideModel, guessColumns, guessHighlightColumn, numericColumns } from "./logic";
 
 type Request =
   | { type: "inspect"; fileName: string; fileBuffer: ArrayBuffer }
@@ -9,8 +9,8 @@ type Request =
 
 type Response =
   | { type: "progress"; progress: number; message: string }
-  | { type: "inspected"; fileName: string; sheetName: string; headerRow: number; headers: string[]; rowCount: number }
-  | { type: "complete"; pptx: ArrayBuffer; fileName: string; slideCount: number; previewSlides: SlideModel[]; warnings: string[] }
+  | { type: "inspected"; fileName: string; sheetName: string; headerRow: number; headers: string[]; rowCount: number; numericColumns: number[]; guess: ReturnType<typeof guessColumns>; suggestedHighlight: number }
+  | { type: "complete"; pptx: ArrayBuffer; fileName: string; slideCount: number; previewSlides: SlideModel[]; warnings: string[]; style: DeckStyle }
   | { type: "error"; message: string };
 
 type WorkerContext = {
@@ -56,6 +56,9 @@ workerContext.onmessage = async ({ data }) => {
         headerRow: table.headerRow,
         headers: table.headers,
         rowCount: table.rows.length,
+        numericColumns: numericColumns(table),
+        guess: guessColumns(table.headers, table.rows),
+        suggestedHighlight: guessHighlightColumn(table, [guessColumns(table.headers, table.rows).titleColumn]),
       });
       return;
     }
@@ -73,6 +76,7 @@ workerContext.onmessage = async ({ data }) => {
         slideCount: deck.slides.length,
         previewSlides: deck.slides.slice(0, 6),
         warnings: deck.warnings,
+        style: deck.style,
       },
       [pptx],
     );
