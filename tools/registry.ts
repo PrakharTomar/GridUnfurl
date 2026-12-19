@@ -7,6 +7,7 @@ import { columnSplitterMeta } from "./column-splitter/meta";
 import { pdfTableToExcelMeta } from "./pdf-table-to-excel/meta";
 import { excelToPowerpointMeta } from "./excel-to-powerpoint/meta";
 import { htmlMailMergeMeta } from "./html-mail-merge/meta";
+import { gmailToSheetMeta } from "./gmail-to-sheet/meta";
 
 export const categories = [
   { slug: "excel-sheets", label: "Excel & Sheets", description: "Make everyday spreadsheet work a little easier." },
@@ -40,6 +41,7 @@ export const tools: readonly ToolMetadata[] = [
   pdfTableToExcelMeta,
   excelToPowerpointMeta,
   htmlMailMergeMeta,
+  gmailToSheetMeta,
 ];
 
 export const populatedCategories = categories.filter((category) => tools.some((tool) => tool.category === category.slug));

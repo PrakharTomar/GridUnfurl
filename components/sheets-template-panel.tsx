@@ -13,6 +13,12 @@ const steps: Record<string, { title: string; body: string }[]> = {
     { title: "Write your email in Gmail", body: "Write it once as a Gmail draft, typing {{First name}} wherever each person's name should go (see the example below). Or use the menu: Create an example draft." },
     { title: "Preview, test, send", body: "Use Preview to check counts and the first email, Send a test to me, then Send emails. Each row is marked Sent with the time." },
   ],
+  "gmail-to-sheet": [
+    { title: "Make your copy", body: "Click the button below. Google asks you to confirm, then opens a copy in your own Drive. The copy and its script belong to you." },
+    { title: "Set up and allow access", body: "In your copy, open the GridUnfurl Gmail to Sheet menu → Set up sheets. Google asks for permission the first time (see the note below)." },
+    { title: "Choose your emails", body: "In the Settings tab, fill only what you need, e.g. From = orders@example.com and After date = 01/04/2026. Preview search shows how many match." },
+    { title: "Copy, then build contacts", body: "Copy emails to sheet adds one row per email. Run it again any time for new emails. Build contact list makes one row per sender." },
+  ],
 };
 
 export function SheetsTemplatePanel({ tool }: { tool: ToolMetadata }) {
@@ -60,6 +66,7 @@ export function SheetsTemplatePanel({ tool }: { tool: ToolMetadata }) {
 
       {tool.slug === "html-mail-merge" && <MailMergeExample />}
       {tool.slug === "html-mail-merge" && <EmailTemplatePicker />}
+      {tool.slug === "gmail-to-sheet" && <GmailToSheetExample />}
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4">
@@ -125,6 +132,27 @@ function MailMergeExample() {
         <li>• A misspelled placeholder such as {"{{Frist name}}"} stops the send and tells you which one.</li>
         <li>• Stuck? Copy a ready-made template below, or use the sheet menu&rsquo;s <b>Create an example draft</b>.</li>
       </ul>
+    </section>
+  );
+}
+
+function GmailToSheetExample() {
+  const columns = ["Date", "From name", "From email", "To", "Subject", "Body (start)", "Attachments", "Link"];
+  const rows = [
+    ["05-Jan-2026 10:42", "Asha Rao", "asha@example.com", "you@example.com", "Quarterly numbers", "Hi, please find the report…", "report.pdf", "Open"],
+    ["03-Jan-2026 16:10", "Orders", "orders@shop.example", "you@example.com", "Your order #1042", "Thanks for your order…", "invoice.pdf", "Open"],
+  ];
+  return (
+    <section aria-labelledby="gmail-to-sheet-example" className="rounded-2xl border border-slate-200 bg-white p-5">
+      <h3 className="text-sm font-bold text-slate-900" id="gmail-to-sheet-example">What you get</h3>
+      <p className="mt-1 text-xs leading-5 text-slate-600">One row per email in the <b>Emails</b> tab, newest first, plus a <b>Contacts</b> tab with one row per sender.</p>
+      <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200">
+        <table className="min-w-full border-collapse text-left text-[11px]">
+          <thead><tr className="bg-blue-50 text-slate-700">{columns.map((column) => <th className="whitespace-nowrap border-b border-slate-200 px-2 py-1.5 font-semibold" key={column}>{column}</th>)}</tr></thead>
+          <tbody className="text-slate-600">{rows.map((row) => <tr key={row[0]}>{row.map((cell, index) => <td className={`whitespace-nowrap border-b border-slate-100 px-2 py-1.5 ${index === 7 ? "text-blue-700 underline" : ""}`} key={index}>{cell}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+      <p className="mt-3 text-[11px] text-slate-500">Read-only: it never sends, labels, moves or deletes email.</p>
     </section>
   );
 }
