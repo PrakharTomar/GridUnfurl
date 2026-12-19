@@ -213,7 +213,7 @@ export default function SheetMergerTool() {
 
       <div className="flex flex-col items-center gap-2 text-center">
         <span className="text-xs text-slate-500">Not ready with files?</span>
-        <Button onClick={useSample} variant="secondary" disabled={busy}><Sparkles size={15} /> Try with sample data</Button>
+        <Button onClick={useSample} variant="sample" disabled={busy}><Sparkles size={15} /> Try with sample data</Button>
       </div>
 
       {busy && (

@@ -207,7 +207,7 @@ export default function InstantDashboardTool() {
           </div>
           <div className="flex flex-col items-center gap-2 text-center">
             <span className="text-xs text-slate-500">Not ready with a file?</span>
-            <Button onClick={useSample} variant="secondary"><Sparkles size={15} /> Try with sample sales data</Button>
+            <Button onClick={useSample} variant="sample"><Sparkles size={15} /> Try with sample sales data</Button>
           </div>
           <div>
             <p className="text-center text-[11px] font-semibold uppercase tracking-wider text-slate-400">Works with</p>

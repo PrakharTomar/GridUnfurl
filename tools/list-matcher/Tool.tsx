@@ -11,6 +11,7 @@ import {
   RefreshCw,
   Upload,
   X,
+  Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -314,9 +315,8 @@ export default function ListMatcherTool() {
   return (
     <div className="space-y-6">
       {!presentation && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-blue-50 px-4 py-3 text-xs text-blue-800">
-          <span className="flex items-center gap-2"><LockKeyhole size={15} /> Compare two lists privately in this browser. Files are never uploaded.</span>
-          <button className="font-semibold underline underline-offset-2" onClick={useSample} type="button">Try with sample data (set 1)</button>
+        <div className="flex items-center gap-2 rounded-xl bg-blue-50 px-4 py-3 text-xs text-blue-800">
+          <LockKeyhole size={15} /> Compare two lists privately in this browser. Files are never uploaded.
         </div>
       )}
 
@@ -350,6 +350,13 @@ export default function ListMatcherTool() {
           onMapping={(field, value) => updateMapping("B", field, value)}
         />
       </div>
+
+      {!presentation && !inspections.A && !inspections.B && (
+        <div className="flex flex-col items-center gap-2 text-center">
+          <span className="text-xs text-slate-500">Not ready with your files?</span>
+          <Button onClick={useSample} variant="sample"><Sparkles size={15} /> Try with sample data</Button>
+        </div>
+      )}
 
       {hasBothLists && (
         <>
