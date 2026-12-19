@@ -6,6 +6,7 @@ import { duplicateFinderMeta } from "./duplicate-finder/meta";
 import { columnSplitterMeta } from "./column-splitter/meta";
 import { pdfTableToExcelMeta } from "./pdf-table-to-excel/meta";
 import { excelToPowerpointMeta } from "./excel-to-powerpoint/meta";
+import { htmlMailMergeMeta } from "./html-mail-merge/meta";
 
 export const categories = [
   { slug: "excel-sheets", label: "Excel & Sheets", description: "Make everyday spreadsheet work a little easier." },
@@ -23,6 +24,10 @@ export type ToolMetadata = {
   version: string;
   keywords: readonly string[];
   faq: readonly { question: string; answer: string }[];
+  /** "browser" (default): runs on the page. "sheets-template": the user copies a Google Sheet with a bound Apps Script. */
+  delivery?: "browser" | "sheets-template";
+  /** For sheets-template tools: repo folder holding the Apps Script source. */
+  sourcePath?: string;
 };
 
 export const tools: readonly ToolMetadata[] = [
@@ -34,6 +39,7 @@ export const tools: readonly ToolMetadata[] = [
   columnSplitterMeta,
   pdfTableToExcelMeta,
   excelToPowerpointMeta,
+  htmlMailMergeMeta,
 ];
 
 export const populatedCategories = categories.filter((category) => tools.some((tool) => tool.category === category.slug));

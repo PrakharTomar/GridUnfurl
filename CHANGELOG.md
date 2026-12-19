@@ -8,3 +8,4 @@
 - column-splitter 1.0.0: Split names, email addresses, or custom-separated spreadsheet columns.
 - pdf-table-to-excel 1.0.0: Extract selectable-text PDF tables, CSV, and Excel data into a reviewable workbook.
 - excel-to-powerpoint 1.0.0: Turn spreadsheet rows into an editable PowerPoint deck: one slide per row or table slides, three themes.
+- html-mail-merge 1.0.0: Google Sheets template that sends a personalised copy of a Gmail draft to each row, with preview, test send, Cc/Bcc and resumable sending.

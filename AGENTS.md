@@ -11,6 +11,9 @@
 - Design for a light theme with a neutral background, one blue accent, green success states, Inter, rounded-xl cards, generous spacing, WCAG AA contrast, and mobile responsiveness.
 - Do not add accounts, payments, databases, analytics, or testimonials.
 
+## Google Sheets template tools
+- Tools that must live in Google Sheets or Gmail set `delivery: "sheets-template"` in meta.ts. Their Apps Script lives in `apps-script/<slug>/`, pure helpers in a separate .gs file with Vitest tests in `tools/<slug>/logic.test.ts`. The page shows a "Make a copy" button from `tools/sheets-templates.ts`. The file-input, worker and 50,000-row checklist items do not apply; preview-before-send, plain-language errors and never sending twice do.
+
 ## Publishing checklist (a tool is not done until all pass)
 - Accepts .xlsx and .csv.
 - Handles 50,000 rows without freezing (Web Worker); clear message above that limit.
