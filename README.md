@@ -8,7 +8,7 @@
 Match lists, clean data, build dashboards and send mail merges, right in your browser.
 No sign-up, and your files never leave your device.
 
-[**Open the site →**](https://gridunfurl.tomarprakhar8650.workers.dev) · [Guides](https://gridunfurl.tomarprakhar8650.workers.dev/guides) · [Request an automation](https://gridunfurl.tomarprakhar8650.workers.dev/request)
+[**Open the site →**](https://www.gridunfurl.workers.dev) · [Guides](https://www.gridunfurl.workers.dev/guides) · [Request an automation](https://www.gridunfurl.workers.dev/request)
 
 [![CI](https://github.com/PrakharTomar/GridUnfurl/actions/workflows/ci.yml/badge.svg)](https://github.com/PrakharTomar/GridUnfurl/actions/workflows/ci.yml)
 ![Tools](https://img.shields.io/badge/tools-12-2563eb)
@@ -82,7 +82,7 @@ It's built for India and global users from day one: Indian phone formats and lak
 <tr><td><b>PDF Table to Excel</b></td><td>Pull tables out of text-based PDFs into an editable workbook.</td><td>Browser</td></tr>
 </table>
 
-⭐ = the three "start here" tools featured on the homepage. Every tool has a [step-by-step guide](https://gridunfurl.tomarprakhar8650.workers.dev/guides).
+⭐ = the three "start here" tools featured on the homepage. Every tool has a [step-by-step guide](https://www.gridunfurl.workers.dev/guides).
 
 ---
 
@@ -332,7 +332,7 @@ flowchart LR
 - [ ] More tools and guides from user requests
 - [ ] Phase 4: the paid **Outreach & Events Kit** (Razorpay for India, global payments)
 
-Have an idea? [Request an automation](https://gridunfurl.tomarprakhar8650.workers.dev/request).
+Have an idea? [Request an automation](https://www.gridunfurl.workers.dev/request).
 
 ---
 

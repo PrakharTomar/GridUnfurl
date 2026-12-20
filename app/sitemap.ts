@@ -4,7 +4,7 @@ import { populatedCategories, tools } from "@/tools/registry";
 
 export const dynamic = "force-static";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://gridunfurl.tomarprakhar8650.workers.dev";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.gridunfurl.workers.dev";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = ["", "/guides", "/about", "/privacy", "/terms", "/request"].map((path) => ({

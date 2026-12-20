@@ -1,5 +1,5 @@
 /**
- * GridUnfurl HTML Mail Merge — https://gridunfurl.tomarprakhar8650.workers.dev/tools/html-mail-merge
+ * GridUnfurl HTML Mail Merge — https://www.gridunfurl.workers.dev/tools/html-mail-merge
  * Sends a personalised copy of one of your Gmail drafts to every row of the Recipients sheet.
  * Everything runs inside your own Google account; nothing is sent to GridUnfurl.
  */
