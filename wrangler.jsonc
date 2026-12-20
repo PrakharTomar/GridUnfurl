@@ -1,5 +1,5 @@
 {
-  "name": "gridunfurl",
+  "name": "www",
   "compatibility_date": "2026-12-01",
   // Only /api/* runs the worker; everything else is served straight from the static export.
   "main": "worker/index.ts",

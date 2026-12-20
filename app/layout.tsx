@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SiteShell } from "@/components/site-shell";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://gridunfurl.tomarprakhar8650.workers.dev";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.gridunfurl.workers.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

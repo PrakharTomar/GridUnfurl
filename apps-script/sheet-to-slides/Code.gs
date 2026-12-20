@@ -1,5 +1,5 @@
 /**
- * GridUnfurl Sheet to Slides — https://gridunfurl.tomarprakhar8650.workers.dev/tools/sheet-to-slides
+ * GridUnfurl Sheet to Slides — https://www.gridunfurl.workers.dev/tools/sheet-to-slides
  * Fills a Google Slides template with each row of the Data sheet: one deck with a slide per row,
  * or one file (and optional PDF) per row, e.g. certificates, ID cards, speaker cards.
  * Runs inside your own Google account; nothing is sent to GridUnfurl.

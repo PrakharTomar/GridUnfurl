@@ -1,5 +1,5 @@
 /**
- * GridUnfurl Gmail to Sheet — https://gridunfurl.tomarprakhar8650.workers.dev/tools/gmail-to-sheet
+ * GridUnfurl Gmail to Sheet — https://www.gridunfurl.workers.dev/tools/gmail-to-sheet
  * Copies emails that match a search from your Gmail into this sheet, and builds a contact list of senders.
  * Everything runs inside your own Google account; nothing is sent to GridUnfurl. It never changes or deletes emails.
  */
