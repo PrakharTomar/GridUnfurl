@@ -25,16 +25,52 @@ import { ToolIcon } from "@/components/tool-icon";
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isMac, setIsMac] = useState(false);
+  const [isPhone, setIsPhone] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 767px)");
+    const update = () => {
+      setIsPhone(query.matches);
+      if (!query.matches) setMobileOpen(false);
+    };
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
   const pathname = usePathname();
 
   useEffect(() => {
     setIsMac(/Mac|iPhone|iPad/.test(navigator.platform));
   }, []);
 
+  // Close the phone menu after navigating.
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  // While the phone menu is open: Escape closes it and the page behind doesn't scroll.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setMobileOpen(false); };
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [mobileOpen]);
+
   return (
     <div className="page-shell flex min-h-screen flex-col md:flex-row">
-      <aside className="sidebar z-20 md:fixed md:inset-y-0 md:left-0">
-        <div className="flex items-center justify-between px-5 py-5">
+      {/* Phone: dim the page behind the open menu; tap to close. */}
+      <div
+        aria-hidden="true"
+        className={`fixed inset-0 z-10 bg-slate-950/25 backdrop-blur-[2px] transition-opacity duration-300 md:hidden ${mobileOpen ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        onClick={() => setMobileOpen(false)}
+      />
+      <aside className="sidebar sticky top-0 z-20 md:fixed md:inset-y-0 md:left-0">
+        <div className="relative z-10 flex items-center justify-between bg-white px-4 py-3 md:bg-transparent md:px-5 md:py-5">
           <Link className="focus-ring flex items-center gap-2.5 rounded-lg" href="/" onClick={() => setMobileOpen(false)}>
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white">
               <FileSpreadsheet size={19} strokeWidth={2.2} />
@@ -46,13 +82,18 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <button
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
-            className="focus-ring flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 md:hidden"
+            className="focus-ring relative flex h-10 w-10 items-center justify-center rounded-xl text-slate-600 transition-colors hover:bg-slate-100 active:bg-slate-200 md:hidden"
             onClick={() => setMobileOpen((open) => !open)}
+            type="button"
           >
-            {mobileOpen ? <X size={19} /> : <Menu size={19} />}
+            <Menu className={`absolute transition-all duration-300 ${mobileOpen ? "rotate-90 scale-50 opacity-0" : "rotate-0 scale-100 opacity-100"}`} size={20} />
+            <X className={`absolute transition-all duration-300 ${mobileOpen ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-50 opacity-0"}`} size={20} />
           </button>
         </div>
-        <div className={`${mobileOpen ? "block animate-fade-up" : "hidden"} px-3 pb-4 md:block md:px-4`}>
+        <div
+          className={`mobile-menu absolute inset-x-0 top-full max-h-[calc(100dvh-64px)] overflow-y-auto overscroll-contain rounded-b-2xl border-b border-slate-200 bg-white px-3 pb-5 pt-1 shadow-xl shadow-slate-900/10 md:static md:max-h-none md:overflow-visible md:rounded-none md:border-0 md:px-4 md:pb-4 md:pt-0 md:shadow-none ${mobileOpen ? "is-open" : ""}`}
+          inert={isPhone && !mobileOpen ? true : undefined}
+        >
           <SearchLauncher isMac={isMac} />
           <nav aria-label="Main navigation" className="mt-5 space-y-1">
             <NavLink href="/" label="All tools" icon={<LayoutGrid size={17} />} active={pathname === "/"} onClick={() => setMobileOpen(false)} />
@@ -95,7 +136,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
       <div className="main-content md:ml-[260px]">
-        <main className="mx-auto w-full max-w-[1440px] px-5 py-7 sm:px-8 sm:py-9 lg:px-12">
+        <main className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-8 sm:py-9 lg:px-12">
           <div className="animate-fade-up" key={pathname}>{children}</div>
         </main>
         <InteractionPolish />

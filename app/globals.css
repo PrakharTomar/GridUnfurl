@@ -90,6 +90,56 @@
   .main-content {
     min-width: 0;
     width: 100%;
+    /* Decorative glows must never make the page scroll sideways on phones. */
+    overflow-x: clip;
+  }
+
+  /* Grid items shrink to fit narrow screens instead of growing to their content
+     (long one-line text, charts). Low specificity so utilities still win. */
+  :where(.grid) > * {
+    min-width: 0;
+  }
+
+  /* Phones: preview tables keep readable columns and scroll sideways,
+     instead of squeezing every cell into a tall stack of words. */
+  @media (max-width: 640px) {
+    :where(.overflow-auto, .overflow-x-auto) > table :where(th, td) {
+      min-width: 6.5rem;
+    }
+    :where(.overflow-auto, .overflow-x-auto) > table :where(th, td):first-child {
+      min-width: 2.5rem;
+    }
+    :where(.overflow-auto, .overflow-x-auto):has(> table) {
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+
+  /* Phone menu: slides down over the page, and back up smoothly. */
+  @media (max-width: 767px) {
+    .mobile-menu {
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.3s;
+    }
+    .mobile-menu.is-open {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+      transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s;
+    }
+    .mobile-menu.is-open nav > * {
+      animation: fade-up 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .mobile-menu.is-open nav > *:nth-child(2) { animation-delay: 30ms; }
+    .mobile-menu.is-open nav > *:nth-child(3) { animation-delay: 60ms; }
+    .mobile-menu.is-open nav > *:nth-child(4) { animation-delay: 90ms; }
+    .mobile-menu.is-open nav > *:nth-child(5) { animation-delay: 120ms; }
+    .mobile-menu.is-open nav > *:nth-child(6) { animation-delay: 150ms; }
+    .mobile-menu.is-open nav > *:nth-child(n + 7) { animation-delay: 180ms; }
   }
 
   .panel {
@@ -118,6 +168,8 @@
       min-width: 0;
       border-right: 0;
       border-bottom: 1px solid var(--line);
+      background: rgb(255 255 255 / 0.92);
+      backdrop-filter: saturate(1.4) blur(10px);
     }
   }
 
