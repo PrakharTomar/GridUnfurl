@@ -20,7 +20,7 @@ export function ToolRow({ tool, index = 0 }: { tool: ToolMetadata; index?: numbe
           {tool.title}
           {tool.delivery === "sheets-template" && <span className="shrink-0 whitespace-nowrap rounded-full bg-blue-50 px-1.5 py-0.5 text-[9px] font-semibold text-blue-700">Google Sheets</span>}
         </span>
-        <span className="mt-0.5 block truncate text-xs text-slate-500">{tool.oneLineResult}</span>
+        <span className="mt-0.5 line-clamp-2 block text-xs leading-[1.45] text-slate-500 sm:line-clamp-1">{tool.oneLineResult}</span>
       </span>
       <ArrowRight className="shrink-0 text-slate-300 transition duration-200 group-hover:translate-x-1 group-hover:text-blue-600" size={16} />
     </Link>

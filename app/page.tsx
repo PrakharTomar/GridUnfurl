@@ -32,8 +32,8 @@ export default function HomePage() {
           </p>
           <HomeToolSearch />
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Link {...buttonProps("primary", "h-12 px-6 text-[15px]")} href="/tools/list-matcher">Try the List Matcher <ArrowRight size={17} /></Link>
-            <Link {...buttonProps("secondary", "h-12 px-6 text-[15px]")} href="#tools">See all {tools.length} tools</Link>
+            <Link {...buttonProps("primary", "h-12 w-full px-6 text-[15px] sm:w-auto")} href="/tools/list-matcher">Try the List Matcher <ArrowRight size={17} /></Link>
+            <Link {...buttonProps("secondary", "h-12 w-full px-6 text-[15px] sm:w-auto")} href="#tools">See all {tools.length} tools</Link>
           </div>
         </div>
         <HeroVisual />
