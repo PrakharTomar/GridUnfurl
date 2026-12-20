@@ -3,9 +3,21 @@ import { SiteShell } from "@/components/site-shell";
 import "./globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.gridunfurl.workers.dev";
+// Search engine ownership checks: paste only the code from Search Console / Bing Webmaster Tools
+// into these Cloudflare build variables, then redeploy.
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  ...(googleVerification || bingVerification
+    ? {
+        verification: {
+          ...(googleVerification ? { google: googleVerification } : {}),
+          ...(bingVerification ? { other: { "msvalidate.01": bingVerification } } : {}),
+        },
+      }
+    : {}),
   icons: { icon: "/favicon.svg" },
   title: {
     default: "GridUnfurl — Free office automations, right in your browser",

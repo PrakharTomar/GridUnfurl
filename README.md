@@ -264,6 +264,8 @@ npm run dev          # http://localhost:3000
 | `NEXT_PUBLIC_TEMPLATE_HTML_MAIL_MERGE` | Template sheet link for the Mail Merge tool |
 | `NEXT_PUBLIC_TEMPLATE_GMAIL_TO_SHEET` | Template sheet link for Gmail to Sheet |
 | `NEXT_PUBLIC_TEMPLATE_SHEET_TO_SLIDES` | Template sheet link for Sheet to Slides |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Google Search Console ownership code (the `content` value only) |
+| `NEXT_PUBLIC_BING_SITE_VERIFICATION` | Bing Webmaster Tools ownership code (the `content` value only) |
 
 Without these, the site still builds. The request form falls back to email, and template tools show "coming soon".
 
